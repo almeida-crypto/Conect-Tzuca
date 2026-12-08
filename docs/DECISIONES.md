@@ -144,3 +144,4 @@ Decisiones ya tomadas, con su razón. Antes de cambiar alguna, revisa por qué s
 | 138 | El pedido sugerido se calcula al momento (ventas de 4 semanas y mínimo) y el proveedor es el de la última compra; no se guarda | Simple y siempre al día; cuando llega, se registra como compra | 21/11/2026 |
 | 139 | Borrar la cuenta borra los negocios donde es dueño y su usuario; lo registrado en negocios ajenos se queda sin autor | Lo pide Google Play; las ventas de un cajero son del negocio de su jefe y no deben desaparecer | 21/11/2026 |
 | 140 | En Play se usa la misma llave de firma de los APK ("usar tu propia clave") | Los probadores que ya tienen el APK actualizan desde Play sin desinstalar ni perder datos | 21/11/2026 |
+| 141 | Durante la beta cerrada (hasta el 31/03/2027) los negocios nuevos empiezan en plan Negocio, con la fecha fija en la nube y en la app | Que los probadores prueben todo sin subirlos a mano; al terminar se vuelve solo a Semilla | 08/12/2026 |

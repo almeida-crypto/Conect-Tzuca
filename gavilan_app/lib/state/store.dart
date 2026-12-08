@@ -116,6 +116,8 @@ abstract class _StoreCore extends Notifier<StoreState> {
       payMethods: defaultPayMethods,
     );
     state = fresh;
+    // En la beta cerrada, todo negocio nuevo empieza con todo (igual que en la nube).
+    if (inBeta(_clock())) ref.read(planProvider.notifier).follow(Plan.negocio);
     final plan = ref.read(planProvider);
     _save((r) => r.replaceAll(fresh, plan));
   }

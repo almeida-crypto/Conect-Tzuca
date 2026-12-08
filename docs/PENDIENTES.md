@@ -175,7 +175,8 @@ Guía completa en [play-store/GUIA-PRUEBA-CERRADA.md](../play-store/GUIA-PRUEBA-
 - [ ] **Alta** · Supabase Pro antes de invitar probadores (el gratis se pausa a los 7 días).
 - [ ] **Alta** · Correo propio (Resend o Brevo) para confirmaciones: con 15 altas el mismo día el de Supabase no alcanza.
 - [ ] **Alta** · Correo de contacto en `play-store/web/*.html` (`CORREO_DE_CONTACTO`) y publicar las dos páginas.
-- [ ] **Alta** · Decidir el plan de los probadores en la nube (subirlo a mano o que los negocios nuevos empiecen en Negocio durante la prueba).
+- [x] **Alta** · Durante la beta (hasta el 31/03/2027) los negocios nuevos empiezan en plan Negocio, en la nube y en la app. *08/12/2026*
+- [ ] **Media** · Al terminar la beta, decidir qué plan dejarles a los negocios que se crearon en ella (se quedan en Negocio hasta que se cambie).
 - [ ] **Alta** · Prueba cerrada con 12+ probadores durante 14 días seguidos; luego pedir producción.
 - [ ] **Media** · Cuenta de prueba para los revisores de Google (la crea el usuario) con su negocio en plan Negocio.
 - [ ] **Media** · Antes de cobrar los planes dentro de la app: Google Play Billing (o decidir otra forma permitida).

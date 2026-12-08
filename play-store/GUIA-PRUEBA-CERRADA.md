@@ -16,9 +16,10 @@ sale. (Una cuenta de **organización**, con número D-U-N-S, no tiene este requi
    en los dos archivos de `web/`, o dime cuál y lo pongo).
 4. **Publicar las dos páginas** (`web/privacidad.html` y `web/borrar-cuenta.html`) en una dirección pública. Lo más
    rápido: GitHub Pages del repositorio (te ayudo si me das el visto bueno), o Vercel cuando publiques la web.
-5. **Decidir el plan de los probadores.** En la nube, un negocio nuevo empieza en Semilla (gratis): no verían
-   apartados, mesas, compras ni equipo. Puedes subirles el plan a mano en Supabase (Table editor → businesses →
-   plan = business) o pedirme que, mientras dure la prueba, los negocios nuevos empiecen en Negocio.
+5. **Plan de los probadores: listo.** Hasta el 31 de marzo de 2027 todo negocio nuevo empieza en plan Negocio (en la
+   app y en la nube), así que ven todo sin que hagas nada.
+6. **Correo propio, obligatorio:** sin él, Supabase solo manda correos a los miembros de tu equipo en Supabase; tus
+   probadores no recibirían el de confirmar la cuenta.
 
 ## 1. Cuenta de desarrollador
 - En https://play.google.com/console regístrate como **personal**, paga los **25 USD** y verifica tu identidad

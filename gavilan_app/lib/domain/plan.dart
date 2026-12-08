@@ -1,6 +1,12 @@
 /// Planes de suscripción. El diseño es el mismo en todos; el plan decide límites y módulos.
 enum Plan { semilla, emprendedor, negocio }
 
+/// Beta cerrada: hasta esta fecha los negocios nuevos empiezan en plan Negocio, aquí y en la nube (migración 0038),
+/// para que los probadores vean todo. Después vuelven a empezar en Semilla.
+final betaUntil = DateTime(2027, 4, 1);
+
+bool inBeta(DateTime now) => now.isBefore(betaUntil);
+
 extension PlanInfo on Plan {
   String get label => switch (this) {
     Plan.semilla => 'Semilla',

@@ -1187,3 +1187,10 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - **App Bundle** `play-store/Gavilan-1.14.0.aab` (versión 1.14.0, código 17), firmado con la llave de siempre (SHA-256 7D:2C:87…:B0:8B). La app ya apunta a Android 16 (API 36), lo que pide Google desde el 31/08/2026.
 - **Guía paso a paso** en `play-store/GUIA-PRUEBA-CERRADA.md`: 12 probadores 14 días seguidos (cuentas personales nuevas), usar la propia llave en Play para que quien ya tiene el APK actualice sin desinstalar, y lo que falta del lado del usuario (cuenta de Play, Supabase Pro, correo propio, correo de contacto, plan de los probadores).
 
+## 08/12/2026 — Plan Negocio durante la beta
+
+- Revisión antes de la beta: 229 pruebas pasan y el proyecto de Supabase está activo. Durante la revisión Supabase actualizó la base del proyecto (17.11 → 17.12) y por unos minutos la API respondió 526 y la base rechazó conexiones; volvió sola.
+- Para que los probadores vean todo, mientras dure la beta (hasta el 31/03/2027) los negocios nuevos empiezan en plan Negocio: en la nube con la migración `0038_beta_plan` (`beta_open()` y `create_business`) y en la app con `betaUntil` (al dar de alta un negocio). Después vuelven a empezar en Semilla sin tocar nada. El plan sigue sin poderse cambiar desde la app. Probado en el servidor con una usuaria de prueba (y deshecho).
+- Se confirmó que el correo de Supabase sin servidor propio solo llega a los miembros del equipo de Supabase: para la beta el correo propio (Resend o Brevo, con dominio) es obligatorio.
+- App Bundle 1.14.0 reconstruido con este cambio. 231 pruebas pasan.
+
