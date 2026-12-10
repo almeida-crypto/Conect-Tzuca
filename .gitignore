@@ -28,3 +28,6 @@ gavilan_app/.dart_tool/
 # APK y paquetes de Android (se mandan aparte, nunca al repositorio)
 *.apk
 *.aab
+
+# Cloudflare (cache local de wrangler)
+.wrangler/

@@ -171,13 +171,31 @@ Guía completa en [play-store/GUIA-PRUEBA-CERRADA.md](../play-store/GUIA-PRUEBA-
 - [x] **Alta** · Borrar la cuenta desde la app y página web para pedirlo (requisito de Google). *21/11/2026*
 - [x] **Alta** · Aviso de privacidad, textos de la ficha, respuestas de los formularios, ícono 512, imagen destacada y capturas. *21/11/2026*
 - [x] **Alta** · App Bundle 1.14.0 (17) firmado con la llave de carga. *21/11/2026*
-- [ ] **Alta** · Cuenta de desarrollador de Google Play (personal, 25 USD, verificación de identidad). La crea el usuario.
-- [ ] **Alta** · Supabase Pro antes de invitar probadores (el gratis se pausa a los 7 días).
-- [ ] **Alta** · Correo propio (Resend o Brevo) para confirmaciones: con 15 altas el mismo día el de Supabase no alcanza.
-- [ ] **Alta** · Correo de contacto en `play-store/web/*.html` (`CORREO_DE_CONTACTO`) y publicar las dos páginas.
+- [x] **Alta** · Cuenta de desarrollador de Google Play (personal, 25 USD) verificada: identidad, no comerciante, celular Android y teléfono. *09/12/2026*
+- [ ] **Media** · Cambiar el nombre de desarrollador "Almeida-crypto" (Administra la cuenta): el del usuario ahora, ARGON después.
+- [ ] **Media** · Supabase Pro: no es obligatorio para la beta (con probadores usándola no se pausa, y los datos también están en cada celular), pero el gratis no tiene respaldos automáticos. Obligatorio antes de abrir a todos. Mientras, revisar el uso en el panel de Supabase cada semana.
+- [x] **Alta** · Correo propio: Resend con `argonscy.com` conectado al SMTP de Supabase, probado (llega a Recibidos). *10/12/2026*
+- [x] **Baja** · Plantillas de correo de Supabase en español (`docs/CORREOS_SUPABASE.md`), pegadas por el usuario. *10/12/2026*
+- [ ] **Alta** · Probar el correo de confirmación con una cuenta nueva de prueba (que abra la app) y borrarla después.
+- [x] **Alta** · Correo de contacto `contacto@argonscy.com` (reenvía al Gmail) en las dos páginas, la ficha y los formularios. *10/12/2026*
+- [x] **Alta** · Publicado https://gavilan.argonscy.com (inicio, `/privacidad`, `/borrar-cuenta`) con `wrangler` en `cloudflare/` (`npm run publicar-gavilan`). *10/12/2026*
+- [ ] **Alta** · Crear la app en Play Console, llenar contenido y ficha, y subir el App Bundle a la prueba cerrada.
+- [ ] **Alta** · Juntar los Gmail de los probadores (12 mínimo, mejor 15-20).
 - [x] **Alta** · Durante la beta (hasta el 31/03/2027) los negocios nuevos empiezan en plan Negocio, en la nube y en la app. *08/12/2026*
 - [ ] **Media** · Al terminar la beta, decidir qué plan dejarles a los negocios que se crearon en ella (se quedan en Negocio hasta que se cambie).
 - [ ] **Alta** · Prueba cerrada con 12+ probadores durante 14 días seguidos; luego pedir producción.
 - [ ] **Media** · Cuenta de prueba para los revisores de Google (la crea el usuario) con su negocio en plan Negocio.
-- [ ] **Media** · Antes de cobrar los planes dentro de la app: Google Play Billing (o decidir otra forma permitida).
+- [ ] **Media** · Antes de cobrar los planes dentro de la app: Google Play Billing (o decidir otra forma permitida). Al cobrar, revisar la condición de comerciante.
+- [ ] **Baja** · Supabase tendrá mantenimiento el 15/12/2026 de 08:15 a 09:15: no hacer pruebas ni lanzar en ese rato.
 
+## Marca ARGON y páginas (`argonscy.com`)
+Ver decisiones 142-147 y la bitácora del 09-10/12/2026.
+- [x] **Alta** · Dominio `argonscy.com` en Cloudflare, con verificación en dos pasos y renovación automática. *09/12/2026*
+- [ ] **Media** · Página principal de ARGON en `argonscy.com` (quiénes son y tarjetas a cada negocio).
+- [ ] **Media** · Página de Lithium en `lithium.argonscy.com` (catálogo con WhatsApp). Si el amigo quiere su correo, crear `lithium@argonscy.com` hacia su Gmail (él verifica el destino).
+- [ ] **Baja** · Dar acceso al amigo en Cloudflare (Manage Account → Members) y anotar por escrito el trato 50/50.
+- [ ] **Baja** · Cuando `contacto@` sea el general de ARGON, que Gavilán envíe como `gavilan@argonscy.com` (Supabase → SMTP).
+- [ ] **Baja** · Registrar la marca en el IMPI (clases 9, 35 y 42) cuando haya ingresos.
+- [ ] **Después de la beta** · Catálogo web alimentado por Gavilán (descripción, "sobre pedido", "mostrar en mi página", carrito por WhatsApp; diseño general y páginas a la medida). Hacerlo con copia en Cloudflare, fotos ligeras y botón para apagar catálogos.
+- [ ] **Después de la beta** · Menú digital para pantallas del local (plan Negocio), con promos y horarios.
+- [ ] **Nota** · Un negocio futuro con usuarios propios necesita otro proyecto de Supabase (el plan gratis da 2 activos por organización). Los 3,000 correos al mes de Resend se comparten entre todos.

@@ -70,6 +70,6 @@ Las capturas salen de la app con la tiendita de ejemplo. Para volver a sacarlas:
 `flutter test test/store_assets_test.dart --run-skipped -t golden --update-goldens` (en `gavilan_app`).
 
 ## Enlaces
-- Política de privacidad: `https://TU-DOMINIO/privacidad.html` (archivo `web/privacidad.html`)
-- Borrar la cuenta: `https://TU-DOMINIO/borrar-cuenta.html` (archivo `web/borrar-cuenta.html`)
-- Correo de contacto: el que pongas en las dos páginas (cambia `CORREO_DE_CONTACTO`).
+- Política de privacidad: `https://gavilan.argonscy.com/privacidad` (archivo `web/privacidad.html`, publicada)
+- Borrar la cuenta: `https://gavilan.argonscy.com/borrar-cuenta` (archivo `web/borrar-cuenta.html`, publicada)
+- Correo de contacto: `contacto@argonscy.com` (ya está en las dos páginas).

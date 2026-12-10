@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gavilán · Punto de venta</title>
+<meta name="description" content="Gavilán: punto de venta para tienditas, fondas, papelerías y tiendas de ropa. Cobra, lleva tu inventario, fiados y la caja, aunque no haya internet.">
+<style>
+  :root { --tinta: #1B1A19; --suave: #66625D; --marca: #E2582B; --fondo: #F5F4F1; --linea: #E3E0DA; --tarjeta: #FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 10px; }
+  .sub { color: var(--suave); font-size: 18px; margin: 0 0 24px; }
+  .marca { color: var(--marca); }
+  .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .lista li { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; }
+  .lista b { display: block; }
+  .aviso { background: var(--tarjeta); border-left: 4px solid var(--marca); border-radius: 8px; padding: 14px 16px; margin-top: 28px; }
+  a { color: var(--marca); }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 14px; }
+  footer a { margin-right: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="marca">Gavilán</span> · Punto de venta</h1>
+  <p class="sub">Para tienditas, fondas, papelerías, ferreterías y tiendas de ropa y zapatos. Cobra, lleva tu
+  inventario, los fiados y la caja desde tu celular, aunque no haya internet.</p>
+
+  <h2>Qué puedes hacer</h2>
+  <ul class="lista">
+    <li><b>Cobrar rápido</b> Con lector de códigos, efectivo, tarjeta o transferencia, y ticket por WhatsApp.</li>
+    <li><b>Inventario</b> Existencias, avisos de mínimo, tallas y colores, y conteo de la tienda.</li>
+    <li><b>Fiados y apartados</b> Quién te debe, abonos, apartados con sus reglas y saldo a favor.</li>
+    <li><b>Corte de caja</b> Cuánto debe haber en el cajón y qué se vendió en el día.</li>
+    <li><b>Sin internet</b> Todo funciona sin señal y se respalda solo cuando vuelve.</li>
+    <li><b>Tu equipo</b> Cajeros con su propio acceso, sin ver lo que solo le toca al dueño.</li>
+  </ul>
+
+  <div class="aviso">
+    <b>Beta cerrada.</b> Gavilán se está probando con negocios de la región antes de publicarse para todos.
+    Si quieres participar, escríbenos a <a href="mailto:contacto@argonscy.com">contacto@argonscy.com</a>.
+  </div>
+
+  <footer>
+    <p><a href="privacidad.html">Aviso de privacidad</a><a href="borrar-cuenta.html">Borrar mi cuenta</a><a href="mailto:contacto@argonscy.com">Contacto</a></p>
+    <p>Gavilán es un proyecto de ARGON.</p>
+  </footer>
+</main>
+</body>
+</html>

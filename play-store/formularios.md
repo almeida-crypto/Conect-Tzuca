@@ -1,7 +1,7 @@
 # Respuestas para los formularios de Play Console (Contenido de la app)
 
 ## Política de privacidad
-URL pública de `web/privacidad.html`.
+`https://gavilan.argonscy.com/privacidad` (URL pública de `web/privacidad.html`).
 
 ## Acceso a la app
 "Toda la funcionalidad está disponible sin acceso especial" **no** aplica del todo, porque el respaldo en la nube y el
@@ -35,7 +35,7 @@ formulario. Deja ese negocio en plan Negocio desde Supabase para que vean todo.
 
 ## Eliminación de cuentas
 - ¿La app permite crear cuentas? **Sí**.
-- Enlace para pedir la eliminación: URL pública de `web/borrar-cuenta.html`.
+- Enlace para pedir la eliminación: `https://gavilan.argonscy.com/borrar-cuenta` (URL pública de `web/borrar-cuenta.html`).
 - Dentro de la app: Más → Cuenta y respaldo → Borrar mi cuenta.
 
 ## Seguridad de los datos

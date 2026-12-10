@@ -1194,3 +1194,32 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - Se confirmó que el correo de Supabase sin servidor propio solo llega a los miembros del equipo de Supabase: para la beta el correo propio (Resend o Brevo, con dominio) es obligatorio.
 - App Bundle 1.14.0 reconstruido con este cambio. 231 pruebas pasan.
 
+## 09-10/12/2026 — Cuenta de Google Play, dominio y correo
+
+### Google Play
+- El usuario creó la cuenta de desarrollador **personal** (25 USD) y Google la verificó: identidad (INE), condición de comerciante (**no comerciante**, para no publicar su dirección en la Unión Europea), acceso a un celular Android y teléfono. Ya puede "Crear app".
+- Pendiente: cambiar el nombre de desarrollador "Almeida-crypto", que sale debajo de la app (su nombre por ahora; ARGON cuando lo decidan).
+
+### Marca madre y dominio
+- Con un amigo planean una marca madre, **ARGON**, para varios negocios: Gavilán, Lithium (piezas de impresora 3D del amigo) y los que vengan. Pagan a medias.
+- Se compró **`argonscy.com`** en Cloudflare Registrar (11.17 USD al año, renovación automática, datos del dueño ocultos). En el buscador del IMPI (MARCia) no hay ninguna marca "argonscy"; lo más cercano ("Argon Ingeniería y Sustentabilidad") es de otro giro.
+- Se descartó Hostinger: el precio de entrada sube mucho al renovar y no aporta nada a Gavilán. Cloudflare Pages es gratis con subdominios ilimitados.
+- La cuenta de Cloudflare tiene verificación en dos pasos (app de autenticación) y códigos de respaldo guardados por el usuario.
+
+### Correo
+- **Recibir:** Cloudflare Email Routing. `contacto@argonscy.com` reenvía al Gmail del usuario (probado). El "catch-all" está apagado para no recibir spam.
+- **Enviar:** Resend (plan gratis: 3,000 al mes, 100 al día). Dominio verificado en North Virginia con la configuración automática de Cloudflare; return-path `send.argonscy.com`; sin rastreo. La clave es solo de envío y solo para `argonscy.com`, y el usuario la pegó directo en Supabase (no pasó por el chat).
+- **Supabase → SMTP:** `contacto@argonscy.com`, nombre "Gavilan", `smtp.resend.com:465`, usuario `resend`. Probado con un enlace mandado desde el panel: llegó a Recibidos y Resend lo marca "Delivered". Con SMTP propio el límite de Supabase queda en 30 correos por hora (se sube en Rate Limits si hace falta).
+- Plantillas de los correos de la cuenta en español en `docs/CORREOS_SUPABASE.md` (confirmar cuenta, cambiar contraseña, enlace para entrar, cambio de correo y código). El usuario las pegó en Supabase.
+- `contacto@argonscy.com` quedó en el aviso de privacidad, la página de borrar cuenta, la ficha y los formularios; las direcciones planeadas son `https://gavilan.argonscy.com/privacidad.html` y `/borrar-cuenta.html` (falta publicarlas).
+
+### Ideas para después de la beta (no se construyen todavía)
+- **Catálogo web** alimentado por Gavilán: el dueño marca qué productos se ven, con descripción y "sobre pedido", y el cliente arma un carrito que se manda por WhatsApp. Un diseño general para todos y páginas a la medida como servicio de ARGON; Lithium sería el primero. Riesgos anotados: tráfico de Supabase y fotos (usar fotos ligeras y R2), visitas que compiten con las ventas (copia en Cloudflare por unos minutos), datos públicos solo de lectura, reglas de uso y botón para apagar catálogos.
+- **Menú digital** para pantallas del local (plan Negocio): productos, precios y promos que cambian solos desde Gavilán.
+- Decisión del usuario: primero la beta con lo que hay y, con las opiniones de negocios reales, decidir qué se agrega.
+
+### Páginas publicadas
+- Con permiso del usuario se instaló `wrangler` solo dentro del proyecto (`cloudflare/`, con `package.json` propio) y el usuario inició sesión él mismo (`npm run login`, autorización en el navegador).
+- **https://gavilan.argonscy.com** ya está en línea: inicio nuevo (`play-store/web/index.html`: qué hace Gavilán y aviso de beta cerrada), `/privacidad`, `/borrar-cuenta` y una página 404. Se publica como Worker de archivos estáticos (sin código de servidor) con el dominio propio, sin dirección `workers.dev` ni vistas previas (`cloudflare/wrangler.gavilan.jsonc`). Las direcciones con `.html` redirigen a las cortas; en la ficha y los formularios van las cortas.
+- Revisado: las páginas responden 200, lo que no existe da 404 y el correo de contacto aparece en el aviso de privacidad.
+

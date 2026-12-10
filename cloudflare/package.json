@@ -1,0 +1,13 @@
+{
+  "name": "argonscy-sitios",
+  "private": true,
+  "description": "Publicación de las páginas de argonscy.com en Cloudflare (Workers con archivos estáticos)",
+  "scripts": {
+    "login": "wrangler login",
+    "quien-soy": "wrangler whoami",
+    "publicar-gavilan": "wrangler deploy -c wrangler.gavilan.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}
