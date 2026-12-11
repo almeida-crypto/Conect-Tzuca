@@ -3,10 +3,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/avisos.dart';
 import '../../core/ticket_html.dart';
 import '../../core/print/print.dart';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/money.dart';
@@ -20,6 +20,7 @@ import '../account/account_screen.dart';
 import '../modules/module_widgets.dart' show EmptyInvite;
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
+import '../widgets/product_icons.dart';
 import 'floor_plan.dart';
 import 'order_screen.dart';
 import 'extras_screen.dart';
@@ -57,6 +58,11 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
   late bool _kitchen = widget.kitchen;
   Timer? _tick;
 
+  /// Platillos que llegaron a cocina y nadie ha tocado la pantalla todavía: la campanita se repite.
+  final Set<String> _sinAtender = {};
+  Timer? _repite;
+  DateTime? _repiteDesde;
+
   @override
   void initState() {
     super.initState();
@@ -69,7 +75,46 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
   @override
   void dispose() {
     _tick?.cancel();
+    _repite?.cancel();
+    Avisos.pantallaEncendida(false);
     super.dispose();
+  }
+
+  /// Platillos mandados a cocina que nadie ha empezado.
+  static Set<String> _pendientes(StoreState s) => {
+    for (final o in s.kitchenOrders)
+      for (final i in s.kitchenItemsOf(o.id))
+        if (i.status == KitchenStatus.pendiente) i.id,
+  };
+
+  /// Platillos listos esperando al mesero.
+  static Set<String> _listos(StoreState s) => {
+    for (final o in s.kitchenOrders)
+      for (final i in s.kitchenItemsOf(o.id))
+        if (i.status == KitchenStatus.listo) i.id,
+  };
+
+  /// Suena la campanita y, mientras nadie toque la pantalla de cocina, la repite cada 12 s (máximo 5 minutos).
+  void _avisarCocina(Set<String> nuevos) {
+    _sinAtender.addAll(nuevos);
+    Avisos.comandaNueva();
+    _repiteDesde = DateTime.now();
+    _repite?.cancel();
+    _repite = Timer.periodic(const Duration(seconds: 12), (t) {
+      final vencido = DateTime.now().difference(_repiteDesde!).inMinutes >= 5;
+      if (!mounted || !_kitchen || _sinAtender.isEmpty || vencido) {
+        t.cancel();
+        return;
+      }
+      Avisos.comandaNueva();
+    });
+  }
+
+  /// Alguien tocó la pantalla de cocina: ya se vio, deja de sonar.
+  void _atendido() {
+    if (_sinAtender.isEmpty) return;
+    _sinAtender.clear();
+    _repite?.cancel();
   }
 
   /// Imprime un envío nuevo ("cuenta@hora"), solo si es reciente (al abrir no se reimprime lo de antes).
@@ -87,12 +132,22 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
     final role = ref.watch(syncProvider.select((s) => s.role));
     final inKitchen = ref.watch(storeProvider.select((s) => s.kitchenOrders.length));
 
-    // En cocina, cada comanda nueva suena y vibra.
-    ref.listen(storeProvider.select((s) => s.kitchenOrders.map((o) => o.id).toSet()), (before, now) {
-      if (_kitchen && before != null && now.difference(before).isNotEmpty) {
-        HapticFeedback.heavyImpact();
-        SystemSound.play(SystemSoundType.alert);
-      }
+    // En cocina la pantalla no se apaga sola, para que las comandas siempre se vean.
+    Avisos.pantallaEncendida(_kitchen);
+
+    // En cocina, cada envío nuevo (también lo que se agrega después a una mesa) suena y vibra, y se repite
+    // hasta que alguien toca la pantalla.
+    ref.listen(storeProvider.select(_pendientes), (before, now) {
+      _sinAtender.retainAll(now); // lo que otro ya empezó ya no cuenta
+      if (_sinAtender.isEmpty) _repite?.cancel();
+      if (!_kitchen || before == null) return;
+      final nuevos = now.difference(before);
+      if (nuevos.isNotEmpty) _avisarCocina(nuevos);
+    });
+    // Para el mesero (fuera de cocina): cuando un platillo queda listo, suena y vibra.
+    ref.listen(storeProvider.select(_listos), (before, now) {
+      if (_kitchen || before == null) return;
+      if (now.difference(before).isNotEmpty) Avisos.platilloListo();
     });
     // En la computadora de la cocina, si se pidió, cada envío nuevo se imprime solo.
     if (canPrintTicket) {
@@ -188,7 +243,11 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
                   ],
                 ),
               ),
-            Expanded(child: _kitchen ? const _KitchenView() : const _TablesView()),
+            Expanded(
+              child: _kitchen
+                  ? Listener(onPointerDown: (_) => _atendido(), child: const _KitchenView())
+                  : const _TablesView(),
+            ),
           ],
         ),
       ),
@@ -471,23 +530,22 @@ class _TableCard extends ConsumerWidget {
               Semantics(
                 label: '${qtyLabel(dishes)} ${dishes == 1 ? 'platillo' : 'platillos'}, ${elapsedLabel(o.createdAt)}',
                 excludeSemantics: true,
-                child: Row(
-                  children: [
-                    const Icon(Icons.restaurant_menu_rounded, size: 13, color: GColors.tintaSuave),
-                    const SizedBox(width: 3),
-                    Text(qtyLabel(dishes), style: GText.muted(size: 12)),
-                    const SizedBox(width: 8),
-                    const Icon(Icons.schedule_rounded, size: 13, color: GColors.tintaSuave),
-                    const SizedBox(width: 3),
-                    Flexible(
-                      child: Text(
-                        elapsedLabel(o.createdAt),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GText.muted(size: 12),
-                      ),
-                    ),
-                  ],
+                // En la mesa más chica del celular se encoge un poco en vez de cortar "recién".
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.restaurant_menu_rounded, size: 13, color: GColors.tintaSuave),
+                      const SizedBox(width: 3),
+                      Text(qtyLabel(dishes), style: GText.muted(size: 12)),
+                      const SizedBox(width: 6),
+                      const Icon(Icons.schedule_rounded, size: 13, color: GColors.tintaSuave),
+                      const SizedBox(width: 3),
+                      Text(elapsedLabel(o.createdAt), maxLines: 1, style: GText.muted(size: 12)),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -517,12 +575,19 @@ class _StatePill extends StatelessWidget {
   final Color ink;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-    decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(99)),
-    child: Text(
-      label,
-      style: GText.sans(size: 11.5, weight: FontWeight.w800, color: ink),
+  Widget build(BuildContext context) => FittedBox(
+    // Siempre en un renglón: en la mesa más chica se encoge en vez de partirse y salirse de la tarjeta.
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(99)),
+      child: Text(
+        label,
+        maxLines: 1,
+        softWrap: false,
+        style: GText.sans(size: 11.5, weight: FontWeight.w800, color: ink),
+      ),
     ),
   );
 }
@@ -809,6 +874,30 @@ class _TablesSheetState extends ConsumerState<_TablesSheet> {
 
 // ---------- Cocina ----------
 
+/// Cómo va una comanda: define el color de su franja.
+enum _TicketState { nueva, enFuego, lista }
+
+_TicketState _ticketState(List<OrderItem> items) {
+  if (items.every((i) => i.status == KitchenStatus.listo)) return _TicketState.lista;
+  if (items.any((i) => i.status != KitchenStatus.pendiente)) return _TicketState.enFuego;
+  return _TicketState.nueva;
+}
+
+/// Foto del platillo (si el dueño le puso) o su icono de color.
+class OrderItemThumb extends ConsumerWidget {
+  const OrderItemThumb(this.item, {super.key, this.size = 40});
+
+  final OrderItem item;
+  final double size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = item.productId;
+    final product = id == null ? null : ref.watch(storeProvider.select((s) => s.productById(id)));
+    return product == null ? ProductBadge('otro', size: size) : ProductThumb(product, size: size);
+  }
+}
+
 class _KitchenView extends ConsumerWidget {
   const _KitchenView();
 
@@ -816,21 +905,145 @@ class _KitchenView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(storeProvider);
     final orders = store.kitchenOrders;
-    if (orders.isEmpty) {
-      return ListView(
-        children: const [
-          EmptyInvite(
-            title: 'Cocina al día',
-            body: 'Aquí aparecen las comandas en cuanto el mesero las manda. Toca un platillo para avanzarlo.',
+    if (orders.isEmpty) return const _KitchenEmpty();
+    final states = [for (final o in orders) _ticketState(store.kitchenItemsOf(o.id))];
+    final summary = _KitchenSummary(
+      nuevas: states.where((s) => s == _TicketState.nueva).length,
+      enFuego: states.where((s) => s == _TicketState.enFuego).length,
+      listas: states.where((s) => s == _TicketState.lista).length,
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        // En pantalla ancha, columnas como las pantallas de cocina: se ven varias comandas a la vez.
+        // Se reparten en orden (la más vieja arriba a la izquierda) y cada columna crece hacia abajo.
+        final cols = (box.maxWidth / 360).floor().clamp(1, 4);
+        if (cols == 1) {
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            children: [
+              summary,
+              for (final o in orders) _KitchenTicket(key: ValueKey(o.id), order: o),
+            ],
+          );
+        }
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              summary,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var c = 0; c < cols; c++) ...[
+                    if (c > 0) const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          for (var i = c; i < orders.length; i += cols)
+                            _KitchenTicket(key: ValueKey(orders[i].id), order: orders[i]),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ],
           ),
-        ],
-      );
-    }
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-      children: [for (final o in orders) _KitchenTicket(key: ValueKey(o.id), order: o)],
+        );
+      },
     );
   }
+}
+
+/// "2 nuevas · 1 en fuego · 1 lista": la cocina de un vistazo.
+class _KitchenSummary extends StatelessWidget {
+  const _KitchenSummary({required this.nuevas, required this.enFuego, required this.listas});
+
+  final int nuevas;
+  final int enFuego;
+  final int listas;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget chip(IconData icon, String label, Color bg, Color fg) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: fg),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: GText.sans(size: 13, weight: FontWeight.w800, color: fg),
+          ),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          if (nuevas > 0)
+            chip(
+              Icons.notifications_active_outlined,
+              nuevas == 1 ? '1 nueva' : '$nuevas nuevas',
+              GColors.marcaSuave,
+              GColors.marcaOscura,
+            ),
+          if (enFuego > 0)
+            chip(
+              Icons.local_fire_department_outlined,
+              '$enFuego en fuego',
+              GColors.izamalSuave,
+              const Color(0xFF7A5200),
+            ),
+          if (listas > 0)
+            chip(
+              Icons.check_circle_outline,
+              listas == 1 ? '1 lista' : '$listas listas',
+              GColors.cenoteSuave,
+              GColors.cenoteOscuro,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Sin comandas: la cocina descansa.
+class _KitchenEmpty extends StatelessWidget {
+  const _KitchenEmpty();
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.fromLTRB(28, 48, 28, 24),
+    children: [
+      Center(
+        child: Container(
+          width: 96,
+          height: 96,
+          decoration: const BoxDecoration(color: GColors.marcaSuave, shape: BoxShape.circle),
+          child: const Icon(Icons.soup_kitchen_outlined, size: 50, color: GColors.marca),
+        ),
+      ),
+      const SizedBox(height: 18),
+      Text(
+        'Cocina al día',
+        textAlign: TextAlign.center,
+        style: GText.sans(size: 20, weight: FontWeight.w800),
+      ),
+      const SizedBox(height: 6),
+      Text(
+        'Las comandas aparecen aquí en cuanto el mesero las manda, con su campanita. Toca un platillo para avanzarlo.',
+        textAlign: TextAlign.center,
+        style: GText.muted(size: 14),
+      ),
+    ],
+  );
 }
 
 class _KitchenTicket extends ConsumerStatefulWidget {
@@ -875,8 +1088,14 @@ class _KitchenTicketState extends ConsumerState<_KitchenTicket> with SingleTicke
     final items = store.kitchenItemsOf(order.id);
     final firstSent = items.map((i) => i.sentAt!).reduce((a, b) => a.isBefore(b) ? a : b);
     final waited = minutesSince(firstSent);
-    final allReady = items.every((i) => i.status == KitchenStatus.listo);
-    final waitColor = waited >= 15 ? GColors.rojo : (waited >= 8 ? const Color(0xFFB27C00) : GColors.tintaSuave);
+    final state = _ticketState(items);
+    final tarde = waited >= 15;
+    final (bandBg, bandInk, edge) = switch (state) {
+      _TicketState.nueva => (GColors.marca, Colors.white, GColors.marca),
+      _TicketState.enFuego => (GColors.izamalSuave, const Color(0xFF7A5200), GColors.izamal),
+      _TicketState.lista => (GColors.cenoteSuave, GColors.cenoteOscuro, GColors.cenote),
+    };
+    final timeInk = tarde ? GColors.rojo : (waited >= 8 ? const Color(0xFF8A5A00) : GColors.tintaSuave);
     final slide = CurvedAnimation(
       parent: _arrive,
       curve: const Interval(0, 0.18, curve: Curves.easeOutBack),
@@ -885,6 +1104,10 @@ class _KitchenTicketState extends ConsumerState<_KitchenTicket> with SingleTicke
       parent: _arrive,
       curve: const Interval(0.1, 1, curve: Curves.easeOut),
     );
+    final pending = [
+      for (final i in items)
+        if (i.status == KitchenStatus.pendiente) i,
+    ];
     return AnimatedBuilder(
       animation: _arrive,
       builder: (context, child) {
@@ -897,16 +1120,13 @@ class _KitchenTicketState extends ConsumerState<_KitchenTicket> with SingleTicke
             offset: Offset(40 * (1 - slide.value), 0),
             child: Container(
               margin: const EdgeInsets.only(bottom: 14),
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: GColors.superficie,
                 borderRadius: BorderRadius.circular(GShape.radius),
                 border: Border.all(
-                  color: Color.lerp(
-                    allReady ? GColors.cenote.withValues(alpha: 0.5) : Colors.transparent,
-                    GColors.marca,
-                    pulse,
-                  )!,
-                  width: 2.5,
+                  color: Color.lerp(edge.withValues(alpha: tarde ? 1 : 0.55), GColors.marca, pulse)!,
+                  width: 2,
                 ),
                 boxShadow: [
                   ...GShape.shadow,
@@ -922,70 +1142,96 @@ class _KitchenTicketState extends ConsumerState<_KitchenTicket> with SingleTicke
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+          // Franja de arriba: mesa, cómo va y cuánto lleva.
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            color: bandBg,
+            padding: EdgeInsets.fromLTRB(14, 8, canPrintTicket ? 4 : 10, 8),
             child: Row(
               children: [
+                Icon(
+                  order.takeout ? Icons.takeout_dining_outlined : Icons.table_restaurant_outlined,
+                  size: 20,
+                  color: bandInk,
+                ),
+                const SizedBox(width: 8),
                 Expanded(
-                  child: Text(store.orderTitle(order), style: GText.sans(size: 18, weight: FontWeight.w800)),
+                  child: Text(
+                    store.orderTitle(order),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GText.sans(size: 17, weight: FontWeight.w800, color: bandInk),
+                  ),
                 ),
-                // Etiqueta de recién llegada: se desvanece cuando deja de latir.
-                AnimatedBuilder(
-                  animation: glow,
-                  builder: (context, _) => glow.value >= 1
-                      ? const SizedBox.shrink()
-                      : Opacity(
-                          opacity: (1 - glow.value).clamp(0.0, 1.0),
-                          child: Container(
-                            margin: const EdgeInsets.only(right: 8),
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(color: GColors.marca, borderRadius: BorderRadius.circular(99)),
-                            child: Text(
-                              'Nueva',
-                              style: GText.sans(size: 11.5, weight: FontWeight.w800, color: Colors.white),
-                            ),
-                          ),
-                        ),
-                ),
-                Text(
-                  elapsedLabel(firstSent),
-                  style: GText.figures(size: 14, weight: FontWeight.w700, color: waitColor),
+                if (state == _TicketState.nueva)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text(
+                      'NUEVA',
+                      style: GText.sans(size: 11.5, weight: FontWeight.w800, color: bandInk).copyWith(letterSpacing: 1),
+                    ),
+                  ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(99)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(tarde ? Icons.local_fire_department : Icons.schedule_rounded, size: 14, color: timeInk),
+                      const SizedBox(width: 3),
+                      Text(
+                        elapsedLabel(firstSent),
+                        style: GText.figures(size: 13, weight: FontWeight.w700, color: timeInk),
+                      ),
+                    ],
+                  ),
                 ),
                 if (canPrintTicket)
                   IconButton(
                     tooltip: 'Imprimir comanda',
                     visualDensity: VisualDensity.compact,
                     onPressed: () => printComanda(ref.read(storeProvider), order.id),
-                    icon: const Icon(Icons.print_outlined, size: 20, color: GColors.tintaSuave),
+                    icon: Icon(Icons.print_outlined, size: 20, color: bandInk),
                   ),
               ],
             ),
           ),
+          const SizedBox(height: 4),
           for (final i in items)
             InkWell(
               onTap: _next(i.status) == null
                   ? null
                   : () => ref.read(storeProvider.notifier).setItemStatus(i.id, _next(i.status)!),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: 40,
-                      child: Text('${qtyLabel(i.qty)}×', style: GText.sans(size: 18, weight: FontWeight.w800)),
-                    ),
+                    Opacity(opacity: i.status == KitchenStatus.listo ? 0.5 : 1, child: OrderItemThumb(i)),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            i.name,
-                            style: GText.sans(
-                              size: 17,
-                              weight: FontWeight.w800,
-                              color: i.status == KitchenStatus.listo ? GColors.tintaSuave : GColors.tinta,
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '${qtyLabel(i.qty)}× ',
+                                  style: GText.sans(size: 17, weight: FontWeight.w800, color: GColors.marca),
+                                ),
+                                TextSpan(text: i.name),
+                              ],
                             ),
+                            style:
+                                GText.sans(
+                                  size: 17,
+                                  weight: FontWeight.w800,
+                                  color: i.status == KitchenStatus.listo ? GColors.tintaSuave : GColors.tinta,
+                                ).copyWith(
+                                  decoration: i.status == KitchenStatus.listo ? TextDecoration.lineThrough : null,
+                                  decorationColor: GColors.tintaTenue,
+                                ),
                           ),
                           // Los extras, bien visibles para que cocina no se los salte.
                           for (final e in i.extras)
@@ -993,35 +1239,82 @@ class _KitchenTicketState extends ConsumerState<_KitchenTicket> with SingleTicke
                               '+ ${e.name}',
                               style: GText.sans(size: 15, weight: FontWeight.w800, color: GColors.cenote),
                             ),
-                          if (i.notes != null)
-                            Text(
-                              i.notes!,
-                              style: GText.sans(size: 14, color: GColors.marca).copyWith(fontStyle: FontStyle.italic),
-                            ),
+                          if (i.notes != null) ...[const SizedBox(height: 4), _NoteChip(i.notes!)],
                         ],
                       ),
                     ),
+                    const SizedBox(width: 6),
                     KitchenStatusPill(i.status),
                   ],
                 ),
               ),
             ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-            child: allReady
-                ? Text('Todo listo: esperando al mesero', style: GText.sans(size: 13.5, color: GColors.cenote))
-                : GButton(
-                    label: 'Todo listo',
-                    icon: Icons.check,
-                    kind: GButtonKind.money,
-                    expand: true,
-                    onPressed: () => ref.read(storeProvider.notifier).markOrderReady(order.id),
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
+            child: switch (state) {
+              _TicketState.lista => Row(
+                children: [
+                  const Icon(Icons.room_service_outlined, size: 20, color: GColors.cenote),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Todo listo: esperando al mesero',
+                      style: GText.sans(size: 14, weight: FontWeight.w700, color: GColors.cenote),
+                    ),
                   ),
+                ],
+              ),
+              // Lo nuevo se empieza con un toque; lo que ya va en fuego se termina con otro.
+              _TicketState.nueva => GButton(
+                label: 'Empezar',
+                icon: Icons.local_fire_department_outlined,
+                expand: true,
+                onPressed: () {
+                  final store = ref.read(storeProvider.notifier);
+                  for (final i in pending) {
+                    store.setItemStatus(i.id, KitchenStatus.preparando);
+                  }
+                },
+              ),
+              _TicketState.enFuego => GButton(
+                label: 'Todo listo',
+                icon: Icons.check,
+                kind: GButtonKind.money,
+                expand: true,
+                onPressed: () => ref.read(storeProvider.notifier).markOrderReady(order.id),
+              ),
+            },
           ),
         ],
       ),
     );
   }
+}
+
+/// "sin cebolla": en rojo con su alerta, para que no se pase.
+class _NoteChip extends StatelessWidget {
+  const _NoteChip(this.note);
+
+  final String note;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(color: GColors.rojoSuave, borderRadius: BorderRadius.circular(8)),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.error_outline, size: 15, color: GColors.rojo),
+        const SizedBox(width: 4),
+        Flexible(
+          child: Text(
+            note,
+            style: GText.sans(size: 14, weight: FontWeight.w700, color: GColors.rojo),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Estado de un platillo con su color.

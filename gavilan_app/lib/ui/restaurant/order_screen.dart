@@ -152,6 +152,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
     final items = order == null ? <OrderItem>[] : store.itemsOfOrder(order.id).where((i) => !i.cancelled).toList();
     final unsent = items.where((i) => !i.sent).toList();
     final sent = items.where((i) => i.sent).toList();
+    final ready = sent.where((i) => i.status == KitchenStatus.listo).toList();
     final total = order == null ? 0 : store.totalOfOrder(order.id);
     final closed = order != null && !order.isOpen;
 
@@ -202,6 +203,15 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
                   : ListView(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                       children: [
+                        if (ready.isNotEmpty && !closed)
+                          _ReadyBanner(
+                            items: ready,
+                            onServed: () {
+                              for (final i in ready) {
+                                _store.setItemStatus(i.id, KitchenStatus.servido);
+                              }
+                            },
+                          ),
                         if (unsent.isNotEmpty) ...[
                           _Section('Por mandar a cocina'),
                           GCard(
@@ -330,6 +340,8 @@ class _UnsentRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
+          OrderItemThumb(item, size: 36),
+          const SizedBox(width: 10),
           Expanded(
             child: InkWell(
               onTap: onNotes,
@@ -382,54 +394,166 @@ class _SentRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
+    final served = item.status == KitchenStatus.servido;
+    return Opacity(
+      // Lo ya servido se ve clarito para que no estorbe.
+      opacity: served ? 0.55 : 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            OrderItemThumb(item, size: 36),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.qty == 1 ? item.name : '${qtyLabel(item.qty)}× ${item.name}',
+                    style: GText.sans(size: 15, weight: FontWeight.w800),
+                  ),
+                  if (item.extras.isNotEmpty)
+                    Text(
+                      item.extras.map((e) => '+ ${e.name}').join('  '),
+                      style: GText.sans(size: 13, weight: FontWeight.w700, color: GColors.cenote),
+                    ),
+                  if (item.notes != null)
+                    Text(
+                      item.notes!,
+                      style: GText.sans(size: 13, color: GColors.marca).copyWith(fontStyle: FontStyle.italic),
+                    ),
+                  if (!served) ...[const SizedBox(height: 6), _Progress(item.status)],
+                  if (item.paidQty > 0)
+                    Text(
+                      item.fullyPaid ? 'Pagado' : 'Pagado ${qtyLabel(item.paidQty)} de ${qtyLabel(item.qty)}',
+                      style: GText.sans(size: 12.5, weight: FontWeight.w800, color: GColors.cenote),
+                    ),
+                ],
+              ),
+            ),
+            if (onServed != null)
+              TextButton.icon(
+                onPressed: onServed,
+                icon: const Icon(Icons.room_service_outlined, size: 18, color: GColors.cenote),
+                label: Text(
+                  'Servir',
+                  style: GText.sans(size: 13.5, weight: FontWeight.w800, color: GColors.cenote),
+                ),
+              )
+            else if (served)
+              const Icon(Icons.check_circle_outline, size: 18, color: GColors.tintaSuave),
+            SizedBox(
+              width: 68,
+              child: Text(
+                money(item.dueCents),
+                textAlign: TextAlign.right,
+                style: GText.figures(size: 13, color: item.fullyPaid ? GColors.tintaTenue : GColors.tinta),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Camino del platillo en tres rayitas: mandado, preparando, listo.
+class _Progress extends StatelessWidget {
+  const _Progress(this.status);
+
+  final KitchenStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (done, label, ink) = switch (status) {
+      KitchenStatus.pendiente => (1, 'En cola', GColors.tintaSuave),
+      KitchenStatus.preparando => (2, 'Preparando', const Color(0xFF8A5A00)),
+      _ => (3, 'Listo', GColors.cenoteOscuro),
+    };
+    Color bar(int n) =>
+        n > done ? GColors.linea : (n == done && status == KitchenStatus.preparando ? GColors.izamal : GColors.cenote);
+    return Semantics(
+      label: label,
+      excludeSemantics: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 34,
-            child: Text('${qtyLabel(item.qty)}×', style: GText.sans(size: 15, weight: FontWeight.w800)),
+            width: 150,
+            child: Row(
+              children: [
+                for (var n = 1; n <= 3; n++) ...[
+                  if (n > 1) const SizedBox(width: 3),
+                  Expanded(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 400),
+                      height: 5,
+                      decoration: BoxDecoration(color: bar(n), borderRadius: BorderRadius.circular(3)),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            style: GText.sans(size: 12, weight: FontWeight.w700, color: ink),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "2 platillos listos": arriba y en verde, con un botón para marcarlos servidos de una vez.
+class _ReadyBanner extends StatelessWidget {
+  const _ReadyBanner({required this.items, required this.onServed});
+
+  final List<OrderItem> items;
+  final VoidCallback onServed;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = items.length;
+    final names = items.map((i) => i.name).join(', ');
+    return Container(
+      margin: const EdgeInsets.only(top: 8, bottom: 4),
+      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      decoration: BoxDecoration(color: GColors.cenote, borderRadius: BorderRadius.circular(GShape.radius)),
+      child: Row(
+        children: [
+          const Icon(Icons.notifications_active_outlined, color: Colors.white, size: 26),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name, style: GText.sans(size: 15)),
-                if (item.extras.isNotEmpty)
-                  Text(
-                    item.extras.map((e) => '+ ${e.name}').join('  '),
-                    style: GText.sans(size: 13, weight: FontWeight.w700, color: GColors.cenote),
-                  ),
-                if (item.notes != null)
-                  Text(
-                    item.notes!,
-                    style: GText.sans(size: 13, color: GColors.marca).copyWith(fontStyle: FontStyle.italic),
-                  ),
-                if (item.paidQty > 0)
-                  Text(
-                    item.fullyPaid ? 'Pagado' : 'Pagado ${qtyLabel(item.paidQty)} de ${qtyLabel(item.qty)}',
-                    style: GText.sans(size: 12.5, weight: FontWeight.w800, color: GColors.cenote),
-                  ),
+                Text(
+                  n == 1 ? '1 platillo listo' : '$n platillos listos',
+                  style: GText.sans(size: 15, weight: FontWeight.w800, color: Colors.white),
+                ),
+                Text(
+                  n == 1 ? '$names. Pásalo a recoger.' : '$names. Pásalos a recoger.',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GText.sans(size: 13, color: Colors.white),
+                ),
               ],
             ),
           ),
-          if (onServed != null)
-            TextButton.icon(
-              onPressed: onServed,
-              icon: const Icon(Icons.room_service_outlined, size: 18, color: GColors.cenote),
-              label: Text(
-                'Servir',
-                style: GText.sans(size: 13.5, weight: FontWeight.w800, color: GColors.cenote),
-              ),
-            )
-          else
-            KitchenStatusPill(item.status),
-          SizedBox(
-            width: 72,
+          const SizedBox(width: 8),
+          FilledButton(
+            onPressed: onServed,
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: GColors.cenoteOscuro,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ),
             child: Text(
-              money(item.dueCents),
-              textAlign: TextAlign.right,
-              style: GText.figures(size: 13, color: item.fullyPaid ? GColors.tintaTenue : GColors.tinta),
+              n == 1 ? 'Ya lo llevé' : 'Ya los llevé',
+              style: GText.sans(size: 13, weight: FontWeight.w800, color: GColors.cenoteOscuro),
             ),
           ),
         ],

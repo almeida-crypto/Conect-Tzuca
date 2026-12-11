@@ -54,7 +54,7 @@ TU NEGOCIO RESPALDADO
 Gavilán está hecho en Yucatán para los negocios de nuestra región. Empieza gratis y prueba con la tiendita de ejemplo.
 ```
 
-## Notas de la versión (prueba cerrada 1.14.0)
+## Notas de la versión (prueba cerrada 1.15.0)
 ```
 Primera versión de prueba. Gracias por ayudarnos: úsala en tu negocio y cuéntanos qué falla o qué te falta.
 ```

@@ -48,7 +48,7 @@ sale. (Una cuenta de **organización**, con número D-U-N-S, no tiene este requi
 1. **Pruebas → Prueba cerrada → Crear pista** (puede llamarse "Beta").
 2. **Probadores:** crea una lista de correos (los correos de Gmail con los que tus probadores usan Play) o un Grupo
    de Google y agrégalo.
-3. **Crear versión** → sube `Gavilan-1.14.0.aab` (está en esta carpeta) → notas de `ficha.md` → **Revisar y
+3. **Crear versión** → sube `Gavilan-1.15.0.aab` (está en esta carpeta) → notas de `ficha.md` → **Revisar y
    lanzar**. La primera revisión puede tardar de horas a unos días.
 4. Cuando esté aprobada, copia el **enlace para unirse** y mándalo a tus probadores. Cada uno debe:
    - abrir el enlace con su cuenta de Gmail y tocar **"Quiero participar"**,

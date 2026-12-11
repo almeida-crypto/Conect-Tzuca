@@ -1250,3 +1250,17 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - Cloudflare mete su script de estadísticas (Web Analytics) en las páginas; en la app lo bloquean las reglas de seguridad, sin afectar nada.
 - Cómo dársela a un negocio: en su computadora, Chrome → `app.argonscy.com`, entrar con la misma cuenta del celular, y en Más → Esta computadora activar que abra sin internet (pone el ícono en el escritorio).
 
+## 11/12/2026 — Versión 1.15.0 (18): avisos del restaurante
+
+- Se revisó antes de subir a Play Console: la app no tiene notificaciones push ni "Entrar con Google" (quedan en pendientes). La cocina "sonaba" con `SystemSound.alert`, que en Android no suena: solo vibraba.
+- Nuevo `lib/core/avisos.dart` con dos paquetes nuevos: `audioplayers` (sonidos propios en `assets/sonidos/`, hechos con Python, sin derechos de nadie) y `wakelock_plus` (pantalla encendida). Si hay música, solo le baja el volumen un momento.
+- Cocina: cada platillo nuevo (también lo que se agrega después a la misma mesa) suena la campanita y vibra; se repite cada 12 s hasta que alguien toca la pantalla de cocina (máximo 5 min) y deja de contar lo que otro ya empezó. La pantalla de cocina no se apaga sola.
+- Mesero: dos notas y vibración cuando un platillo queda listo (con la app abierta).
+- Diseño: tarjeta de mesa sin desbordarse en celulares de 360 de ancho ("Sin mandar" en un renglón, "recién" completo) y cocina en columnas (hasta 4) en pantallas anchas.
+- Pruebas: `test/restaurant_avisos_test.dart` (suena con cada envío, se repite y se calla al tocar) y `test/restaurante_capturas_test.dart` (capturas de mesas y cocina, etiqueta golden). Todas pasan (232).
+- `play-store/Gavilan-1.15.0.aab` (79 MB, firmado) reemplaza al 1.14.0; la app web en app.argonscy.com ya es la 1.15.0.
+- En el navegador el sonido suena después de que la persona toca la página una vez (regla de Chrome); en la cocina siempre se toca algo al empezar.
+- Diseño nuevo de cocina (a petición: "se ve apagado"): resumen arriba (nuevas / en fuego / listas), cada comanda con franja de color según cómo va (naranja nueva, amarillo en fuego, verde lista), reloj en blanco que se pone rojo con flamita a los 15 min, foto o icono de cada platillo, cantidad en naranja, notas en etiqueta roja con alerta, botón "Empezar" para lo nuevo y "Todo listo" para lo que va en fuego, y dibujo de cocina cuando no hay pedidos.
+- Vista del mesero: aviso verde arriba cuando hay platillos listos con botón "Ya lo llevé" (los marca servidos), foto o icono por platillo, barrita de avance de 3 pasos (en cola, preparando, listo) y lo servido se ve clarito.
+- No se puso el nombre del mesero en la comanda: la cuenta todavía no guarda quién la abrió (haría falta un campo nuevo en Supabase). Queda en pendientes.
+

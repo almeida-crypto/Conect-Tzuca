@@ -88,6 +88,12 @@ Prioridad: **Alta** = sin esto no se puede usar con un negocio real · **Media**
 - [ ] **Baja** · Decidir si lo cobrado de las tandas entra al corte de caja (hoy no entra: muchas tandas se cobran fuera del mostrador).
 - [x] **Media** · Restaurante: mesas, comandas, pantalla de cocina al instante (Realtime), para llevar y cobro por mesa. Meseros y cocina se invitan al equipo y la app les abre directo en mesas o cocina. *09/11/2026*
 - [ ] **Media** · Probar el restaurante con dos celulares reales (mesero y cocina) para medir cuánto tarda en llegar la comanda.
+- [x] **Alta** · Avisos del restaurante antes de la beta: la cocina suena de verdad (campanita propia, también en la computadora; antes en Android solo vibraba), se repite cada 12 s hasta que alguien toca la pantalla (máx. 5 min), avisa también lo que se agrega después a una mesa y la pantalla de cocina no se apaga sola. El mesero oye dos notas y vibra cuando un platillo queda listo. *11/12/2026*
+- [x] **Media** · Cocina en columnas en computadora o tableta acostada (hasta 4) y tarjeta de mesa que ya no se desborda en celulares chicos. *11/12/2026*
+- [x] **Media** · Diseño nuevo de cocina y de la cuenta del mesero (franjas de color, fotos o iconos de platillos, notas en rojo, aviso verde de "listo" y barrita de avance). *11/12/2026*
+- [ ] **Baja** · Nombre del mesero en cada comanda: guardar quién abrió la cuenta (campo nuevo en `restaurant_orders` y en la app).
+- [ ] **Alta** · Notificaciones push (con la app cerrada o el celular bloqueado): comanda nueva, platillo listo y avisos al dueño (venta cancelada, inventario bajo, apartado por vencer, resumen al cerrar caja). Necesita Firebase Cloud Messaging + una función de Supabase. Durante la beta.
+- [ ] **Alta** · Botón "Entrar con Google" (quita el paso del correo de confirmación). Después de crear la app en Play Console: hace falta la huella SHA-1 de la firma de Google Play y que el usuario cree las credenciales en Google Cloud.
 - [x] **Media** · Zonas de mesas (Planta baja, Segunda planta, Terraza): cada zona con su numeración, mesas agrupadas y nombre completo en cocina. *11/11/2026*
 - [x] **Baja** · Restaurante: pasar una cuenta a otra mesa libre y poner la mesa en el ticket. *12/11/2026*
 - [x] **Baja** · Restaurante: dividir la cuenta (por platillos, partes iguales o varios métodos). *18/11/2026*
