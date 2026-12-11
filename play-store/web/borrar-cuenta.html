@@ -1,58 +1,90 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Borrar tu cuenta · Gavilán</title>
-<style>
-  :root { --tinta: #1B1A19; --suave: #66625D; --marca: #E2582B; --fondo: #F5F4F1; --linea: #E3E0DA; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta);
-         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 28px; margin: 0 0 16px; }
-  h2 { font-size: 19px; margin: 28px 0 6px; }
-  a { color: var(--marca); }
-  ol, ul { padding-left: 22px; }
-  .box { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 16px 18px; }
-  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 14px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrar tu cuenta · Gavilán</title>
+  <meta name="theme-color" content="#E2582B">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<main>
-  <h1>Borrar tu cuenta de Gavilán</h1>
+  <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
+  <div class="franja-marca" aria-hidden="true"></div>
 
-  <h2>Desde la app (al momento)</h2>
-  <div class="box">
-    <ol>
-      <li>Abre Gavilán y entra a <strong>Más</strong>.</li>
-      <li>Toca <strong>Cuenta y respaldo</strong>.</li>
-      <li>Toca <strong>Borrar mi cuenta</strong>, escribe BORRAR y confirma.</li>
-    </ol>
-  </div>
+  <header class="encabezado">
+    <div class="contenedor encabezado-interior">
+      <a class="marca-enlace" href="/" aria-label="Gavilán, ir al inicio">
+        <img class="marca-logo" src="img/gavilan-logo.webp" alt="Logo de Gavilán" width="512" height="293" decoding="async">
+        <span class="marca-nombre">Gavilán</span>
+      </a>
 
-  <h2>Sin la app</h2>
-  <p>Escríbenos a <a href="mailto:contacto@argonscy.com?subject=Borrar%20mi%20cuenta%20de%20Gavil%C3%A1n">contacto@argonscy.com</a>
-  desde el correo de tu cuenta, con el asunto "Borrar mi cuenta". La borramos en un máximo de 7 días y te
-  confirmamos por correo.</p>
+      <div class="encabezado-acciones">
+        <a class="boton boton-secundario boton-compacto" href="/">Volver al inicio</a>
+      </div>
+    </div>
+  </header>
 
-  <h2>Qué se borra</h2>
-  <ul>
-    <li>Tu usuario (correo y contraseña).</li>
-    <li>Si eres dueño de un negocio: el negocio en la nube con todo su historial (productos, ventas, caja, fiados,
-      apartados, proveedores y fotos). Tu equipo deja de tener acceso.</li>
-    <li>Tus datos del negocio enlazado en el celular donde borras la cuenta.</li>
-  </ul>
+  <main id="contenido" class="pagina-legal">
+    <div class="contenedor">
+      <article class="documento-legal">
+        <h1>Borrar tu cuenta de Gavilán</h1>
 
-  <h2>Qué se queda</h2>
-  <ul>
-    <li>Lo que registraste como empleado en el negocio de otra persona (por ejemplo, ventas que cobraste): es parte de
-      su negocio y se queda allá, sin tu nombre de usuario.</li>
-    <li>Lo que esté guardado solo en otros celulares sin cuenta: se borra al desinstalar la app en ellos.</li>
-  </ul>
+        <h2>Desde la app (al momento)</h2>
+        <div class="box">
+          <ol>
+            <li>Abre Gavilán y entra a <strong>Más</strong>.</li>
+            <li>Toca <strong>Cuenta y respaldo</strong>.</li>
+            <li>Toca <strong>Borrar mi cuenta</strong>, escribe BORRAR y confirma.</li>
+          </ol>
+        </div>
 
-  <p>Más detalles en el <a href="privacidad.html">aviso de privacidad</a>.</p>
-  <footer>Gavilán · Punto de venta para tu negocio</footer>
-</main>
+        <h2>Sin la app</h2>
+        <p>Escríbenos a <a href="mailto:contacto@argonscy.com?subject=Borrar%20mi%20cuenta%20de%20Gavil%C3%A1n">contacto@argonscy.com</a>
+        desde el correo de tu cuenta, con el asunto "Borrar mi cuenta". La borramos en un máximo de 7 días y te
+        confirmamos por correo.</p>
+
+        <h2>Qué se borra</h2>
+        <ul>
+          <li>Tu usuario (correo y contraseña).</li>
+          <li>Si eres dueño de un negocio: el negocio en la nube con todo su historial (productos, ventas, caja, fiados,
+            apartados, proveedores y fotos). Tu equipo deja de tener acceso.</li>
+          <li>Tus datos del negocio enlazado en el celular donde borras la cuenta.</li>
+        </ul>
+
+        <h2>Qué se queda</h2>
+        <ul>
+          <li>Lo que registraste como empleado en el negocio de otra persona (por ejemplo, ventas que cobraste): es parte de
+            su negocio y se queda allá, sin tu nombre de usuario.</li>
+          <li>Lo que esté guardado solo en otros celulares sin cuenta: se borra al desinstalar la app en ellos.</li>
+        </ul>
+
+        <p>Más detalles en el <a href="privacidad.html">aviso de privacidad</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <div class="pie-superior">
+        <a class="pie-marca" href="/">
+          <img src="img/gavilan-logo.webp" alt="" width="512" height="293" decoding="async" loading="lazy" aria-hidden="true">
+          <span>Gavilán · Punto de venta para tu negocio</span>
+        </a>
+
+        <ul class="pie-enlaces">
+          <li><a href="/privacidad">Aviso de privacidad</a></li>
+          <li><a href="/borrar-cuenta">Borrar mi cuenta</a></li>
+          <li><a href="mailto:contacto@argonscy.com">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="pie-base">
+        <p>Gavilán es un proyecto de <a href="https://argonscy.com" target="_blank" rel="noopener noreferrer">ARGON</a>.</p>
+        <p>Hecho en Yucatán, México.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,19 +1,57 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No encontrada · Gavilán</title>
-<style>
-  body { margin: 0; background: #F5F4F1; color: #1B1A19; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
-  a { color: #E2582B; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No encontrada · Gavilán</title>
+  <meta name="theme-color" content="#E2582B">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<main>
-  <h1>Esta página no existe</h1>
-  <p><a href="/">Ir al inicio de Gavilán</a></p>
-</main>
+  <div class="franja-marca" aria-hidden="true"></div>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-interior">
+      <a class="marca-enlace" href="/" aria-label="Gavilán, ir al inicio">
+        <img class="marca-logo" src="img/gavilan-logo.webp" alt="Logo de Gavilán" width="512" height="293" decoding="async">
+        <span class="marca-nombre">Gavilán</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="pagina-404">
+    <div class="contenedor">
+      <div class="caja-404">
+        <img src="img/gavilan-logo.webp" alt="Logo de Gavilán" width="512" height="293" decoding="async">
+        <h1>Esta página no existe</h1>
+        <p>Puede que el enlace haya cambiado o esté mal escrito.</p>
+        <a class="boton boton-primario" href="/">Ir al inicio de Gavilán</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <div class="pie-superior">
+        <a class="pie-marca" href="/">
+          <img src="img/gavilan-logo.webp" alt="" width="512" height="293" decoding="async" loading="lazy" aria-hidden="true">
+          <span>Gavilán · Punto de venta para tu negocio</span>
+        </a>
+
+        <ul class="pie-enlaces">
+          <li><a href="/privacidad">Aviso de privacidad</a></li>
+          <li><a href="/borrar-cuenta">Borrar mi cuenta</a></li>
+          <li><a href="mailto:contacto@argonscy.com">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="pie-base">
+        <p>Gavilán es un proyecto de <a href="https://argonscy.com" target="_blank" rel="noopener noreferrer">ARGON</a>.</p>
+        <p>Hecho en Yucatán, México.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

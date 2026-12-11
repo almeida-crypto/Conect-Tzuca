@@ -1,8 +1,67 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "design-lab", "runtimeExecutable": "node", "runtimeArgs": ["design-lab/server.js"], "port": 4173 },
-    { "name": "gavilan-web", "runtimeExecutable": "node", "runtimeArgs": ["design-lab/server.js", "gavilan_app/build/web", "4180"], "port": 4180 },
-    { "name": "panel-web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "panel-web", "run", "dev", "--", "--port", "3100"], "port": 3100 }
+    {
+      "name": "design-lab",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "design-lab/server.js"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "gavilan-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "design-lab/server.js",
+        "gavilan_app/build/web",
+        "4180"
+      ],
+      "port": 4180
+    },
+    {
+      "name": "panel-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "panel-web",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "gavilan-pagina",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "cloudflare",
+        "wrangler",
+        "dev",
+        "-c",
+        "cloudflare/wrangler.gavilan.jsonc",
+        "--port",
+        "4190"
+      ],
+      "port": 4190
+    },
+    {
+      "name": "argon-pagina",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "cloudflare",
+        "wrangler",
+        "dev",
+        "-c",
+        "../ARGONSCY/wrangler.jsonc",
+        "--port",
+        "4191"
+      ],
+      "port": 4191
+    }
   ]
 }

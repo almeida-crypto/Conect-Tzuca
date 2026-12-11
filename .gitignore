@@ -31,3 +31,6 @@ gavilan_app/.dart_tool/
 
 # Cloudflare (cache local de wrangler)
 .wrangler/
+
+# Capturas PNG crudas para la web (se regeneran con test/web_assets_test.dart)
+play-store/web-capturas/

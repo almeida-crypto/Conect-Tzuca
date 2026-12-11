@@ -1,54 +1,677 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gavilán · Punto de venta</title>
-<meta name="description" content="Gavilán: punto de venta para tienditas, fondas, papelerías y tiendas de ropa. Cobra, lleva tu inventario, fiados y la caja, aunque no haya internet.">
-<style>
-  :root { --tinta: #1B1A19; --suave: #66625D; --marca: #E2582B; --fondo: #F5F4F1; --linea: #E3E0DA; --tarjeta: #FFFFFF; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta);
-         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
-  h2 { font-size: 20px; margin: 32px 0 10px; }
-  .sub { color: var(--suave); font-size: 18px; margin: 0 0 24px; }
-  .marca { color: var(--marca); }
-  .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
-  .lista li { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; }
-  .lista b { display: block; }
-  .aviso { background: var(--tarjeta); border-left: 4px solid var(--marca); border-radius: 8px; padding: 14px 16px; margin-top: 28px; }
-  a { color: var(--marca); }
-  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 14px; }
-  footer a { margin-right: 16px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gavilán · Punto de venta para negocios de Yucatán</title>
+  <meta name="description" content="El punto de venta de tu negocio, aunque no haya internet. Cobra, fía, aparta y lleva tu inventario desde tu celular o tu computadora. Hecho en Yucatán.">
+  <meta name="theme-color" content="#E2582B">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://gavilan.argonscy.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Gavilán">
+  <meta property="og:url" content="https://gavilan.argonscy.com/">
+  <meta property="og:title" content="Gavilán · Punto de venta para negocios de Yucatán">
+  <meta property="og:description" content="Cobra, fía, aparta y lleva tu inventario desde tu celular o tu computadora, aunque no haya internet.">
+  <meta property="og:image" content="https://gavilan.argonscy.com/img/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gavilán: punto de venta en celular y computadora para negocios de Yucatán">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gavilán · Punto de venta para negocios de Yucatán">
+  <meta name="twitter:description" content="Cobra, fía, aparta y lleva tu inventario desde tu celular o tu computadora, aunque no haya internet.">
+  <meta name="twitter:image" content="https://gavilan.argonscy.com/img/compartir.png">
+
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<main>
-  <h1><span class="marca">Gavilán</span> · Punto de venta</h1>
-  <p class="sub">Para tienditas, fondas, papelerías, ferreterías y tiendas de ropa y zapatos. Cobra, lleva tu
-  inventario, los fiados y la caja desde tu celular, aunque no haya internet.</p>
+  <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
+  <div class="franja-marca" aria-hidden="true"></div>
 
-  <h2>Qué puedes hacer</h2>
-  <ul class="lista">
-    <li><b>Cobrar rápido</b> Con lector de códigos, efectivo, tarjeta o transferencia, y ticket por WhatsApp.</li>
-    <li><b>Inventario</b> Existencias, avisos de mínimo, tallas y colores, y conteo de la tienda.</li>
-    <li><b>Fiados y apartados</b> Quién te debe, abonos, apartados con sus reglas y saldo a favor.</li>
-    <li><b>Corte de caja</b> Cuánto debe haber en el cajón y qué se vendió en el día.</li>
-    <li><b>Sin internet</b> Todo funciona sin señal y se respalda solo cuando vuelve.</li>
-    <li><b>Tu equipo</b> Cajeros con su propio acceso, sin ver lo que solo le toca al dueño.</li>
-  </ul>
+  <header class="encabezado">
+    <div class="contenedor encabezado-interior">
+      <a class="marca-enlace" href="/" aria-label="Gavilán, ir al inicio">
+        <img class="marca-logo marca-logo-vuelo" src="img/gavilan-logo.webp" alt="Logo de Gavilán" width="512" height="293" decoding="async">
+        <span class="marca-nombre">Gavilán</span>
+      </a>
 
-  <div class="aviso">
-    <b>Beta cerrada.</b> Gavilán se está probando con negocios de la región antes de publicarse para todos.
-    Si quieres participar, escríbenos a <a href="mailto:contacto@argonscy.com">contacto@argonscy.com</a>.
-  </div>
+      <nav class="nav-principal" aria-label="Secciones de la página">
+        <a href="#recorrido">Ver la app</a>
+        <a href="#computadora">En computadora</a>
+        <a href="#negocios">Negocios</a>
+        <a href="#equipo">Tu equipo</a>
+      </nav>
 
-  <footer>
-    <p><a href="privacidad.html">Aviso de privacidad</a><a href="borrar-cuenta.html">Borrar mi cuenta</a><a href="mailto:contacto@argonscy.com">Contacto</a></p>
-    <p>Gavilán es un proyecto de ARGON.</p>
+      <div class="encabezado-acciones">
+        <a class="boton boton-primario boton-compacto"
+           href="https://wa.me/529971288373?text=Hola%2C%20quiero%20probar%20Gavil%C3%A1n%20en%20mi%20negocio"
+           target="_blank"
+           rel="noopener noreferrer">
+          <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
+            <path d="M9.5 9.2c.3-.5.7-.5 1-.1l.8 1.2c.2.3.1.7-.1 1l-.4.4a6.4 6.4 0 0 0 2.5 2.5l.4-.4c.3-.2.7-.3 1-.1l1.2.8c.4.3.4.7-.1 1-.8.7-1.9.8-3 .3a9.2 9.2 0 0 1-4.1-4.1c-.5-1.1-.4-2.2.3-3Z"/>
+          </svg>
+          <span>Quiero probarla</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. INICIO -->
+    <section class="inicio" aria-labelledby="titulo-inicio">
+      <div class="contenedor inicio-rejilla">
+        <div class="inicio-texto">
+          <h1 id="titulo-inicio" class="inicio-titulo">
+            El punto de venta de tu negocio, <span class="acento">aunque no haya internet.</span>
+          </h1>
+          <p class="inicio-subtitulo">
+            Cobra, fía, aparta y lleva tu inventario desde tu celular o tu computadora.
+          </p>
+          <div class="inicio-acciones">
+            <a class="boton boton-primario"
+               href="https://wa.me/529971288373?text=Hola%2C%20quiero%20probar%20Gavil%C3%A1n%20en%20mi%20negocio"
+               target="_blank"
+               rel="noopener noreferrer">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
+                <path d="M9.5 9.2c.3-.5.7-.5 1-.1l.8 1.2c.2.3.1.7-.1 1l-.4.4a6.4 6.4 0 0 0 2.5 2.5l.4-.4c.3-.2.7-.3 1-.1l1.2.8c.4.3.4.7-.1 1-.8.7-1.9.8-3 .3a9.2 9.2 0 0 1-4.1-4.1c-.5-1.1-.4-2.2.3-3Z"/>
+              </svg>
+              <span>Quiero probarla</span>
+            </a>
+            <a class="boton boton-secundario" href="#recorrido">
+              <span>Ver la app</span>
+              <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="m19 12-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+          <p class="inicio-nota">
+            <span class="punto-estado" aria-hidden="true"></span>
+            <span>Prueba abierta con negocios de Yucatán, sin costo durante la beta.</span>
+          </p>
+        </div>
+
+        <div class="inicio-escena">
+          <div class="inicio-aura" aria-hidden="true"></div>
+
+          <!-- Vista de computadora detrás del celular (solo se carga y muestra desde 768 px) -->
+          <div class="hero-compu" aria-hidden="true">
+            <div class="monitor">
+              <div class="monitor-marco">
+                <div class="monitor-camara"></div>
+                <div class="monitor-pantalla">
+                  <picture>
+                    <source media="(min-width: 768px)" srcset="img/app/compu-cobrar.webp" type="image/webp">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'/%3E"
+                         alt="Gavilán en computadora mostrando la pantalla de cobro de Abarrotes Doña Mary"
+                         width="1280"
+                         height="800"
+                         decoding="async">
+                  </picture>
+                </div>
+              </div>
+              <div class="monitor-base"></div>
+            </div>
+          </div>
+
+          <!-- Celular principal en primer plano -->
+          <div class="celular celular-flotante">
+            <div class="celular-altavoz" aria-hidden="true"></div>
+            <div class="celular-pantalla">
+              <img src="img/app/celular-cobrar.webp"
+                   alt="Pantalla real de Gavilán en celular para cobrar productos en Abarrotes Doña Mary"
+                   width="720"
+                   height="1480"
+                   decoding="async"
+                   fetchpriority="high">
+            </div>
+            <div class="celular-barra" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CINTA DE CONFIANZA -->
+    <section class="cinta-confianza" aria-label="Ventajas principales">
+      <div class="contenedor">
+        <ul class="cinta-lista revelar">
+          <li class="cinta-item">
+            <span class="cinta-icono cinta-icono-cenote" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h.01"/>
+                <path d="M8.5 16.4a5 5 0 0 1 7 0"/>
+                <path d="M5 12.9a10 10 0 0 1 5.2-2.7"/>
+                <path d="M19 12.9a10 10 0 0 0-2-.9"/>
+                <path d="M2 2l20 20"/>
+              </svg>
+            </span>
+            <div>
+              <p class="cinta-titulo">Funciona sin internet</p>
+              <p class="cinta-texto">Sigue cobrando si se cae la señal; cuando vuelve, todo se respalda solo.</p>
+            </div>
+          </li>
+
+          <li class="cinta-item">
+            <span class="cinta-icono cinta-icono-marca" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="14" height="10" rx="2"/>
+                <path d="M6 18h6"/>
+                <path d="M9 14v4"/>
+                <rect x="16" y="9" width="6" height="11" rx="1.5"/>
+                <path d="M19 17.5h.01"/>
+              </svg>
+            </span>
+            <div>
+              <p class="cinta-titulo">Celular y computadora</p>
+              <p class="cinta-texto">Úsalo en tu teléfono o en el mostrador con teclado y pantalla grande.</p>
+            </div>
+          </li>
+
+          <li class="cinta-item">
+            <span class="cinta-icono cinta-icono-izamal" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.9 4.9 1.4 1.4"/>
+                <path d="m17.7 17.7 1.4 1.4"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.3 17.7-1.4 1.4"/>
+                <path d="m19.1 4.9-1.4 1.4"/>
+              </svg>
+            </span>
+            <div>
+              <p class="cinta-titulo">Hecho en Yucatán</p>
+              <p class="cinta-texto">Diseñado para la forma real en que trabajan los negocios de la región.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. RECORRIDO POR LA APP -->
+    <section id="recorrido" class="seccion recorrido" aria-labelledby="titulo-recorrido">
+      <div class="contenedor">
+        <div class="seccion-cabecera revelar">
+          <h2 id="titulo-recorrido" class="seccion-titulo">Conoce la app por dentro</h2>
+          <p class="seccion-subtitulo">
+            Estas son pantallas reales de Gavilán en una tiendita de ejemplo. Elige cada paso para ver cómo se trabaja en el día a día.
+          </p>
+        </div>
+
+        <div class="pestanas-envoltura">
+          <div class="pestanas" role="tablist" aria-label="Pantallas de Gavilán">
+            <button type="button"
+                    class="pestana"
+                    id="tab-cobrar"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-cobrar"
+                    data-paso="cobrar">
+              <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 9h10"/>
+                <path d="M7 14h4"/>
+                <path d="M15 14h2"/>
+              </svg>
+              <span>Cobrar</span>
+              <span class="pestana-progreso" aria-hidden="true"></span>
+            </button>
+
+            <button type="button"
+                    class="pestana"
+                    id="tab-inventario"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-inventario"
+                    tabindex="-1"
+                    data-paso="inventario">
+              <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+              <span>Inventario</span>
+              <span class="pestana-progreso" aria-hidden="true"></span>
+            </button>
+
+            <button type="button"
+                    class="pestana"
+                    id="tab-fiados"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-fiados"
+                    tabindex="-1"
+                    data-paso="fiados">
+              <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                <path d="M8 7h8"/>
+                <path d="M8 11h6"/>
+              </svg>
+              <span>Fiados</span>
+              <span class="pestana-progreso" aria-hidden="true"></span>
+            </button>
+
+            <button type="button"
+                    class="pestana"
+                    id="tab-caja"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-caja"
+                    tabindex="-1"
+                    data-paso="caja">
+              <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+              </svg>
+              <span>Caja</span>
+              <span class="pestana-progreso" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="recorrido-cuerpo">
+          <div class="recorrido-celular-zona revelar" id="recorrido-escena">
+            <div class="celular">
+              <div class="celular-altavoz" aria-hidden="true"></div>
+              <div class="celular-pantalla">
+                <img id="recorrido-img"
+                     class="pantalla-img"
+                     src="img/app/celular-cobrar.webp"
+                     alt="Pantalla de Cobrar en Gavilán: catálogo rápido de productos y botón Cobrar en verde"
+                     width="720"
+                     height="1480"
+                     decoding="async"
+                     loading="lazy">
+              </div>
+              <div class="celular-barra" aria-hidden="true"></div>
+            </div>
+
+            <div class="recorrido-indicador">
+              <button type="button" class="recorrido-flecha" id="paso-anterior" aria-label="Pantalla anterior">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <span id="recorrido-contador" aria-live="polite">1 de 4 · Cobrar</span>
+              <button type="button" class="recorrido-flecha" id="paso-siguiente" aria-label="Pantalla siguiente">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="recorrido-explicacion revelar" data-demora="1">
+            <article class="recorrido-panel" id="panel-cobrar" role="tabpanel" aria-labelledby="tab-cobrar">
+              <h3>Cobra rápido y sin enredos</h3>
+              <p>Atiende a tus clientes sin hacerlos esperar, ya sea buscando el producto en pantalla o escaneando su código.</p>
+              <ul class="recorrido-puntos">
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Toca los productos o usa el lector de códigos</strong> con la cámara del celular o un escáner de mostrador.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Efectivo, tarjeta o transferencia:</strong> registra cómo te pagaron y calcula el cambio al momento.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Ticket por WhatsApp:</strong> manda el comprobante directo al celular de tu cliente sin gastar papel.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="recorrido-panel" id="panel-inventario" role="tabpanel" aria-labelledby="tab-inventario" hidden>
+              <h3>Siempre sabes qué tienes y qué falta</h3>
+              <p>Cada venta descuenta tus existencias en automático, para que nunca te agarre sin mercancía un día movido.</p>
+              <ul class="recorrido-puntos">
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Existencias y aviso cuando algo se acaba:</strong> ve de un vistazo qué productos ya están bajos para surtir a tiempo.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Tallas y colores:</strong> ideal si vendes ropa, zapatos o artículos con varias presentaciones.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Conteo de la tienda:</strong> revisa tu estante contra el sistema sin cerrar el negocio ni perder el hilo.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="recorrido-panel" id="panel-fiados" role="tabpanel" aria-labelledby="tab-fiados" hidden>
+              <h3>Cuentas claras sin depender de libretas</h3>
+              <p>Lleva el orden de tus clientes de confianza y olvídate de papeles perdidos o cuentas a medias.</p>
+              <ul class="recorrido-puntos">
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Quién te debe y cuánto:</strong> con fecha del último abono y recordatorio directo por WhatsApp.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Abonos y saldo a favor:</strong> anota cada pago parcial o deja cambio guardado para la próxima compra.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Apartados con sus reglas:</strong> guarda mercancía con anticipo, plazo y seguimiento sencillo.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="recorrido-panel" id="panel-caja" role="tabpanel" aria-labelledby="tab-caja" hidden>
+              <h3>Cierra el día con las cuentas exactas</h3>
+              <p>Al terminar el turno sabes exactamente qué entró, qué salió en gastos y cuánto dejaste de ganancia.</p>
+              <ul class="recorrido-puntos">
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Cuánto debe haber en el cajón:</strong> suma fondo inicial, ventas en efectivo, abonos y descuenta gastos.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Corte del día:</strong> separa efectivo, tarjeta, transferencias y lo vendido fiado en una sola vista.</span>
+                </li>
+                <li>
+                  <span class="punto-marca" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span><strong>Lo que se vendió:</strong> consulta tu venta total y la ganancia real del turno en segundos.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EN LA COMPUTADORA TAMBIÉN -->
+    <section id="computadora" class="seccion computadora" aria-labelledby="titulo-computadora">
+      <div class="contenedor computadora-disposicion">
+        <div class="computadora-copia revelar">
+          <h2 id="titulo-computadora">En la computadora también</h2>
+          <p>
+            En el mostrador, con teclado y lector de códigos. Atajos como <kbd>F2</kbd> para cobrar.
+          </p>
+
+          <div class="atajos-fila" aria-label="Ejemplos de atajos de teclado">
+            <span class="atajo"><kbd>F2</kbd> cobrar</span>
+            <span class="atajo"><kbd>Esc</kbd> vaciar</span>
+            <span class="atajo"><kbd>F1</kbd> ver atajos</span>
+          </div>
+
+          <div class="compu-selector" role="group" aria-label="Elegir pantalla de computadora">
+            <button type="button" class="compu-chip" data-compu-paso="cobrar" aria-pressed="true">Cobrar</button>
+            <button type="button" class="compu-chip" data-compu-paso="inventario" aria-pressed="false">Inventario</button>
+            <button type="button" class="compu-chip" data-compu-paso="fiados" aria-pressed="false">Fiados</button>
+            <button type="button" class="compu-chip" data-compu-paso="caja" aria-pressed="false">Caja</button>
+          </div>
+        </div>
+
+        <div class="computadora-marco-zona revelar" data-demora="1">
+          <div class="monitor">
+            <div class="monitor-marco">
+              <div class="monitor-camara" aria-hidden="true"></div>
+              <div class="monitor-pantalla">
+                <img id="compu-img"
+                     class="pantalla-img"
+                     src="img/app/compu-cobrar.webp"
+                     alt="Gavilán en computadora mostrando la pantalla de Cobrar con la cuenta a la derecha y atajos de teclado"
+                     width="1280"
+                     height="800"
+                     decoding="async"
+                     loading="lazy">
+              </div>
+            </div>
+            <div class="monitor-base" aria-hidden="true"></div>
+          </div>
+          <p class="monitor-pie-nota" id="compu-pie">Vista de computadora · Cobrar en Abarrotes Doña Mary</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PARA QUÉ NEGOCIOS -->
+    <section id="negocios" class="seccion negocios" aria-labelledby="titulo-negocios">
+      <div class="contenedor">
+        <div class="seccion-cabecera revelar">
+          <h2 id="titulo-negocios" class="seccion-titulo">Hecho para el comercio de todos los días</h2>
+          <p class="seccion-subtitulo">
+            Se adapta a tu mostrador y a lo que vendes, ya sea por pieza, por kilo o por talla.
+          </p>
+        </div>
+
+        <ul class="negocios-lista">
+          <li class="negocio-ficha revelar">
+            <span class="negocio-icono negocio-icono-1" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l1-4h16l1 4"/>
+                <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+                <path d="M5 12v8h14v-8"/>
+                <path d="M10 20v-5h4v5"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Tienditas y abarrotes</h3>
+              <p>Cobra por pieza o a granel con lector de códigos y lleva los fiados de tus vecinos al día.</p>
+            </div>
+          </li>
+
+          <li class="negocio-ficha revelar" data-demora="1">
+            <span class="negocio-icono negocio-icono-2" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14h18"/>
+                <path d="M5 14a7 7 0 0 1 14 0"/>
+                <path d="M4 18h16"/>
+                <path d="M12 4v3"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Fondas y cocinas</h3>
+              <p>Marca guisos, aguas y platillos con un toque para cobrar rápido a la hora pico.</p>
+            </div>
+          </li>
+
+          <li class="negocio-ficha revelar" data-demora="2">
+            <span class="negocio-icono negocio-icono-3" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                <path d="m15 5 4 4"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Papelerías</h3>
+              <p>Ordena cientos de artículos pequeños por nombre o código y recibe aviso cuando faltan.</p>
+            </div>
+          </li>
+
+          <li class="negocio-ficha revelar" data-demora="1">
+            <span class="negocio-icono negocio-icono-4" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Ferreterías</h3>
+              <p>Encuentra tornillos, piezas y herramientas al instante y lleva el control real de tu bodega.</p>
+            </div>
+          </li>
+
+          <li class="negocio-ficha revelar" data-demora="2">
+            <span class="negocio-icono negocio-icono-5" aria-hidden="true">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Ropa y zapatos</h3>
+              <p>Controla tallas, colores y apartados con anticipos y fechas claras para tus clientes.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. TU EQUIPO -->
+    <section id="equipo" class="seccion equipo" aria-labelledby="titulo-equipo">
+      <div class="contenedor equipo-disposicion">
+        <div class="equipo-copia revelar">
+          <h2 id="titulo-equipo">Tu equipo atiende, tú mantienes el control</h2>
+          <p>
+            Tus cajeros entran con su propio acceso y no ven lo que solo le toca al dueño.
+          </p>
+        </div>
+
+        <div class="equipo-tarjetas revelar" data-demora="1">
+          <div class="acceso-bloque">
+            <div class="acceso-cabecera">
+              <span class="acceso-icono cinta-icono-cenote" aria-hidden="true">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="m16 11 2 2 4-4"/>
+                </svg>
+              </span>
+              <h3>Acceso de cajero</h3>
+            </div>
+            <ul class="acceso-lista">
+              <li>
+                <svg class="icono icono-sm" style="color: var(--cenote);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Cobra ventas y manda tickets</span>
+              </li>
+              <li>
+                <svg class="icono icono-sm" style="color: var(--cenote);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Registra abonos de fiados</span>
+              </li>
+              <li>
+                <svg class="icono icono-sm" style="color: var(--cenote);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Abre y cierra su propio turno</span>
+              </li>
+              <li class="oculto-cajero">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Sin acceso a costos ni ganancias</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="acceso-bloque acceso-bloque-dueno">
+            <div class="acceso-cabecera">
+              <span class="acceso-icono cinta-icono-marca" aria-hidden="true">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <h3>Solo para el dueño</h3>
+            </div>
+            <ul class="acceso-lista">
+              <li>
+                <svg class="icono icono-sm" style="color: var(--marca-oscuro);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Costos de compra y ganancia real</span>
+              </li>
+              <li>
+                <svg class="icono icono-sm" style="color: var(--marca-oscuro);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Cambios de precios e inventario</span>
+              </li>
+              <li>
+                <svg class="icono icono-sm" style="color: var(--marca-oscuro);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Cortes de caja de cada turno</span>
+              </li>
+              <li>
+                <svg class="icono icono-sm" style="color: var(--marca-oscuro);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Dar o quitar acceso cuando quieras</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BETA CERRADA -->
+    <section id="beta" class="beta" aria-labelledby="titulo-beta">
+      <div class="contenedor">
+        <div class="beta-caja revelar">
+          <img class="beta-sello" src="img/gavilan-logo.webp" alt="" width="512" height="293" decoding="async" loading="lazy" aria-hidden="true">
+
+          <div class="beta-contenido">
+            <div class="beta-texto">
+              <h2 id="titulo-beta">Prueba Gavilán en tu negocio</h2>
+              <p>
+                Gavilán se está probando con negocios de la región. Durante la prueba tienes todo incluido, sin costo.
+              </p>
+            </div>
+
+            <div class="beta-acciones">
+              <a class="boton boton-primario"
+                 href="https://wa.me/529971288373?text=Hola%2C%20quiero%20probar%20Gavil%C3%A1n%20en%20mi%20negocio"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
+                  <path d="M9.5 9.2c.3-.5.7-.5 1-.1l.8 1.2c.2.3.1.7-.1 1l-.4.4a6.4 6.4 0 0 0 2.5 2.5l.4-.4c.3-.2.7-.3 1-.1l1.2.8c.4.3.4.7-.1 1-.8.7-1.9.8-3 .3a9.2 9.2 0 0 1-4.1-4.1c-.5-1.1-.4-2.2.3-3Z"/>
+                </svg>
+                <span>Quiero probarla</span>
+              </a>
+              <p class="beta-alternativa">
+                ¿Prefieres correo? <a href="mailto:contacto@argonscy.com?subject=Quiero%20probar%20Gavil%C3%A1n">contacto@argonscy.com</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. PIE -->
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <div class="pie-superior">
+        <a class="pie-marca" href="/">
+          <img src="img/gavilan-logo.webp" alt="" width="512" height="293" decoding="async" loading="lazy" aria-hidden="true">
+          <span>Gavilán · Punto de venta para tu negocio</span>
+        </a>
+
+        <ul class="pie-enlaces">
+          <li><a href="/privacidad">Aviso de privacidad</a></li>
+          <li><a href="/borrar-cuenta">Borrar mi cuenta</a></li>
+          <li><a href="mailto:contacto@argonscy.com">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="pie-base">
+        <p>Gavilán es un proyecto de <a href="https://argonscy.com" target="_blank" rel="noopener noreferrer">ARGON</a>.</p>
+        <p>Hecho en Yucatán, México.</p>
+      </div>
+    </div>
   </footer>
-</main>
 </body>
 </html>
