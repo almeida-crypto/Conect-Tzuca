@@ -1,0 +1,7 @@
+# Cabeceras que Cloudflare agrega a la app web (app.argonscy.com). Las reglas de qué puede cargar la página
+# van en index.html (Content-Security-Policy); aquí va lo que una etiqueta <meta> no puede poner.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=()

@@ -5,7 +5,9 @@
   "scripts": {
     "login": "wrangler login",
     "quien-soy": "wrangler whoami",
-    "publicar-gavilan": "wrangler deploy -c wrangler.gavilan.jsonc"
+    "publicar-gavilan": "wrangler deploy -c wrangler.gavilan.jsonc",
+    "compilar-app": "cd ../gavilan_app && flutter build web --release --no-web-resources-cdn",
+    "publicar-app": "wrangler deploy -c wrangler.app.jsonc"
   },
   "devDependencies": {
     "wrangler": "4.172.1"

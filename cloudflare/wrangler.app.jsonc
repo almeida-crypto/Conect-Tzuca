@@ -1,0 +1,17 @@
+// App web de Gavilán (la caja para computadora) en app.argonscy.com.
+// Son los archivos de `flutter build web --release --no-web-resources-cdn`: el navegador baja la app de aquí
+// y después habla directo con Supabase, igual que el celular. Cloudflare no toca los datos.
+{
+  "name": "gavilan-app",
+  "compatibility_date": "2026-11-01",
+  "send_metrics": false,
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../gavilan_app/build/web",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "app.argonscy.com", "custom_domain": true }
+  ]
+}

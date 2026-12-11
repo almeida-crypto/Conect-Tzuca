@@ -124,7 +124,8 @@ Prioridad: **Alta** = sin esto no se puede usar con un negocio real · **Media**
 - [x] **Baja** · Propinas en el restaurante: al cobrar, en el ticket, en el corte y en Reportes. *19/11/2026*
 - [x] **Baja** · Repartir propinas (opcional): a quién, partes iguales o a mano; sale del efectivo. *19/11/2026*
 - [x] **Media** · Mostrador en la computadora: la misma app abierta en el navegador cobra, fía, lleva inventario, caja, mesas y equipo. Menú a la izquierda, la cuenta siempre a la derecha y lector láser USB sin tocar nada. *11/11/2026*
-- [ ] **Media** · Publicar la app web (`flutter build web --release --no-web-resources-cdn`) en Vercel o similar, con su dominio. Necesita que el usuario cree la cuenta.
+- [x] ~~Publicar la app web~~ — en línea en **https://app.argonscy.com** (Cloudflare, gratis, con la misma cuenta que las páginas). Para actualizarla: en `cloudflare/`, `npm run compilar-app` y luego `npm run publicar-app`. *11/12/2026*
+- [ ] **Media** · Los enlaces de los correos (confirmar cuenta, nueva contraseña) abren la app del celular. Si alguien se registra en la computadora, la cuenta sí queda confirmada al tocar el enlace, pero la contraseña nueva hay que ponerla desde el celular. Si estorba en la beta, hacer que en la web el enlace regrese a `app.argonscy.com` (agregarla en Supabase → Authentication → URL Configuration).
 - [x] **Media** · La caja de computadora abre sin internet, solo si el dueño lo activa en Más → Esta computadora; ícono en el escritorio con la ventana del navegador. *19/11/2026*
 - [ ] **Media** · Probar el modo sin internet en la computadora del negocio: activarlo, apagar el módem, reiniciar y abrir.
 - [x] **Media** · Mostrador web: atajos de teclado (F2, Esc, + y −, F3, F1, escribir sin dar clic) y cobrar escribiendo el monto con Enter. *12/11/2026*

@@ -77,6 +77,21 @@
         "4192"
       ],
       "port": 4192
+    },
+    {
+      "name": "gavilan-app-web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "cloudflare",
+        "wrangler",
+        "dev",
+        "-c",
+        "cloudflare/wrangler.app.jsonc",
+        "--port",
+        "4193"
+      ],
+      "port": 4193
     }
   ]
 }

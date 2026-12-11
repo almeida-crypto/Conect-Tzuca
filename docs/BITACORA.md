@@ -1241,3 +1241,12 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - En ARGON, Lithium pasó a activa con su emblema; además las tarjetas ya no se salen de su columna en pantallas medianas.
 - `.claude/launch.json` tiene `lithium-pagina` (4192).
 - Revisado en línea: las páginas responden 200, lo que no existe da 404, sin errores en la consola.
+
+## 11/12/2026 — App web publicada en app.argonscy.com
+
+- La caja para computadora ya está en internet: **https://app.argonscy.com**. Son los archivos de `flutter build web --release --no-web-resources-cdn`; Cloudflare solo los entrega y la app habla directo con Supabase, igual que el celular (no hay servidor propio).
+- Configuración: `cloudflare/wrangler.app.jsonc` (Worker `gavilan-app`, carpeta `gavilan_app/build/web`, cualquier ruta abre la app). Scripts nuevos en `cloudflare/package.json`: `compilar-app` y `publicar-app`. `gavilan_app/web/_headers` agrega cabeceras de seguridad (no meter la app en marcos, sin rastreo del tipo de archivo, sin ubicación/micrófono/pagos/USB; la cámara sí, por el lector).
+- Probado en local (wrangler, puerto 4193, `gavilan-app-web` en `.claude/launch.json`) y en línea: abre sin errores, la tiendita de ejemplo cobra y saca ticket, los datos siguen ahí al recargar, y Supabase responde desde la página. Sin archivos del CDN de Google: todo sale de `app.argonscy.com`.
+- Cloudflare mete su script de estadísticas (Web Analytics) en las páginas; en la app lo bloquean las reglas de seguridad, sin afectar nada.
+- Cómo dársela a un negocio: en su computadora, Chrome → `app.argonscy.com`, entrar con la misma cuenta del celular, y en Más → Esta computadora activar que abra sin internet (pone el ícono en el escritorio).
+
