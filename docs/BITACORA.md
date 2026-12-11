@@ -1223,3 +1223,11 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - **https://gavilan.argonscy.com** ya está en línea: inicio nuevo (`play-store/web/index.html`: qué hace Gavilán y aviso de beta cerrada), `/privacidad`, `/borrar-cuenta` y una página 404. Se publica como Worker de archivos estáticos (sin código de servidor) con el dominio propio, sin dirección `workers.dev` ni vistas previas (`cloudflare/wrangler.gavilan.jsonc`). Las direcciones con `.html` redirigen a las cortas; en la ficha y los formularios van las cortas.
 - Revisado: las páginas responden 200, lo que no existe da 404 y el correo de contacto aparece en el aviso de privacidad.
 
+## 11/12/2026 — Páginas de ARGON y de Gavilán publicadas
+
+- **ARGON** vive en su propio repositorio privado (`almeida-crypto/argonscy`, carpeta `C:\Users\mende\ARGONSCY`), separado de Gavilán (decisión 148). Antigravity hizo el diseño con tres tareas escritas aquí (`PROMPT-ANTIGRAVITY*.md`): primera versión con la "tabla de elementos", luego qué hacemos, WhatsApp, redes y calor local, y al final el logo de cada negocio en su tarjeta. Publicada en https://argonscy.com y https://www.argonscy.com.
+- En la revisión se encontró que el video del logo de ARGON se descargaba también en celular (200 KB): ahora solo carga en computadora y usa el MP4 (92 KB), que pesa la mitad que el WebM.
+- **Gavilán**: página nueva hecha con Antigravity con capturas **reales** de la app. Para sacarlas se agregó `test/web_assets_test.dart` (tiendita de ejemplo, celular 360×740 y computadora 1280×800) y `play-store/capturas_a_webp.py` (las pasa a WebP de 21 a 50 KB). Se comprobó que el texto de privacidad y de borrar cuenta no cambió (comparación palabra por palabra). Publicada en https://gavilan.argonscy.com.
+- `.claude/launch.json` tiene `gavilan-pagina` (4190) y `argon-pagina` (4191) para verlas como en Cloudflare antes de publicar.
+- Revisado en línea: las páginas responden 200, lo que no existe da 404 y no hay errores en la consola.
+

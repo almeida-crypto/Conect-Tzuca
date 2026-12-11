@@ -191,7 +191,9 @@ Guía completa en [play-store/GUIA-PRUEBA-CERRADA.md](../play-store/GUIA-PRUEBA-
 ## Marca ARGON y páginas (`argonscy.com`)
 Ver decisiones 142-147 y la bitácora del 09-10/12/2026.
 - [x] **Alta** · Dominio `argonscy.com` en Cloudflare, con verificación en dos pasos y renovación automática. *09/12/2026*
-- [ ] **Media** · Página principal de ARGON en `argonscy.com`: vive en su propio repositorio privado `almeida-crypto/argonscy` (carpeta `C:\Users\mende\ARGONSCY`), con la tarea para Antigravity en `PROMPT-ANTIGRAVITY.md`. Falta que Antigravity haga la primera versión, revisarla y publicarla.
+- [x] **Media** · Página principal de ARGON publicada en https://argonscy.com (y www), repositorio privado `almeida-crypto/argonscy`, hecha con Antigravity y revisada. Se publica con `npx --prefix ../PROYEC-INVEN/cloudflare wrangler deploy` desde `C:\Users\mende\ARGONSCY`. *11/12/2026*
+- [x] **Media** · Nueva página de Gavilán con capturas reales (celular y computadora) publicada en https://gavilan.argonscy.com. Capturas: `test/web_assets_test.dart` + `play-store/capturas_a_webp.py`. *11/12/2026*
+- [ ] **Baja** · Volver a sacar las capturas de la página cuando la app cambie de forma visible.
 - [ ] **Media** · Página de Lithium en `lithium.argonscy.com` (catálogo con WhatsApp), en su propio repositorio privado `almeida-crypto/lithium` (por crear). El amigo no usa nada técnico: edita a lo más una hoja de Google, o pasa los cambios. Si el amigo quiere su correo, crear `lithium@argonscy.com` hacia su Gmail (él verifica el destino).
 - [ ] **Baja** · Anotar por escrito el trato 50/50 (el usuario hace lo técnico; el amigo, publicidad, logos e impresión 3D). Acceso del amigo a Cloudflare solo si lo necesita.
 - [ ] **Baja** · Cuando `contacto@` sea el general de ARGON, que Gavilán envíe como `gavilan@argonscy.com` (Supabase → SMTP).
