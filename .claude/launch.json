@@ -62,6 +62,21 @@
         "4191"
       ],
       "port": 4191
+    },
+    {
+      "name": "lithium-pagina",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "cloudflare",
+        "wrangler",
+        "dev",
+        "-c",
+        "../LITHIUM/wrangler.jsonc",
+        "--port",
+        "4192"
+      ],
+      "port": 4192
     }
   ]
 }

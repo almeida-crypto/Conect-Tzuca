@@ -1231,3 +1231,13 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - `.claude/launch.json` tiene `gavilan-pagina` (4190) y `argon-pagina` (4191) para verlas como en Cloudflare antes de publicar.
 - Revisado en línea: las páginas responden 200, lo que no existe da 404 y no hay errores en la consola.
 
+## 11/12/2026 — Vista previa de LithiumLab 3D publicada
+
+- Repositorio privado `almeida-crypto/lithium` (carpeta `C:\Users\mende\LITHIUM`), publicado en https://lithium.argonscy.com con el mismo esquema que ARGON (Worker de archivos estáticos, sin servidor).
+- Del PDF del catálogo del taller salieron 36 productos con código, categoría, precio y foto (`sitio/productos.json`, fotos WebP). El PDF no se guarda en ningún repositorio.
+- Antigravity hizo la página con `PROMPT-ANTIGRAVITY.md`: inicio "capa por capa", catálogo con filtros y buscador, tarjetas que se inclinan en 3D, ficha con medidas (por ahora "pregúntanos"), "Mi lista" guardada en el celular que manda un solo mensaje de WhatsApp con el total, piezas a medida, materiales y cómo pedir.
+- El logo lo eligió el usuario en Google Flow (versión limpia del logo original del amigo, con "LITHIUMLAB 3D" abajo). Se le quitó el fondo y se usa en encabezado, pie, ícono, la animación del inicio y la imagen para compartir. La intro en video (2.8 MB) solo se carga en computadora.
+- En la revisión se encontró que en celular se descargaban las 36 fotos de golpe (~760 KB): ahora cada foto se descarga cuando su tarjeta está por verse (unos 66 KB al abrir).
+- En ARGON, Lithium pasó a activa con su emblema; además las tarjetas ya no se salen de su columna en pantallas medianas.
+- `.claude/launch.json` tiene `lithium-pagina` (4192).
+- Revisado en línea: las páginas responden 200, lo que no existe da 404, sin errores en la consola.
