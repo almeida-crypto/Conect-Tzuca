@@ -292,13 +292,16 @@ class SheetHeader extends StatelessWidget {
 }
 
 /// Abre una hoja inferior con el estilo Gavilán (esquinas redondas, asa para arrastrar, teclado considerado).
+///
+/// `useSafeArea` solo cuida arriba y los lados; abajo se suma el teclado y la barra del sistema (los tres
+/// botones de Android o la rayita de gestos), para que los botones de la hoja no queden tapados.
 Future<T?> showGSheet<T>(BuildContext context, WidgetBuilder builder) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     builder: (ctx) => Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom + MediaQuery.paddingOf(ctx).bottom),
       child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(20, 0, 20, 20), child: builder(ctx)),
     ),
   );

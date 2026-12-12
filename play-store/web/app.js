@@ -323,3 +323,64 @@
     mediaCelular.addEventListener("change", manejarCambioMedia);
   }
 })();
+
+/* Movimiento extra: barra de lectura e inclinación con el mouse */
+(function () {
+  "use strict";
+
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Barra de avance de lectura */
+  var barra = document.querySelector(".progreso-lectura");
+  if (barra) {
+    var pendiente = false;
+    var actualizar = function () {
+      pendiente = false;
+      var raiz = document.documentElement;
+      var recorrido = raiz.scrollHeight - raiz.clientHeight;
+      barra.style.setProperty("--avance", recorrido > 0 ? Math.min(1, raiz.scrollTop / recorrido).toFixed(4) : 0);
+    };
+    window.addEventListener("scroll", function () {
+      if (!pendiente) {
+        pendiente = true;
+        window.requestAnimationFrame(actualizar);
+      }
+    }, { passive: true });
+    actualizar();
+  }
+
+  /* Inclinación suave de los dispositivos al mover el mouse (solo con mouse y sin "reducir movimiento") */
+  var conMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!conMouse.matches || quieto.matches) {
+    return;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-inclinar]"), function (el) {
+    var cuadro = null;
+    var marco = 0;
+
+    el.addEventListener("pointerenter", function () {
+      cuadro = el.getBoundingClientRect();
+    });
+
+    el.addEventListener("pointermove", function (e) {
+      if (!cuadro) {
+        cuadro = el.getBoundingClientRect();
+      }
+      var x = (e.clientX - cuadro.left) / cuadro.width - 0.5;
+      var y = (e.clientY - cuadro.top) / cuadro.height - 0.5;
+      window.cancelAnimationFrame(marco);
+      marco = window.requestAnimationFrame(function () {
+        el.style.setProperty("--incl-y", (x * 10).toFixed(2) + "deg");
+        el.style.setProperty("--incl-x", (y * -8).toFixed(2) + "deg");
+      });
+    });
+
+    el.addEventListener("pointerleave", function () {
+      cuadro = null;
+      window.cancelAnimationFrame(marco);
+      el.style.setProperty("--incl-y", "0deg");
+      el.style.setProperty("--incl-x", "0deg");
+    });
+  });
+})();

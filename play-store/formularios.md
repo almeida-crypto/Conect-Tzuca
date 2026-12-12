@@ -38,7 +38,7 @@ formulario. Deja ese negocio en plan Negocio desde Supabase para que vean todo.
 - Enlace para pedir la eliminación: `https://gavilan.argonscy.com/borrar-cuenta` (URL pública de `web/borrar-cuenta.html`).
 - Dentro de la app: Más → Cuenta y respaldo → Borrar mi cuenta.
 
-## Seguridad de los datos
+## Seguridad de los datos (llenado en Play Console el 11/12/2026)
 **¿Recopila o comparte datos?** Sí, recopila. **No** los comparte con terceros (Supabase es proveedor de servicio que
 guarda los datos por nosotros; eso no cuenta como "compartir").
 
@@ -49,6 +49,7 @@ guarda los datos por nosotros; eso no cuenta como "compartir").
 |---|---|---|---|
 | Información personal → **Dirección de correo** | Sí | Opcional (solo con cuenta) | Funcionalidad de la app, administración de la cuenta |
 | Información personal → **Nombre** | Sí | Opcional | Funcionalidad de la app (clientes de fiado y apartados, nombre del equipo) |
+| Información personal → **ID de usuario** | Sí | Opcional (solo con cuenta) | Funcionalidad de la app, administración de la cuenta |
 | Información personal → **Número de teléfono** | Sí | Opcional | Funcionalidad de la app (teléfono de clientes y proveedores) |
 | Información financiera → **Otra información financiera** | Sí | Opcional | Funcionalidad de la app (ventas, fiados y caja del negocio) |
 | Fotos y videos → **Fotos** | Sí | Opcional | Funcionalidad de la app (fotos de productos, apartados y logo) |

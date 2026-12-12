@@ -6,7 +6,7 @@ sale. (Una cuenta de **organización**, con número D-U-N-S, no tiene este requi
 
 ---
 
-## Antes de invitar a nadie (estado al 10/12/2026)
+## Antes de invitar a nadie (estado al 11/12/2026)
 
 - [x] **Cuenta de desarrollador** personal, pagada y verificada (identidad, comerciante, celular Android y teléfono).
   Falta cambiar el nombre de desarrollador "Almeida-crypto" (sale debajo de la app): tu nombre ahora, ARGON después.
@@ -18,11 +18,12 @@ sale. (Una cuenta de **organización**, con número D-U-N-S, no tiene este requi
 - [x] **Plan de los probadores:** hasta el 31 de marzo de 2027 todo negocio nuevo empieza en plan Negocio.
 - [x] **Páginas publicadas** (10/12/2026): https://gavilan.argonscy.com (inicio), `/privacidad` y `/borrar-cuenta`.
   Para volver a publicar después de un cambio: `npm run publicar-gavilan` en la carpeta `cloudflare/`.
-- [ ] **Probar el correo de confirmación** con una cuenta nueva de prueba (y borrarla después).
+- [x] **Correo de confirmación probado** con `revisor@argonscy.com` (11/12/2026). Se agregó DMARC para que Gmail confíe más.
 - [ ] **Supabase Pro** (25 USD al mes): opcional en la beta, obligatorio antes de abrir a todos. El gratis solo se
   pausa tras 7 días **sin ningún uso** (con probadores no pasa) y no tiene respaldos automáticos.
 - [ ] **Juntar a los probadores:** el Gmail con el que cada uno entra a la Play Store (12 mínimo, mejor 15-20).
-- [ ] **Cuenta de prueba para los revisores de Google** (la creas tú) con su negocio en plan Negocio.
+- [x] **Cuenta de prueba para los revisores de Google:** `revisor@argonscy.com`, ya puesta en Detalles de acceso.
+- [x] **App enviada a revisión** (11/12/2026): 1.15.0 (18) en la prueba cerrada "Alpha", solo México, lista "Testers Gavilán".
 
 ## 1. Cuenta de desarrollador (hecho)
 - Cuenta personal en https://play.google.com/console, 25 USD pagados, identidad verificada el 09/12/2026.
@@ -31,18 +32,16 @@ sale. (Una cuenta de **organización**, con número D-U-N-S, no tiene este requi
 
 ## 2. Crear la app
 - **Crear app** → Nombre "Gavilán · Punto de venta", idioma **Español (Latinoamérica)**, **App**, **Gratis**.
-- **Firma de la app (importante):** cuando te pregunte por la clave de firma, elige **usar tu propia clave**
-  ("Exportar y subir una clave desde un almacén de claves Java") y sigue sus pasos con `gavilan-upload.jks`.
-  Así los amigos que ya instalaron los APK que te he mandado podrán actualizar desde Play sin desinstalar.
-  Si dejas que Google genere una clave nueva, ellos tendrán que **desinstalar** primero; antes de hacerlo deben
-  iniciar sesión y respaldar, o perderán lo que tengan solo en el celular.
-- La contraseña del almacén de claves la escribes tú; no la pongas en ningún archivo del repositorio.
+- **Firma de la app (hecho):** se eligió que **Google genere y guarde la clave**; `gavilan-upload.jks` quedó como
+  llave de subida. Quien tenga un APK que te mandé antes debe iniciar sesión (para respaldar), desinstalarlo e
+  instalar Gavilán desde Play.
+- Paquete `mx.gavilan.gavilan`. Protección automática apagada (se puede prender en Integridad de la app).
 
 ## 3. Contenido de la app y ficha
 - Llena todo con lo que está en `formularios.md` (privacidad, acceso, anuncios, clasificación, público, seguridad
   de datos, eliminación de cuentas).
 - **Ficha principal de Play Store:** textos de `ficha.md` y gráficos de `graficos/`.
-- **Detalles de la app:** categoría Empresa y correo de contacto `contacto@argonscy.com`.
+- **Detalles de la app:** categoría Negocios y correo de contacto `contacto@argonscy.com`.
 
 ## 4. Prueba cerrada
 1. **Pruebas → Prueba cerrada → Crear pista** (puede llamarse "Beta").

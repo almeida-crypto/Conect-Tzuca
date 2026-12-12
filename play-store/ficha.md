@@ -1,7 +1,7 @@
 # Ficha de Google Play — textos para copiar
 
 Idioma principal: **Español (Latinoamérica) – es-419**. Tipo: **App**. Precio: **Gratis**.
-Categoría: **Empresa**. Etiquetas sugeridas: Punto de venta, Inventario, Negocios.
+Categoría: **Negocios** (Business). Etiquetas: opcionales; solo se eligen de la lista fija de Google (hasta 5).
 
 ## Nombre de la app (máx. 30)
 ```
@@ -52,6 +52,13 @@ TU NEGOCIO RESPALDADO
 • Tu equipo con su propio acceso: cajeros, meseros y cocina.
 
 Gavilán está hecho en Yucatán para los negocios de nuestra región. Empieza gratis y prueba con la tiendita de ejemplo.
+```
+
+## Notas de la versión 1.15.1 (prueba cerrada)
+```
+<es-419>
+Arreglamos la pantalla de cobrar en celulares con los tres botones de Android: los botones ya no quedan tapados.
+</es-419>
 ```
 
 ## Notas de la versión (prueba cerrada 1.15.0)

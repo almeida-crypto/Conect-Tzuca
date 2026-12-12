@@ -183,15 +183,19 @@ Guía completa en [play-store/GUIA-PRUEBA-CERRADA.md](../play-store/GUIA-PRUEBA-
 - [ ] **Media** · Supabase Pro: no es obligatorio para la beta (con probadores usándola no se pausa, y los datos también están en cada celular), pero el gratis no tiene respaldos automáticos. Obligatorio antes de abrir a todos. Mientras, revisar el uso en el panel de Supabase cada semana.
 - [x] **Alta** · Correo propio: Resend con `argonscy.com` conectado al SMTP de Supabase, probado (llega a Recibidos). *10/12/2026*
 - [x] **Baja** · Plantillas de correo de Supabase en español (`docs/CORREOS_SUPABASE.md`), pegadas por el usuario. *10/12/2026*
-- [ ] **Alta** · Probar el correo de confirmación con una cuenta nueva de prueba (que abra la app) y borrarla después.
+- [x] **Alta** · Correo de confirmación probado con `revisor@argonscy.com` (llegó en español; cayó en Spam por el reenvío de Cloudflare). Se agregó DMARC (`_dmarc`, `p=none`). *11/12/2026*
 - [x] **Alta** · Correo de contacto `contacto@argonscy.com` (reenvía al Gmail) en las dos páginas, la ficha y los formularios. *10/12/2026*
 - [x] **Alta** · Publicado https://gavilan.argonscy.com (inicio, `/privacidad`, `/borrar-cuenta`) con `wrangler` en `cloudflare/` (`npm run publicar-gavilan`). *10/12/2026*
-- [ ] **Alta** · Crear la app en Play Console, llenar contenido y ficha, y subir el App Bundle a la prueba cerrada.
-- [ ] **Alta** · Juntar los Gmail de los probadores (12 mínimo, mejor 15-20).
+- [x] **Alta** · App creada en Play Console (`mx.gavilan.gavilan`, firma de Google, protección automática apagada), contenido y ficha llenos, 1.15.0 (18) subida a la prueba cerrada "Alpha" (México, lista "Testers Gavilán") y **enviada a revisión** (14 cambios, publicación administrada apagada). *11/12/2026*
+- [x] **Alta** · Google aprobó y publicó la prueba cerrada el mismo día (unas 5 horas). *11/12/2026*
+- [x] **Alta** · Probar el enlace para unirse con la cuenta del usuario e instalar desde Play. *11/12/2026*
+- [x] **Alta** · Hoja de cobrar (y todas las hojas de abajo) tapada por la barra de tres botones de Android: corregido en `showGSheet`. *11/12/2026*
+- [ ] **Alta** · Sacar la versión 1.15.1 con los arreglos de los testers y subirla a la prueba cerrada.
+- [ ] **Alta** · Juntar los Gmail de los probadores (12 mínimo, mejor 15-20) y agregarlos a la lista "Testers Gavilán" (agregar correos no necesita otra revisión). Al aprobarse, mandarles el enlace para unirse.
 - [x] **Alta** · Durante la beta (hasta el 31/03/2027) los negocios nuevos empiezan en plan Negocio, en la nube y en la app. *08/12/2026*
 - [ ] **Media** · Al terminar la beta, decidir qué plan dejarles a los negocios que se crearon en ella (se quedan en Negocio hasta que se cambie).
 - [ ] **Alta** · Prueba cerrada con 12+ probadores durante 14 días seguidos; luego pedir producción.
-- [ ] **Media** · Cuenta de prueba para los revisores de Google (la crea el usuario) con su negocio en plan Negocio.
+- [x] **Media** · Cuenta de prueba para los revisores: `revisor@argonscy.com` (reenvía al Gmail), con su negocio, puesta en Detalles de acceso con instrucciones en español e inglés. *11/12/2026*
 - [ ] **Media** · Antes de cobrar los planes dentro de la app: Google Play Billing (o decidir otra forma permitida). Al cobrar, revisar la condición de comerciante.
 - [ ] **Baja** · Supabase tendrá mantenimiento el 15/12/2026 de 08:15 a 09:15: no hacer pruebas ni lanzar en ese rato.
 

@@ -1206,6 +1206,162 @@ kbd {
   }
 }
 
+/* Y además (debajo de los giros) */
+.ademas {
+  margin-top: 26px;
+}
+
+.ademas-titulo {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tinta-suave);
+  margin-bottom: 10px;
+}
+
+.ademas-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ademas-lista li {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radio-pill);
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+}
+
+/* ==========================================================================
+   5b. RESTAURANTES
+   ========================================================================== */
+.restaurante {
+  background: linear-gradient(180deg, var(--marca-suave) 0%, var(--fondo) 62%);
+}
+
+.restaurante-etiqueta {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--marca-oscuro);
+  margin-bottom: 10px;
+}
+
+.resto-pasos {
+  list-style: none;
+  margin: 0;
+  padding: 4px 4px 18px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78vw, 280px);
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.resto-paso {
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.celular-chico {
+  width: min(232px, 64vw);
+}
+
+.resto-paso-texto {
+  text-align: center;
+  max-width: 280px;
+}
+
+.resto-numero {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--marca);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.resto-paso-texto h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.resto-paso-texto p {
+  font-size: 14.5px;
+  color: var(--tinta-suave);
+  line-height: 1.5;
+}
+
+.resto-cocina-grande {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  align-items: center;
+  margin-top: 44px;
+}
+
+.resto-cocina-copia h3 {
+  font-size: clamp(22px, 3.4vw, 28px);
+  margin-bottom: 12px;
+}
+
+.resto-puntos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.resto-puntos li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.resto-puntos li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cenote-suave);
+  box-shadow: inset 0 0 0 4px var(--cenote);
+}
+
+@media (min-width: 900px) {
+  .resto-pasos {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: auto;
+    overflow: visible;
+    padding: 4px 0 0;
+  }
+  .resto-cocina-grande {
+    grid-template-columns: 5fr 7fr;
+    gap: 44px;
+    margin-top: 64px;
+  }
+}
+
 /* ==========================================================================
    6. TU EQUIPO
    ========================================================================== */
@@ -1576,6 +1732,347 @@ kbd {
 }
 
 /* ==========================================================================
+   MÁS MOVIMIENTO (todo se apaga con "reducir movimiento", ver abajo)
+   ========================================================================== */
+
+/* Barra de avance de lectura, arriba de todo */
+.progreso-lectura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--avance, 0));
+  background: linear-gradient(90deg, var(--marca), var(--izamal) 60%, var(--cenote));
+  pointer-events: none;
+}
+
+/* Burbujas que flotan junto al celular del inicio */
+.burbuja {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px 8px 8px;
+  border-radius: 14px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  box-shadow: 0 12px 28px -10px rgba(27, 26, 25, 0.28);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--tinta);
+  animation: burbuja-entra 700ms var(--curva) both, burbuja-flota 4.6s ease-in-out infinite;
+}
+
+.burbuja strong { display: block; font-size: 13.5px; }
+.burbuja small { display: block; color: var(--tinta-suave); font-size: 12px; }
+
+.burbuja-1 { left: -30px; top: 20%; animation-delay: 900ms, 1.6s; }
+.burbuja-2 { right: -34px; top: 60%; animation-delay: 1.5s, 2.3s; }
+
+.burbuja-icono {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.burbuja-icono-cenote { background: var(--cenote-suave); color: var(--cenote); }
+.burbuja-icono-marca { background: var(--marca-suave); color: var(--marca); }
+.burbuja-2 .burbuja-icono svg { animation: campana-suena 3.2s ease-in-out 2.4s infinite; transform-origin: 50% 10%; }
+
+@media (min-width: 768px) {
+  /* En computadora el texto está a la izquierda: las dos burbujas van del lado del monitor */
+  .burbuja-1 { left: auto; right: -104px; top: 9%; }
+  .burbuja-2 { right: -64px; top: 62%; }
+}
+
+@keyframes burbuja-entra {
+  from { opacity: 0; transform: translateY(14px) scale(0.86); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes burbuja-flota {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@keyframes campana-suena {
+  0%, 22%, 100% { transform: rotate(0); }
+  4% { transform: rotate(16deg); }
+  8% { transform: rotate(-14deg); }
+  12% { transform: rotate(10deg); }
+  16% { transform: rotate(-6deg); }
+}
+
+/* Inclinación con el mouse (solo computadora) */
+[data-inclinar] {
+  transform: perspective(1100px) rotateX(var(--incl-x, 0deg)) rotateY(var(--incl-y, 0deg));
+  transition: transform 500ms var(--curva);
+}
+
+/* Rayita de colores bajo los títulos de sección, que crece al aparecer */
+.seccion-titulo::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--marca) 0 58%, var(--izamal) 58% 76%, var(--cenote) 76%);
+  transition: width 700ms var(--curva) 200ms;
+}
+.js-anim .revelar:not(.visible) .seccion-titulo::after { width: 0; }
+
+/* Íconos de los giros: brincan al aparecer y se mueven al pasar el mouse */
+.js-anim .negocio-ficha.revelar .negocio-icono {
+  transform: scale(0.5) rotate(-14deg);
+  transition: transform 620ms cubic-bezier(0.34, 1.56, 0.64, 1) 160ms;
+}
+.js-anim .negocio-ficha.revelar.visible .negocio-icono { transform: none; }
+.negocio-ficha:hover .negocio-icono svg { animation: icono-saluda 600ms ease-in-out; }
+
+@keyframes icono-saluda {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-12deg) scale(1.08); }
+  65% { transform: rotate(8deg); }
+}
+
+/* Chips de "Y además": aparecen uno tras otro */
+.js-anim .ademas.revelar li {
+  opacity: 0;
+  transform: translateY(10px) scale(0.94);
+  transition: opacity 420ms var(--curva), transform 420ms var(--curva), background-color 180ms ease;
+  transition-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+.js-anim .ademas.revelar.visible li { opacity: 1; transform: none; }
+.ademas-lista li:hover { background: var(--marca-suave); border-color: #F3C9B8; }
+
+/* Pasos del restaurante: el número se enciende uno tras otro, como el pedido que avanza */
+.resto-numero { position: relative; }
+.resto-numero::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--marca);
+  opacity: 0;
+  animation: numero-pulso 4.5s ease-out infinite;
+}
+.resto-paso:nth-child(2) .resto-numero::after { animation-delay: 1.5s; }
+.resto-paso:nth-child(3) .resto-numero::after { animation-delay: 3s; }
+
+@keyframes numero-pulso {
+  0% { opacity: 0.9; transform: scale(0.85); }
+  30%, 100% { opacity: 0; transform: scale(1.6); }
+}
+
+/* Cocina: la campanita suena sobre el celular */
+.celular-campana .celular-pantalla { overflow: hidden; }
+.campana-ding {
+  position: absolute;
+  z-index: 2;
+  top: 11.5%;
+  right: 6%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--marca);
+  color: #fff;
+  box-shadow: 0 0 0 0 rgba(226, 88, 43, 0.5);
+  opacity: 0;
+  animation: ding-aparece 5s ease-in-out 1s infinite;
+}
+.campana-ding svg { animation: campana-suena 5s ease-in-out 1.2s infinite; transform-origin: 50% 10%; }
+
+@keyframes ding-aparece {
+  0%, 62%, 100% { opacity: 0; transform: scale(0.6); box-shadow: 0 0 0 0 rgba(226, 88, 43, 0.5); }
+  6% { opacity: 1; transform: scale(1.1); }
+  10%, 48% { opacity: 1; transform: scale(1); }
+  20% { box-shadow: 0 0 0 14px rgba(226, 88, 43, 0); }
+}
+
+/* Mesero: el celular vibra cuando un platillo está listo */
+.celular-vibra { animation: celular-vibra 5s ease-in-out 2.5s infinite; }
+
+@keyframes celular-vibra {
+  0%, 14%, 100% { transform: translateX(0) rotate(0); }
+  2% { transform: translateX(-3px) rotate(-1.2deg); }
+  4% { transform: translateX(3px) rotate(1.2deg); }
+  6% { transform: translateX(-3px) rotate(-1deg); }
+  8% { transform: translateX(2px) rotate(0.8deg); }
+  10% { transform: translateX(-1px) rotate(0); }
+}
+
+/* Plano del local */
+.resto-plano {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 52px;
+  padding: 28px 22px;
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra-suave);
+}
+
+.resto-plano-copia h3 {
+  font-size: clamp(24px, 3.6vw, 32px);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.resto-plano-copia > p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--tinta-suave);
+}
+
+.resto-leyenda {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.resto-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.leyenda-muestra {
+  width: 26px;
+  height: 20px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.muestra-libre { background: #fff; border: 2px solid #DCD8D0; }
+.muestra-ocupada { background: var(--marca-suave); border: 2px solid var(--marca); }
+.muestra-lista { background: var(--cenote); border: 2px solid var(--cenote); }
+
+.js-anim .resto-plano-copia.revelar .resto-leyenda li {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 420ms var(--curva), transform 420ms var(--curva);
+}
+.js-anim .resto-plano-copia.revelar.visible .resto-leyenda li { opacity: 1; transform: none; }
+.js-anim .resto-plano-copia.revelar.visible .resto-leyenda li:nth-child(1) { transition-delay: 250ms; }
+.js-anim .resto-plano-copia.revelar.visible .resto-leyenda li:nth-child(2) { transition-delay: 350ms; }
+.js-anim .resto-plano-copia.revelar.visible .resto-leyenda li:nth-child(3) { transition-delay: 450ms; }
+
+.resto-plano-nota {
+  margin-top: 18px;
+  font-size: 14.5px;
+  color: var(--tinta-suave);
+}
+
+.resto-plano-escena {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.plano-aura {
+  position: absolute;
+  inset: 8% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(221, 241, 238, 0.95) 0%, rgba(252, 233, 225, 0.6) 55%, rgba(255, 255, 255, 0) 75%);
+  animation: aura-respira 6s ease-in-out infinite;
+}
+
+@keyframes aura-respira {
+  0%, 100% { transform: scale(0.94); opacity: 0.8; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.plano-pulso {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 3px solid var(--cenote);
+  opacity: 0;
+  pointer-events: none;
+  animation: plano-pulso 2.4s ease-out infinite;
+}
+
+@keyframes plano-pulso {
+  0% { opacity: 0.85; transform: scale(0.3); }
+  70%, 100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* Aparición girando (para el celular del plano) */
+.js-anim .revelar.revelar-giro {
+  transform: perspective(1100px) rotateY(-22deg) translateX(40px);
+  transition: opacity 760ms var(--curva), transform 900ms var(--curva);
+}
+.js-anim .revelar.revelar-giro.visible {
+  transform: perspective(1100px) rotateX(var(--incl-x, 0deg)) rotateY(var(--incl-y, 0deg));
+}
+
+@media (min-width: 900px) {
+  .resto-plano {
+    grid-template-columns: 6fr 5fr;
+    gap: 48px;
+    padding: 44px 52px;
+    margin-top: 72px;
+  }
+}
+
+/* Cocina grande: aviso de comanda nueva que entra sobre el monitor */
+.resto-cocina-monitor { position: relative; }
+.aviso-comanda {
+  position: absolute;
+  z-index: 3;
+  top: 7%;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.2;
+  box-shadow: 0 16px 30px -12px rgba(27, 26, 25, 0.45);
+  opacity: 0;
+  animation: aviso-entra 7s var(--curva) 1.5s infinite;
+}
+.aviso-comanda strong { display: block; font-size: 14px; }
+.aviso-comanda small { display: block; color: #CFCAC2; font-size: 12px; }
+.aviso-comanda-icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--marca);
+}
+.aviso-comanda-icono svg { animation: campana-suena 7s ease-in-out 1.8s infinite; transform-origin: 50% 10%; }
+
+@keyframes aviso-entra {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.92); }
+  7%, 55% { opacity: 1; transform: none; }
+  64%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ==========================================================================
    ANIMACIONES AL HACER SCROLL (progresivas: solo activas con .js-anim)
    ========================================================================== */
 .js-anim .revelar {
@@ -1614,6 +2111,21 @@ kbd {
   .revelar {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  [data-inclinar],
+  .js-anim .revelar.revelar-giro {
+    transform: none !important;
+  }
+
+  .progreso-lectura {
+    display: none;
+  }
+
+  .campana-ding,
+  .aviso-comanda,
+  .plano-pulso {
+    display: none;
   }
 
   .pantalla-img {

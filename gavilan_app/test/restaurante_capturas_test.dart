@@ -9,13 +9,14 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gavilan/core/avisos.dart';
 import 'package:gavilan/app.dart';
 import 'package:gavilan/data/repository.dart';
 import 'package:gavilan/domain/business.dart';
+import 'package:gavilan/domain/models.dart';
 import 'package:gavilan/domain/plan.dart';
 import 'package:gavilan/domain/restaurant.dart';
 import 'package:gavilan/state/app_state.dart';
@@ -73,8 +74,24 @@ void main() {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final seed = seedStore(DateTime.now())
-          .copyWith(businessType: BusinessType.restaurante, modules: {Module.restaurante}, isDemo: false);
+      // Una fonda de aquí (para la página): platillos yucatecos en vez de los productos de la tiendita.
+      const fonda = [
+        Product(id: 'f1', name: 'Panuchos', priceCents: 4500, iconId: 'taco'),
+        Product(id: 'f2', name: 'Salbutes', priceCents: 4500, iconId: 'taco'),
+        Product(id: 'f3', name: 'Cochinita pibil', priceCents: 9000, iconId: 'carne'),
+        Product(id: 'f4', name: 'Torta de lechón', priceCents: 4000, iconId: 'pan'),
+        Product(id: 'f5', name: 'Horchata', priceCents: 2500, iconId: 'agua'),
+        Product(id: 'f6', name: 'Agua de chaya', priceCents: 2500, iconId: 'agua'),
+        Product(id: 'f7', name: 'Café de olla', priceCents: 2000, iconId: 'cafe'),
+        Product(id: 'f8', name: 'Flan napolitano', priceCents: 3500, iconId: 'dulce'),
+      ];
+      final seed = seedStore(DateTime.now()).copyWith(
+        businessName: 'Cocina Económica La Ceiba',
+        products: fonda,
+        businessType: BusinessType.restaurante,
+        modules: {Module.restaurante},
+        isDemo: false,
+      );
       final key = GlobalKey();
       await tester.pumpWidget(
         ProviderScope(
@@ -111,6 +128,15 @@ void main() {
       await settle(tester);
 
       await shot(tester, key, 'resto-$prefix-mesas', ratio);
+      // Plano del local. Se cambia sin tocar el botón (el efecto del toque necesita un shader que la prueba no carga).
+      final vista = find.byType(SegmentedButton<bool>);
+      if (vista.evaluate().isNotEmpty) {
+        tester.widget<SegmentedButton<bool>>(vista).onSelectionChanged!({true});
+        await settle(tester);
+        await shot(tester, key, 'resto-$prefix-plano', ratio);
+        tester.widget<SegmentedButton<bool>>(vista).onSelectionChanged!({false});
+        await settle(tester);
+      }
       if (await tap(tester, 'Cocina (2)') || await tap(tester, 'Cocina (3)') || await tap(tester, 'Cocina')) {
         await settle(tester, 2); // a media animación de "Nueva"
         await shot(tester, key, 'resto-$prefix-cocina-llega', ratio);

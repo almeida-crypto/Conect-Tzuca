@@ -1264,3 +1264,29 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - Vista del mesero: aviso verde arriba cuando hay platillos listos con botón "Ya lo llevé" (los marca servidos), foto o icono por platillo, barrita de avance de 3 pasos (en cola, preparando, listo) y lo servido se ve clarito.
 - No se puso el nombre del mesero en la comanda: la cuenta todavía no guarda quién la abrió (haría falta un campo nuevo en Supabase). Queda en pendientes.
 
+## 11/12/2026 — Gavilán enviada a revisión en Google Play
+
+- App creada en Play Console: "Gavilán · Punto de venta", paquete `mx.gavilan.gavilan`, español (Latinoamérica), gratis. Firma de apps de Google (nuestra llave queda como llave de subida); protección automática apagada.
+- Contenido de la app: privacidad, detalles de acceso (cuenta `revisor@argonscy.com` con instrucciones en español e inglés), sin anuncios, clasificación para todos, público 18+ sin restringir (los jóvenes del tianguis la pueden bajar), seguridad de datos (nombre, correo, ID de usuario, teléfono, otra información financiera y fotos; recopilados, opcionales, no compartidos, cifrados), borrar cuenta, sin funciones financieras, de salud ni gobierno, sin ID de publicidad (la versión solo pide cámara, internet y estado de la red).
+- Categoría Negocios (no existe "Empresa"); etiquetas opcionales, solo de la lista de Google. Ficha con los textos de `ficha.md` y los gráficos de `graficos/`; el logo del gavilán se declaró como hecho con IA.
+- Prueba cerrada "Alpha": solo México, lista "Testers Gavilán", comentarios a `contacto@argonscy.com`. Versión 18 (1.15.0): descarga de 16.9 MB por celular. Enviados 14 cambios a revisión con la publicación administrada apagada.
+- El correo de confirmación de `revisor@` llegó a Spam (reenvío de Cloudflare y sin DMARC). Se agregó `_dmarc.argonscy.com` = `v=DMARC1; p=none; rua=mailto:contacto@argonscy.com`, comprobado en línea.
+- Aprobada y publicada el mismo 11/12/2026 (~5 horas). El panel ya marca "Publica una versión de prueba cerrada"; faltan 12 verificadores que acepten y 14 días seguidos.
+
+## 11/12/2026 — Primer error de los testers: barra de tres botones
+
+- Reportado por un tester: en celulares con los **tres botones de Android** abajo (sin gestos), la hoja de cobrar quedaba debajo de la barra y tapaba "Fiar" y "Cobrar en efectivo". En el pueblo la mayoría usa botones.
+- Causa: `showGSheet` (`lib/ui/widgets/common.dart`) usaba `useSafeArea`, que solo cuida arriba y los lados; abajo solo sumaba el teclado. Ahora suma también la barra del sistema (`MediaQuery.paddingOf(ctx).bottom`). Arregla las 51 hojas que usan `showGSheet`.
+- Revisadas las demás partes de abajo: la barra de pestañas, el catálogo para empezar, el lector y las pantallas de mesa y ticket ya respetaban la barra.
+- Prueba nueva `test/barra_botones_test.dart` (pantalla de 360×720 con barra de 48): sin el arreglo falla (el botón quedaba en 684, debajo de 672) y con el arreglo pasa. Todas pasan (233).
+- Sale como **1.15.1 (19)** de una vez (le pasa a la mayoría de los testers): `play-store/Gavilan-1.15.1.aab` (firmado con la misma llave de subida) y app.argonscy.com ya en 1.15.1.
+
+## 12/12/2026 — Página de Gavilán: sección de restaurantes
+
+- Nueva sección "Del mesero a la cocina, sin papelitos" (`#restaurante`, enlace "Restaurantes" en el menú) en `play-store/web/index.html`: tres celulares (mesas, cocina, aviso al mesero) que en celular se deslizan de lado, y la cocina en columnas en una pantalla grande.
+- Debajo de los giros, "Y además, según tu giro": apartados, compras a proveedores, pacas y lotes, pedidos por tanda, etiquetas y Excel. La ficha de fondas ahora habla de mesas y comandas.
+- Capturas nuevas con una fonda de ejemplo ("Cocina Económica La Ceiba": panuchos, salbutes, cochinita, torta de lechón, horchata, agua de chaya) en vez de la tiendita: `test/restaurante_capturas_test.dart` ya siembra esos platillos. WebP de 23-42 KB en `img/app/resto-*.webp`.
+- Revisada en local a 1280, 800 y 375 de ancho: sin desbordes ni errores en la consola.
+- Después, a petición del usuario:
+  - **Plano del local** con su propio bloque ("Dibuja tu local tal como es"): captura real del plano de mesas (`resto-plano.webp`), leyenda de colores y un aro que late sobre la mesa con platillo listo. La prueba de capturas ahora también saca `resto-*-plano.png` (cambia la vista con `onSelectionChanged` porque el toque del botón pide un shader que la prueba no carga).
+  - **Más animaciones**, todas apagadas con "reducir movimiento": barra de avance de lectura arriba, burbujas flotantes junto al celular del inicio ("Venta guardada", "Mesa 4 · platillo listo"), rayita de colores que crece bajo cada título, íconos de los giros que brincan, chips que aparecen uno tras otro, números 1-2-3 que laten en orden, campanita sobre la cocina, celular del mesero que vibra, aviso "Nueva comanda" que entra sobre el monitor de cocina e inclinación de los dispositivos con el mouse (solo computadora).

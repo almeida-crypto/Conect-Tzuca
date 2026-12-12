@@ -32,6 +32,7 @@
 <body>
   <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
   <div class="franja-marca" aria-hidden="true"></div>
+  <div class="progreso-lectura" aria-hidden="true"></div>
 
   <header class="encabezado">
     <div class="contenedor encabezado-interior">
@@ -44,6 +45,7 @@
         <a href="#recorrido">Ver la app</a>
         <a href="#computadora">En computadora</a>
         <a href="#negocios">Negocios</a>
+        <a href="#restaurante">Restaurantes</a>
         <a href="#equipo">Tu equipo</a>
       </nav>
 
@@ -98,7 +100,7 @@
           </p>
         </div>
 
-        <div class="inicio-escena">
+        <div class="inicio-escena" data-inclinar>
           <div class="inicio-aura" aria-hidden="true"></div>
 
           <!-- Vista de computadora detrás del celular (solo se carga y muestra desde 768 px) -->
@@ -133,6 +135,19 @@
                    fetchpriority="high">
             </div>
             <div class="celular-barra" aria-hidden="true"></div>
+
+            <div class="burbuja burbuja-1" aria-hidden="true">
+              <span class="burbuja-icono burbuja-icono-cenote">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span><strong>Venta guardada</strong><small>aunque no haya señal</small></span>
+            </div>
+            <div class="burbuja burbuja-2" aria-hidden="true">
+              <span class="burbuja-icono burbuja-icono-marca">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              </span>
+              <span><strong>Mesa 4</strong><small>platillo listo</small></span>
+            </div>
           </div>
         </div>
       </div>
@@ -497,7 +512,7 @@
             </span>
             <div>
               <h3>Fondas y cocinas</h3>
-              <p>Marca guisos, aguas y platillos con un toque para cobrar rápido a la hora pico.</p>
+              <p>Mesas, comandas a la cocina y cuenta por mesa. Para llevar también, sin papelitos.</p>
             </div>
           </li>
 
@@ -538,6 +553,149 @@
             </div>
           </li>
         </ul>
+
+        <div class="ademas revelar">
+          <p class="ademas-titulo">Y además, según tu giro:</p>
+          <ul class="ademas-lista">
+            <li style="--i:0">Apartados con anticipo y abonos</li>
+            <li style="--i:1">Compras a proveedores</li>
+            <li style="--i:2">Pacas y lotes</li>
+            <li style="--i:3">Pedidos por tanda</li>
+            <li style="--i:4">Etiquetas con código de barras</li>
+            <li style="--i:5">Reportes en Excel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. RESTAURANTES -->
+    <section id="restaurante" class="seccion restaurante" aria-labelledby="titulo-restaurante">
+      <div class="contenedor">
+        <div class="seccion-cabecera revelar">
+          <p class="restaurante-etiqueta">Fondas, cocinas económicas y restaurantes</p>
+          <h2 id="titulo-restaurante" class="seccion-titulo">Del mesero a la cocina, sin papelitos</h2>
+          <p class="seccion-subtitulo">
+            El mesero toma el pedido en su celular, la cocina lo ve al momento y la cuenta de cada mesa se suma sola.
+          </p>
+        </div>
+
+        <ol class="resto-pasos">
+          <li class="resto-paso revelar">
+            <div class="celular celular-chico">
+              <div class="celular-altavoz" aria-hidden="true"></div>
+              <div class="celular-pantalla">
+                <img src="img/app/resto-mesas.webp"
+                     alt="Mesas de una fonda en Gavilán: mesas ocupadas con su total, una lista para servir, mesas libres y botón Para llevar"
+                     width="720" height="1480" decoding="async" loading="lazy">
+              </div>
+              <div class="celular-barra" aria-hidden="true"></div>
+            </div>
+            <div class="resto-paso-texto">
+              <span class="resto-numero" aria-hidden="true">1</span>
+              <h3>Tus mesas de un vistazo</h3>
+              <p>Cuáles están ocupadas, cuánto llevan y cuáles ya tienen algo listo. También en plano, como está tu local.</p>
+            </div>
+          </li>
+
+          <li class="resto-paso revelar" data-demora="1">
+            <div class="celular celular-chico celular-campana">
+              <div class="celular-altavoz" aria-hidden="true"></div>
+              <div class="celular-pantalla">
+                <span class="campana-ding" aria-hidden="true">
+                  <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </span>
+                <img src="img/app/resto-cocina.webp"
+                     alt="Pantalla de cocina en Gavilán: comanda nueva de la Mesa 1 con panuchos y torta sin cebolla, y la Mesa 3 en preparación"
+                     width="720" height="1480" decoding="async" loading="lazy">
+              </div>
+              <div class="celular-barra" aria-hidden="true"></div>
+            </div>
+            <div class="resto-paso-texto">
+              <span class="resto-numero" aria-hidden="true">2</span>
+              <h3>La cocina se entera al momento</h3>
+              <p>Suena una campanita con cada pedido. Las notas como «sin cebolla» resaltan en rojo y el reloj avisa si algo se tarda.</p>
+            </div>
+          </li>
+
+          <li class="resto-paso revelar" data-demora="2">
+            <div class="celular celular-chico celular-vibra">
+              <div class="celular-altavoz" aria-hidden="true"></div>
+              <div class="celular-pantalla">
+                <img src="img/app/resto-mesero.webp"
+                     alt="Cuenta de la Mesa 4 en el celular del mesero: aviso verde de cochinita pibil lista para recoger y botón Cobrar"
+                     width="720" height="1480" decoding="async" loading="lazy">
+              </div>
+              <div class="celular-barra" aria-hidden="true"></div>
+            </div>
+            <div class="resto-paso-texto">
+              <span class="resto-numero" aria-hidden="true">3</span>
+              <h3>El mesero sabe cuándo recoger</h3>
+              <p>Le suena y vibra cuando un platillo está listo. Al final cobra la mesa completa o divide la cuenta.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="resto-plano">
+          <div class="resto-plano-copia revelar">
+            <p class="restaurante-etiqueta">Plano del local</p>
+            <h3>Dibuja tu local tal como es</h3>
+            <p>
+              Acomoda las mesas donde están de verdad, junto con paredes, puertas, barra, cocina, caja y baños.
+              De un vistazo ves qué mesa está ocupada, cuánto lleva y cuál ya tiene su platillo listo.
+            </p>
+            <ul class="resto-leyenda">
+              <li><span class="leyenda-muestra muestra-libre" aria-hidden="true"></span>Libre</li>
+              <li><span class="leyenda-muestra muestra-ocupada" aria-hidden="true"></span>Ocupada, con su total</li>
+              <li><span class="leyenda-muestra muestra-lista" aria-hidden="true"></span>Platillo listo para servir</li>
+            </ul>
+            <p class="resto-plano-nota">¿Prefieres la lista? Cambia entre <strong>Tarjetas</strong> y <strong>Plano</strong> con un toque.</p>
+          </div>
+
+          <div class="resto-plano-escena revelar revelar-giro" data-demora="1" data-inclinar>
+            <div class="plano-aura" aria-hidden="true"></div>
+            <div class="celular">
+              <div class="celular-altavoz" aria-hidden="true"></div>
+              <div class="celular-pantalla">
+                <img src="img/app/resto-plano.webp"
+                     alt="Plano de una fonda en Gavilán: seis mesas con sus sillas, cuatro ocupadas con su total, dos libres y la Mesa 4 con un platillo listo"
+                     width="720" height="1480" decoding="async" loading="lazy">
+                <span class="plano-pulso" style="left:81.3%;top:44.9%" aria-hidden="true"></span>
+              </div>
+              <div class="celular-barra" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resto-cocina-grande">
+          <div class="resto-cocina-copia revelar">
+            <h3>La cocina en una tablet o pantalla</h3>
+            <ul class="resto-puntos">
+              <li>Las comandas en columnas: se ven varias mesas a la vez.</li>
+              <li>Colores según cómo va: nueva, en fuego o lista.</li>
+              <li>La pantalla no se apaga sola mientras cocinan.</li>
+              <li>Propinas, para llevar y la cuenta dividida, en el mismo lugar.</li>
+            </ul>
+          </div>
+          <div class="resto-cocina-monitor revelar" data-demora="1">
+            <div class="aviso-comanda" aria-hidden="true">
+              <span class="aviso-comanda-icono">
+                <svg class="icono icono-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              </span>
+              <span><strong>Nueva comanda</strong><small>Mesa 5 · 3 platillos</small></span>
+            </div>
+            <div class="monitor" data-inclinar>
+              <div class="monitor-marco">
+                <div class="monitor-camara" aria-hidden="true"></div>
+                <div class="monitor-pantalla">
+                  <img class="pantalla-img" src="img/app/resto-compu-cocina.webp"
+                       alt="Pantalla de cocina de Gavilán en computadora con tres comandas en columnas: nueva, en preparación y lista"
+                       width="1280" height="800" decoding="async" loading="lazy">
+                </div>
+              </div>
+              <div class="monitor-base" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
