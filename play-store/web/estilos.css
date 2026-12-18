@@ -1605,6 +1605,18 @@ kbd {
   font-weight: 700;
 }
 
+.enlace-fb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.enlace-fb .icono-fb {
+  color: #1877F2;
+  flex-shrink: 0;
+}
+
 .pie-enlaces a:hover {
   color: var(--marca-oscuro);
   text-decoration: underline;

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 232" width="276" height="232" fill="none">
+  <defs>
+    <linearGradient id="arg-plata" x1="20%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#D7DEE8"/>
+      <stop offset="48%" stop-color="#A8B3C2"/>
+      <stop offset="100%" stop-color="#C6CFD9"/>
+    </linearGradient>
+    <linearGradient id="arg-blanco" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAEFF5"/>
+    </linearGradient>
+  </defs>
+  <polygon points="138,0 208,117 182,117 138,43" fill="url(#arg-plata)"/>
+  <polygon points="138,0 138,43 77,143 64,122" fill="url(#arg-blanco)"/>
+  <polygon points="138,70 165,117 140,117 138,113 128,131 175,131 201,176 170,231 105,231 86,197 113,197 120,208 156,208 175,177 157,145 94,145" fill="url(#arg-plata)"/>
+  <polygon points="218,131 276,231 187,231 200,208 235,208 191,131" fill="url(#arg-plata)"/>
+  <polygon points="0,231 55,136 69,159 149,159 159,176.5 148,194 127,194 122,183 55,183 27,231" fill="url(#arg-blanco)"/>
+</svg>
