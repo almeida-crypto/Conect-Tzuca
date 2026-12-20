@@ -92,6 +92,21 @@
         "4193"
       ],
       "port": 4193
+    },
+    {
+      "name": "service-pagina",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "cloudflare",
+        "wrangler",
+        "dev",
+        "-c",
+        "../ARGONSERVICE/wrangler.jsonc",
+        "--port",
+        "4194"
+      ],
+      "port": 4194
     }
   ]
 }

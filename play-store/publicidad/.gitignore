@@ -1,0 +1,5 @@
+# Las canciones de Pixabay no se suben: el repositorio es público y su licencia no deja repartirlas sueltas
+# (solo dentro de nuestros videos). Se quedan en esta computadora.
+musica/*.mp3
+# Copias sin música de los videos (se pueden volver a grabar con exportar-videos.sh)
+videos-beta/sin-musica/
