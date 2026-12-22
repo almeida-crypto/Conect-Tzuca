@@ -136,3 +136,90 @@ Somos ARGON SCY, un equipo de jóvenes de Tzucacab, y creamos Gavilán: una app 
 
 🌐 Conoce Gavilán: gavilan.argonscy.com
 🌐 Conoce ARGON SCY: argonscy.com
+
+---
+
+# Segunda tanda: "ganchos" (21/12/2026)
+
+La primera tanda no llamó la atención: hablaba de la app y de "buscamos negocios". Esta empieza con un problema
+que el dueño ya vive y luego enseña la app resolviéndolo. Todas las piezas cierran con Gavilán, el WhatsApp y
+"Un proyecto de ARGON SCY".
+
+- Imágenes (1080x1350): `imagenes-nuevas/`. Diseños en `ganchos/`; se sacan con `node exportar-ganchos.mjs`.
+- Videos (1080x1920, 15 a 16 s, con música y efectos): `videos-nuevos/`. Se graban con `bash exportar-ganchos.sh`.
+- Las pantallas son de la app real con la tiendita y la fonda de ejemplo.
+
+## Semana 1 · ¿Cuánto le das de cambio?
+
+Imagen `1-cuanto-cambio.png` (primero, sin decir la respuesta):
+
+```
+A ver quién contesta más rápido 👇
+
+2 refrescos de $18, unas papitas de $17 y un kilo de huevo de $42.
+Te paga con un billete de $100.
+
+¿Cuánto le das de cambio? Sin calculadora, eh 😅
+```
+
+Al otro día, video `5-cambio.mp4`:
+
+```
+Ayer preguntamos cuánto era el cambio. Eran $5.
+
+Ahora imagínate hacer esa cuenta con tres clientes esperando. Con Gavilán tocas lo que lleva, tocas el billete y ya: te dice el cambio y te da el ticket.
+
+¿Tienes tiendita? Pruébala gratis en tu negocio. Vamos y te enseñamos.
+📲 997 128 8373
+```
+
+## Semana 1 o 2 · Don Beto y la libreta
+
+Imagen `2-don-beto.png` o video `4-libreta.mp4`:
+
+```
+Todos tenemos un Don Beto que dice "yo ya te aboné" 😂
+
+¿Y si se moja la libreta? ¿O se pierde?
+
+Con Gavilán ves quién te debe, cuánto y desde cuándo, y con un toque le mandas su recordatorio por WhatsApp.
+
+Etiqueta a quien todavía apunta los fiados en libreta 👇
+📲 Pruébala gratis: 997 128 8373
+```
+
+## Semana 2 · ¿Cuánto ganaste hoy?
+
+Imagen `3-cuanto-ganaste.png` o video `6-ganancia.mp4`:
+
+```
+Vender no es lo mismo que ganar.
+
+Si hoy vendiste $245 pero la mercancía te costó $182, tu ganancia fue de $63. ¿Tú sabes cuánto ganaste hoy?
+
+Pones lo que te cuesta cada producto y Gavilán te saca la ganancia del día y cuánto debe haber en tu caja.
+
+📲 Pruébala gratis en tu negocio: 997 128 8373
+```
+
+## Semana 2 · Para fondas y loncherías
+
+Imagen `4-sin-cebolla.png` o video `7-comanda.mp4`:
+
+```
+¿Cuántas tortas has tenido que repetir porque no se le entendía al papelito? 😅
+
+Con Gavilán el mesero manda la comanda desde su celular y a la cocina le llega clarito: qué mesa, qué pidió y SIN cebolla. Cuando está listo, el mesero se entera.
+
+¿Tienes fonda, lonchería o cocina económica? Vamos y te la enseñamos, gratis.
+📲 997 128 8373
+```
+
+## Cómo publicarlas para que sí se vean
+
+1. **Desde tu perfil y el de tu amigo, no solo desde la página.** Una página nueva casi no la ve nadie.
+2. **El video se sube directo a Facebook**, como Reel. No pegues enlaces en el texto: ponlos en el primer comentario.
+3. **Contesta todos los comentarios** el mismo día, aunque sea con una risa.
+4. **Un grupo por día**, con el texto un poco distinto. El mismo post en diez grupos de golpe parece spam.
+5. **Mándalo por WhatsApp a dueños que conozcas**, uno por uno: "oye, ¿te sirve para tu tienda?". De ahí van a salir los primeros.
+6. **Mide:** a los 3 días apunta vistas, comentarios y mensajes de cada uno. Haz más del que mejor salga.

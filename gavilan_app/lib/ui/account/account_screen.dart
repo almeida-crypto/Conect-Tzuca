@@ -11,10 +11,11 @@ import '../../theme/colors.dart';
 import '../../theme/theme.dart';
 import '../widgets/buttons.dart';
 import 'failed_changes.dart';
+import 'google_button.dart';
 
 /// Cuenta y respaldo en la nube. Entrar es opcional: sin cuenta todo funciona en el teléfono.
 class AccountScreen extends ConsumerStatefulWidget {
-  const AccountScreen({super.key, this.notice, this.autoLink = false, this.join = false});
+  const AccountScreen({super.key, this.notice, this.autoLink = false, this.join = false, this.google = false});
 
   /// Aviso al abrir, por ejemplo al volver del correo de confirmación.
   final String? notice;
@@ -24,6 +25,9 @@ class AccountScreen extends ConsumerStatefulWidget {
 
   /// Viene de "Me invitaron a un negocio": pide el código de invitación.
   final bool join;
+
+  /// Viene del botón "Entrar con Google" de la bienvenida: empieza solo.
+  final bool google;
 
   @override
   ConsumerState<AccountScreen> createState() => _AccountScreenState();
@@ -42,6 +46,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   void initState() {
     super.initState();
     _info = widget.notice;
+    if (widget.google) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _enterWithGoogle());
+    }
     if (widget.autoLink) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final sync = ref.read(syncProvider);
@@ -102,6 +109,26 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     }
   }
 
+  Future<void> _enterWithGoogle() async {
+    if (widget.join && _inviteCode == null) {
+      setState(() => _error = 'Primero escribe el código que te mandaron');
+      return;
+    }
+    setState(() {
+      _working = true;
+      _error = null;
+      _info = null;
+    });
+    try {
+      final signedIn = await _sync.signInWithGoogle();
+      if (signedIn && mounted) await _link();
+    } on SyncException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _working = false);
+    }
+  }
+
   Future<void> _forgot() async {
     final email = _email.text.trim();
     if (!email.contains('@') || email.length < 5) {
@@ -147,6 +174,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           _done(
             code == null ? 'Bajamos ${outcome.remoteName} a este teléfono.' : 'Ya eres parte de ${outcome.remoteName}.',
           );
+        case LinkResult.needsBusiness when widget.google && !store.hasBusiness:
+          _done('¡Listo! Ahora ponle nombre a tu negocio para empezar.');
         case LinkResult.needsBusiness:
           setState(
             () => _info = store.isDemo
@@ -366,6 +395,22 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     ),
     const SizedBox(height: 18),
     if (widget.join) ...[_codeField(), const SizedBox(height: 10)],
+    if (_sync.googleReady) ...[
+      GoogleButton(onPressed: _working ? null : _enterWithGoogle),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Row(
+          children: [
+            const Expanded(child: Divider(color: GColors.linea)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text('o con tu correo', style: GText.muted(size: 13)),
+            ),
+            const Expanded(child: Divider(color: GColors.linea)),
+          ],
+        ),
+      ),
+    ],
     TextField(
       controller: _email,
       keyboardType: TextInputType.emailAddress,

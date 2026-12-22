@@ -1,50 +1,42 @@
 import 'package:flutter/material.dart';
 
 import '../../state/store.dart';
+import '../../domain/figuras.dart';
 import '../../domain/models.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../theme/colors.dart';
 
-/// Iconos predeterminados. En el plan gratis los productos usan estos en vez de fotos,
-/// y en la base de datos solo se guarda el identificador (products.icon).
-const productIcons = <String, IconData>{
-  'refresco': Icons.local_drink_outlined,
-  'agua': Icons.water_drop_outlined,
-  'botana': Icons.cookie_outlined,
-  'dulce': Icons.cake_outlined,
-  'pan': Icons.breakfast_dining_outlined,
-  'tortilla': Icons.bakery_dining_outlined,
-  'huevo': Icons.egg_outlined,
-  'carne': Icons.set_meal_outlined,
-  'fruta': Icons.eco_outlined,
-  'cafe': Icons.coffee_outlined,
-  'helado': Icons.icecream_outlined,
-  'taco': Icons.lunch_dining_outlined,
-  'limpieza': Icons.cleaning_services_outlined,
-  'farmacia': Icons.medication_outlined,
-  'ropa': Icons.checkroom_outlined,
-  'herramienta': Icons.build_outlined,
-  'papeleria': Icons.edit_outlined,
-  'otro': Icons.inventory_2_outlined,
+/// Color de fondo según el tipo de producto, para que el catálogo se lea de un vistazo.
+Color figuraFondo(String id) => switch (figuras[id]?.grupo ?? GrupoFigura.otros) {
+  GrupoFigura.bebidas => GColors.cenoteSuave,
+  GrupoFigura.comida => GColors.marcaSuave,
+  GrupoFigura.despensa => GColors.izamalSuave,
+  GrupoFigura.casa => const Color(0xFFE4EEF9),
+  GrupoFigura.ropa => const Color(0xFFEDE6F6),
+  GrupoFigura.otros => GColors.hundido,
 };
 
-IconData productIcon(String id) => productIcons[id] ?? Icons.inventory_2_outlined;
+/// El dibujo solo, sin cuadro. Un id que esta versión no conoce se ve como caja.
+class FiguraImagen extends StatelessWidget {
+  const FiguraImagen(this.id, {super.key, required this.size});
 
-/// Color de fondo y de icono según el tipo de producto, para que el catálogo se lea de un vistazo.
-(Color, Color) productTint(String iconId) {
-  const pairs = [
-    (GColors.marcaSuave, GColors.marca),
-    (GColors.cenoteSuave, GColors.cenote),
-    (GColors.izamalSuave, Color(0xFFB27C00)),
-    (Color(0xFFEDE6F6), Color(0xFF6B4FA0)),
-    (Color(0xFFE4EEF9), Color(0xFF2F6DB5)),
-  ];
-  return pairs[iconId.codeUnits.fold(0, (a, c) => a + c) % pairs.length];
+  final String id;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/figuras/${figuras.containsKey(id) ? id : 'otro'}.png',
+    width: size,
+    height: size,
+    filterQuality: FilterQuality.medium,
+    gaplessPlayback: true,
+    excludeFromSemantics: true,
+  );
 }
 
-/// Icono del producto en un cuadro de su color.
+/// La figura del producto en un cuadro de su color.
 class ProductBadge extends StatelessWidget {
   const ProductBadge(this.iconId, {super.key, this.size = 44});
 
@@ -52,18 +44,16 @@ class ProductBadge extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final (bg, fg) = productTint(iconId);
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(size * 0.28)),
-      child: Icon(productIcon(iconId), size: size * 0.52, color: fg),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(color: figuraFondo(iconId), borderRadius: BorderRadius.circular(size * 0.28)),
+    child: FiguraImagen(iconId, size: size * 0.72),
+  );
 }
 
-/// La foto del producto si ya está en este celular; si no, su icono de color.
+/// La foto del producto si ya está en este celular; si no, su figura.
 class ProductThumb extends ConsumerWidget {
   const ProductThumb(this.product, {super.key, this.size = 44});
 

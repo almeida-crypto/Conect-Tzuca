@@ -78,7 +78,8 @@ ThemeData buildGavilanTheme() {
   return base.copyWith(
     textTheme: base.textTheme.apply(bodyColor: GColors.tinta, displayColor: GColors.tinta),
     dividerColor: GColors.linea,
-    splashFactory: InkSparkle.splashFactory,
+    // Ni la onda con brillos ni el estirado de listas: sus shaders no cargan en los celulares (ver GavilanScroll).
+    splashFactory: InkRipple.splashFactory,
     // Pantallas que entran deslizándose con un desvanecido, como Android moderno.
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder()},
@@ -157,4 +158,21 @@ ThemeData buildGavilanTheme() {
       textStyle: GText.sans(size: 14),
     ),
   );
+}
+
+/// Al llegar al final de una lista se ve un brillo del color de la marca, en vez de estirarse:
+/// el estirado de Android usa un shader (stretch_effect.frag) que falla al cargar.
+class GavilanScroll extends MaterialScrollBehavior {
+  const GavilanScroll();
+
+  @override
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) =>
+      switch (getPlatform(context)) {
+        TargetPlatform.android => GlowingOverscrollIndicator(
+          axisDirection: details.direction,
+          color: GColors.marca,
+          child: child,
+        ),
+        _ => child,
+      };
 }

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="tam" content="1080x1350">
+<link rel="stylesheet" href="../diseno/base.css"><link rel="stylesheet" href="../videos/video.css"><link rel="stylesheet" href="../videos/gancho.css"><link rel="stylesheet" href="imagen.css"></head>
+<body data-imagen="1"><div class="lienzo">
+<div class="mantel azul"></div><div id="cosas"></div>
+<div class="cap" id="c1" style="font-size:80px"><span>Te paga con $100.</span><br><span class="a">¿Cuánto le das de cambio?</span></div>
+<div class="rot r" style="left:50%;top:985px;transform:translateX(-50%);font-size:48px">Sin calculadora. Comenta tu respuesta</div>
+</div>
+<script src="../videos/motor.js"></script><script src="../videos/gancho.js"></script><script src="imagen.js"></script>
+<script>
+const carta = (n, p, dib) => `<div class="capa carta" style="width:440px;height:440px;border-radius:44px;background:#fff;text-align:center;padding-top:30px;box-shadow:0 34px 60px -18px rgba(20,14,10,.6)"><svg viewBox="0 0 200 200" width="250" height="250" style="display:block;margin:0 auto">${dib}</svg><div style="font-size:44px;font-weight:700;line-height:1">${n}</div><div style="font-size:74px;font-weight:800;letter-spacing:-.04em;line-height:1.1">${p}</div></div>`;
+const refresco = (x) => `<g transform="translate(${x} 0)"><path d="M-14 22h28v18c0 14 18 24 18 48v84c0 10-6 14-14 14h-36c-8 0-14-4-14-14V88c0-24 18-34 18-48z" fill="#5B2412"/><path d="M-32 94h64v44h-64z" fill="#E2582B"/><path d="M-17 8h34v18h-34z" fill="#E2582B"/><path d="M-22 92v82" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/></g>`;
+const D = [["2 refrescos", "$18 c/u", refresco(62) + refresco(138)],
+  ["Unas papitas", "$17", '<path d="M42 22l10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 8 160-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-8 8z" fill="#F2AE1C"/><ellipse cx="96" cy="104" rx="40" ry="28" fill="#fff"/><path d="M70 108q26-28 52 0" stroke="#D98E12" stroke-width="9" fill="none" stroke-linecap="round"/>'],
+  ["1 kg de huevo", "$42", '<g fill="#F6E3CC" stroke="#DDBE98" stroke-width="3"><ellipse cx="54" cy="96" rx="27" ry="36"/><ellipse cx="100" cy="90" rx="27" ry="36"/><ellipse cx="146" cy="96" rx="27" ry="36"/></g><path d="M14 104h172l-14 62H28z" fill="#8E9AA8"/><path d="M14 104h172" stroke="#6B7785" stroke-width="7"/>']];
+M.$("#cosas").innerHTML = D.map((d) => carta(...d)).join("") + `<div class="capa carta" style="width:440px;height:440px;display:grid;place-items:center"><div style="width:470px;height:220px;border-radius:18px;background:linear-gradient(120deg,#C8463A,#E3836A 55%,#B93A32);box-shadow:0 34px 60px -18px rgba(20,14,10,.6);position:relative;color:#fff;font-weight:800;flex-shrink:0"><div style="position:absolute;inset:14px;border:4px solid rgba(255,255,255,.5);border-radius:10px"></div><div style="position:absolute;left:0;right:0;top:42px;text-align:center;font-size:122px;letter-spacing:-.05em;line-height:1.1">$100</div></div></div>`;
+const P = [[110, 262, -5], [570, 270, 4], [120, 594, 4], [545, 590, -5]];
+document.querySelectorAll(".carta").forEach((e, i) => M.pon(e, { x: P[i][0] - 20, y: P[i][1] - 40, r: P[i][2], s: i === 3 ? 1.02 : .77 }));
+</script>
+</body></html>

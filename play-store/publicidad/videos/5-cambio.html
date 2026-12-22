@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../diseno/base.css"><link rel="stylesheet" href="video.css"><link rel="stylesheet" href="gancho.css"></head>
+<body><div class="lienzo">
+<div class="mantel azul" id="mantel"></div>
+<div id="cosas"></div>
+<div class="cap capa" id="c1" style="top:235px;font-size:100px"><span>Te paga con $100.</span><br><span class="a">¿Cuánto le das</span><br><span class="a">de cambio?</span></div>
+<div class="cap capa" id="c2" style="top:235px;font-size:100px"><span class="a">Ahora con Gavilán</span></div>
+<div class="cap capa" id="c3" style="top:235px;font-size:100px"><span>Tocas lo que lleva</span></div>
+<div class="cap capa" id="c4" style="top:235px;font-size:100px"><span>Tocas el billete</span></div>
+<div class="cap capa" id="c5" style="top:235px;font-size:120px"><span class="v">Cambio: $5</span></div>
+<div class="cap capa" id="c6" style="top:235px;font-size:100px"><span>Y ya quedó</span><br><span class="a">su ticket.</span></div>
+<div id="reloj" class="capa" style="left:390px;top:1180px;width:300px;height:300px;border-radius:50%;background:#D6321F;color:#fff;font-size:200px;font-weight:800;display:grid;place-items:center;line-height:1;z-index:15;box-shadow:0 30px 60px -14px rgba(30,12,4,.7)"></div>
+</div>
+<script src="motor.js"></script><script src="gancho.js"></script>
+<script>
+const carta = (n, p, dib) => `<div class="capa carta" style="width:440px;height:440px;border-radius:44px;background:#fff;text-align:center;padding-top:30px;box-shadow:0 34px 60px -18px rgba(20,14,10,.6)"><svg viewBox="0 0 200 200" width="250" height="250" style="display:block;margin:0 auto">${dib}</svg><div style="font-size:44px;font-weight:700;line-height:1">${n}</div><div style="font-size:74px;font-weight:800;letter-spacing:-.04em;line-height:1.1">${p}</div></div>`;
+const refresco = (x) => `<g transform="translate(${x} 0)"><path d="M-14 22h28v18c0 14 18 24 18 48v84c0 10-6 14-14 14h-36c-8 0-14-4-14-14V88c0-24 18-34 18-48z" fill="#5B2412"/><path d="M-32 94h64v44h-64z" fill="#E2582B"/><path d="M-17 8h34v18h-34z" fill="#E2582B"/><path d="M-22 92v82" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/></g>`;
+const D = [["2 refrescos", "$18 c/u", refresco(62) + refresco(138)],
+  ["Unas papitas", "$17", '<path d="M42 22l10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 8 160-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-8 8z" fill="#F2AE1C"/><ellipse cx="96" cy="104" rx="40" ry="28" fill="#fff"/><path d="M70 108q26-28 52 0" stroke="#D98E12" stroke-width="9" fill="none" stroke-linecap="round"/>'],
+  ["1 kg de huevo", "$42", '<g fill="#F6E3CC" stroke="#DDBE98" stroke-width="3"><ellipse cx="54" cy="96" rx="27" ry="36"/><ellipse cx="100" cy="90" rx="27" ry="36"/><ellipse cx="146" cy="96" rx="27" ry="36"/></g><path d="M14 104h172l-14 62H28z" fill="#8E9AA8"/><path d="M14 104h172" stroke="#6B7785" stroke-width="7"/>']];
+M.$("#cosas").innerHTML = D.map((d) => carta(...d)).join("") + `<div class="capa carta" style="width:440px;height:440px;display:grid;place-items:center"><div style="width:470px;height:220px;border-radius:18px;background:linear-gradient(120deg,#C8463A,#E3836A 55%,#B93A32);box-shadow:0 34px 60px -18px rgba(20,14,10,.6);position:relative;color:#fff;font-weight:800;flex-shrink:0"><div style="position:absolute;inset:14px;border:4px solid rgba(255,255,255,.5);border-radius:10px"></div><div style="position:absolute;left:0;right:0;top:42px;text-align:center;font-size:122px;letter-spacing:-.05em;line-height:1.1">$100</div></div></div>`;
+M.listo = Promise.all([M.listo, ...[...document.images].map((i) => i.decode().catch(() => {}))]);
+M.tel("tel", ["venta-0", "venta-1", "venta-2", "venta-3", "venta-4", "venta-5-pago", "venta-6-cambio", "venta-7-lista"], [[.26, .23], [.26, .23], [.77, .23], [.26, .35], [.77, .855], [.32, .78], [.585, .94]], '<div class="aro" id="aro" style="left:3%;top:82.5%;width:94%;height:6.6%;border-color:#0E7A70"></div>');
+const cartas = [...document.querySelectorAll(".carta")], P = [[80, 660, -5], [560, 700, 4], [70, 1150, 3], [540, 1180, -5]];
+const T = [5.95, 6.4, 6.95, 7.5, 8.35, 9.45, 11.4], S = ["venta-1", "venta-2", "venta-3", "venta-4", "venta-5-pago", "venta-6-cambio", "venta-7-lista"];
+const DURACION = 16.4;
+const SONIDOS = [[2.3, "tic"], [2.95, "tic"], [3.6, "tic"], [4.2, "vuelo"], ...T.map((x) => [x + .12, "toque"]), [8.5, "hoja"], [9.65, "pop"], [11.6, "caja"], [13.5, "cierre"]];
+function pintar(t) {
+  M.$("#mantel").style.transform = `scale(${1.02 + t * 0.003})`;
+  const va = M.quita(t, 4.5);
+  cartas.forEach((c, i) => { const a = -0.3 + i * 0.22, k = M.p(t, a, a + .45, M.back); M.pon(c, { o: va >= 1 || t < a ? 0 : 1, x: P[i][0] + va * 1500, y: P[i][1] + (1 - k) * 1100 - va * 500 + Math.sin(t * 2 + i) * 6, r: P[i][2] + va * 40 + (1 - k) * 20 }); });
+  const n = t < 2.3 || t >= 4.25 ? 0 : 3 - Math.floor((t - 2.3) / .65), f = ((t - 2.3) % .65) / .65;
+  M.pon("#reloj", { o: n ? 1 : 0, y: 400, s: 1.25 - M.ease(M.clamp(f * 2.4)) * .25 }); M.$("#reloj").textContent = n || "";
+  M.cap("c1", t, 0, 4.45); M.vuela(t, 4.15);
+  M.cam("tel", t, [{ t: 4.6, fx: .5, fy: .5, X: 540, Y: 2600, s: 1, r: 6 }, { t: 5.3, d: .7, fx: .5, fy: .3, X: 540, Y: 900, s: 1.2, r: -1.5 }, { t: 8.1, d: .5, fx: .5, fy: .86, X: 540, Y: 1290, s: 1.24 }, { t: 9.1, d: .5, fx: .5, fy: .78, X: 540, Y: 1090, s: 1.26 }, { t: 10.1, d: .4, fx: .5, fy: .856, X: 540, Y: 1080, s: 1.3 }, { t: 11.2, d: .5, fx: .5, fy: .9, X: 540, Y: 1250, s: 1.24 }, { t: 12.1, d: .5, fx: .5, fy: .32, X: 540, Y: 1060, s: 1.24, r: 1 }]);
+  M.pantallas("tel", t, [[0, "venta-0"], ...S.map((s, i) => [T[i] + .15, s])]);
+  T.forEach((x, i) => M.toque("#tel-k" + i, t, x));
+  M.pon("#aro", { o: t > 9.75 && t < 11.0 ? 1 : 0, s: 1.25 - .25 * M.p(t, 9.75, 10, M.back) });
+  M.cap("c2", t, 4.7, 5.75); M.cap("c3", t, 5.8, 8.2); M.cap("c4", t, 8.9, 9.7); M.cap("c5", t, 9.75, 11.4); M.cap("c6", t, 11.7, 13.5);
+  M.cierre(t, 13.5);
+}
+pintar(0);
+</script>
+</body></html>

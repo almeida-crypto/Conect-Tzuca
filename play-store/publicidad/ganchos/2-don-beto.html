@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="tam" content="1080x1350">
+<link rel="stylesheet" href="../diseno/base.css"><link rel="stylesheet" href="../videos/video.css"><link rel="stylesheet" href="../videos/gancho.css"><link rel="stylesheet" href="imagen.css"></head>
+<body data-imagen="1"><div class="lienzo">
+<div class="mantel verde"></div>
+<div class="libreta" id="lib" style="left:80px;top:330px">
+  <div id="tinta" style="position:absolute;inset:0"></div>
+  <div id="corrida" style="position:absolute;inset:0;filter:blur(13px);opacity:.75"></div>
+  <svg id="rojo" viewBox="0 0 920 1560" style="position:absolute;inset:0" fill="none" stroke="#D6321F" stroke-width="13" stroke-linecap="round"><path pathLength="1" stroke-dasharray="1" d="M120 372C200 270 760 262 850 372S700 790 420 790 60 560 170 345"/></svg>
+  <svg class="mancha" id="cafe" viewBox="-600 -600 1200 1200" style="left:-60px;top:80px;width:1200px;height:1200px;mix-blend-mode:multiply"><defs><filter id="ond" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="210" xChannelSelector="R" yChannelSelector="G"/></filter><radialGradient id="gcafe"><stop offset="0" stop-color="#7A4A22"/><stop offset=".8" stop-color="#8E5B2D"/><stop offset=".95" stop-color="#5C3312"/><stop offset="1" stop-color="#6E421C"/></radialGradient></defs><g filter="url(#ond)"><circle id="charco" r="100" fill="url(#gcafe)" opacity=".88"/></g></svg>
+</div>
+<svg id="taza" viewBox="-230 -200 460 400" style="left:640px;top:560px;width:560px;height:487px;z-index:5"><ellipse cx="14" cy="24" rx="176" ry="172" fill="#1E0C04" opacity=".35"/><path d="M130-46h64a46 46 0 0 1 0 92h-64" fill="none" stroke="#F4F1EA" stroke-width="30"/><circle r="172" fill="#F4F1EA"/><circle r="172" fill="none" stroke="#0E7A70" stroke-width="12"/><circle r="142" fill="#DAD3C6"/><circle cx="-10" r="128" fill="#5C3312"/><path d="M-96-50A108 108 0 0 1-10-108" stroke="#A97746" stroke-width="12" stroke-linecap="round" fill="none"/></svg>
+<div class="cap" id="c1"><span class="a">¿Cuánto te debe Don Beto?</span></div>
+<div class="rot r" style="left:46px;top:975px">En tu libreta: ???</div><div class="rot v" style="right:46px;top:975px">En Gavilán: $580</div>
+</div>
+<script src="../videos/motor.js"></script><script src="../videos/gancho.js"></script><script src="imagen.js"></script>
+<script>
+const notas = [["FIADOS", 300, 90, 104], ["Don Beto", 160, 273, 96], ["300", 700, 273, 96], ["abonó 100 ?", 210, 364, 78], ["Beto otra vez", 160, 455, 84], ["380", 700, 455, 90], ["Beto (refresco)", 160, 546, 74], ["18", 720, 546, 80],
+  ["Doña Lupe", 160, 728, 88], ["320", 700, 728, 88], ["Pedro albañil", 160, 819, 72], ["<span class=tachon>150</span> 200", 590, 819, 80], ["Sra. Chelo", 160, 1001, 86], ["90 ó 60 ?", 560, 1001, 78], ["el de la moto", 160, 1183, 84], ["???", 700, 1183, 100]];
+const html = notas.map(([s, x, y, f]) => `<span class="nota-m" style="left:${x}px;top:${y - 8}px;font-size:${f}px;transform:rotate(${((x * 7 + y) % 5) - 2.5}deg)">${s}</span>`).join("");
+M.$("#tinta").innerHTML = html; M.$("#corrida").innerHTML = html;
+M.$("#lib").style.cssText += "left:-30px;top:150px;transform:rotate(-4deg) scale(.72);transform-origin:0 0";
+M.$("#charco").setAttribute("r", 400); M.$("#corrida").style.clipPath = "circle(380px at 540px 680px)";
+M.$("#tinta").style.webkitMaskImage = "radial-gradient(circle at 540px 680px, rgba(0,0,0,.2) 320px, #000 420px)";
+M.$("#rojo").style.display = "none"; M.$("#taza").style.cssText = "position:absolute;left:205px;top:690px;width:330px;height:287px;z-index:5";
+M.foto("fiados-cuenta", .5, .75, 770, 745, .72, 3);
+</script>
+</body></html>

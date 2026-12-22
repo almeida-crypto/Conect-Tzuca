@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/money.dart';
+import '../../domain/figuras.dart';
 import '../../domain/models.dart';
 import '../../domain/plan.dart';
 import '../../domain/profit.dart';
@@ -313,6 +314,7 @@ class _CatalogTableScreenState extends ConsumerState<CatalogTableScreen> {
             name: name,
             priceCents: price,
             costCents: cost,
+            iconId: figuraPara(name) ?? 'otro',
             barcode: code.isEmpty ? null : code,
             trackStock: stock != null,
             stock: stock ?? 0,

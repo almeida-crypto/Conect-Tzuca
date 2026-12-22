@@ -45,7 +45,8 @@ Prioridad: **Alta** = sin esto no se puede usar con un negocio real · **Media**
 ## Etapa 2 · Completar el mostrador
 - [x] **Alta** · Cámara como escáner de códigos (`mobile_scanner`), modo "¿Cuánto cuesta?", alta de producto desde un código desconocido y lector en la ficha de producto. *31/10/2026*
 - [x] **Alta** · Escáner probado en el celular del usuario con un código real: alta, cobro y "¿Cuánto cuesta?" funcionan. *31/10/2026*
-- [ ] **Media** · Error de Flutter 3.47 en el emulador al cargar su efecto de estiramiento de listas (`shaders/stretch_effect.frag ... manifest could not be decoded`). No es código de la app y no la detiene; revisar en un celular real y, si sigue, actualizar Flutter.
+- [x] **Media** · Error al cargar los efectos de Flutter (`stretch_effect.frag`, `ink_sparkle.frag`). *21/12/2026* Causa: el Flutter de esta computadora (`C:\flutter`) tiene modificado `packages/flutter_tools/lib/src/build_system/tools/shader_compiler.dart` y mete los shaders sin compilar; también van así en las 1.15.x. La 1.16 ya no usa esos dos efectos (`GavilanScroll`, `InkRipple`).
+- [ ] **Baja** · Decidir si se restaura ese archivo de Flutter (no se tocó: no se sabe por qué se cambió).
 - [x] **Alta** · Permiso de internet en la versión final de Android: faltaba y la app compilada para entregar no habría podido respaldar. *31/10/2026*
 - [x] **Alta** · Probar la app en Android: probada en el emulador; guarda, cierra a la fuerza, reabre y actualiza sin perder datos. *26/10/2026*
 - [x] **Alta** · Probada en el celular Android del usuario: fluida, conserva los datos al salir y el ticket llega bien por WhatsApp. *31/10/2026*
@@ -198,6 +199,17 @@ Guía completa en [play-store/GUIA-PRUEBA-CERRADA.md](../play-store/GUIA-PRUEBA-
 - [x] **Media** · Cuenta de prueba para los revisores: `revisor@argonscy.com` (reenvía al Gmail), con su negocio, puesta en Detalles de acceso con instrucciones en español e inglés. *11/12/2026*
 - [ ] **Media** · Antes de cobrar los planes dentro de la app: Google Play Billing (o decidir otra forma permitida). Al cobrar, revisar la condición de comerciante.
 - [ ] **Baja** · Supabase tendrá mantenimiento el 15/12/2026 de 08:15 a 09:15: no hacer pruebas ni lanzar en ese rato.
+
+- [ ] **Alta** · Probar en un celular real los avisos y el recorrido, y sacar versión nueva (Play y web).
+- [x] **Alta** · Google Cloud y Supabase listos para "Entrar con Google" (5 clientes, en producción). *21/12/2026*
+- [x] **Alta** · 1.16.0 probada por el usuario en su celular: entró con Google con una cuenta nueva; recorrido y figuras bien. *22/12/2026* (No confirmó si le llegaron los avisos.)
+- [x] **Alta** · Aviso de privacidad con lo de entrar con Google, publicado en gavilan.argonscy.com/privacidad. *22/12/2026*
+- [x] **Alta** · App web 1.16.0 publicada en app.argonscy.com. *22/12/2026*
+- [ ] **Alta** · Entrar con Google en la app web con una cuenta real (la entrada de Google abre bien; falta comprobar el regreso).
+- [ ] **Media** · En la web, Google dice "Ir a jveklinfbptnxmtavnez.supabase.co" en vez de Gavilán. Ver si basta la verificación de marca de Google (gratis) o hace falta dominio propio en Supabase (de pago).
+- [x] **Alta** · 1.16.0 (20) enviada a revisión en la prueba cerrada, junto con Seguridad de los datos (OAuth). *22/12/2026*
+- [ ] **Alta** · Esperar la aprobación de la 1.16.0 y juntar testers: van 3 de 12 (los 14 días cuentan desde que estén los 12).
+- [ ] **Media** · Avisos con la app cerrada (comanda nueva, cancelación desde otro celular): Firebase Cloud Messaging y una función en Supabase.
 
 ## Marca ARGON y páginas (`argonscy.com`)
 Ver decisiones 142-147 y la bitácora del 09-10/12/2026.

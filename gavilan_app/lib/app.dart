@@ -9,6 +9,7 @@ import 'state/sync.dart';
 import 'theme/colors.dart';
 import 'theme/theme.dart';
 import 'ui/account/auth_link_listener.dart';
+import 'ui/avisos/avisos_del_celular.dart';
 import 'ui/account/business_switcher.dart';
 import 'ui/clerks/clerk_gate.dart';
 import 'ui/onboarding/welcome_screen.dart';
@@ -39,6 +40,7 @@ class _GavilanAppState extends State<GavilanApp> {
         title: 'Gavilán',
         debugShowCheckedModeBanner: false,
         theme: buildGavilanTheme(),
+        scrollBehavior: const GavilanScroll(),
         // Español de México en fechas, diálogos y textos internos de Flutter.
         locale: const Locale('es', 'MX'),
         supportedLocales: const [Locale('es', 'MX'), Locale('es')],
@@ -89,7 +91,8 @@ class _Root extends ConsumerWidget {
           ? _Downloading(key: const ValueKey('bajando'), id: pending.id, name: pending.name)
           : const WelcomeScreen(key: ValueKey('welcome')),
     );
-    return notice == null ? screen : _NoticeOnce(notice: notice, onShown: switcher?.clearNotice, child: screen);
+    final content = AvisosDelCelular(child: screen);
+    return notice == null ? content : _NoticeOnce(notice: notice, onShown: switcher?.clearNotice, child: content);
   }
 }
 

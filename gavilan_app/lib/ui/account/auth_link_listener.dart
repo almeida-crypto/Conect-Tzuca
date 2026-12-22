@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/direccion/direccion.dart';
 import '../../data/sync_remote.dart';
 import '../../state/sync.dart';
 import 'account_screen.dart';
@@ -29,7 +30,14 @@ class _AuthLinkListenerState extends ConsumerState<AuthLinkListener> {
   void initState() {
     super.initState();
     // Sin respaldo configurado (navegador o pruebas) no hay cuenta que abrir.
-    if (kIsWeb || ref.read(syncRemoteProvider) == null) return;
+    if (ref.read(syncRemoteProvider) == null) return;
+    if (kIsWeb) {
+      final q = Uri.base.queryParameters;
+      if (q.containsKey('code') || q.containsKey('error_description')) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _regresoDeGoogle(Uri.base));
+      }
+      return;
+    }
     // Incluye el enlace con el que se abrió la app.
     _links = AppLinks().uriLinkStream.listen(_open);
   }
@@ -38,6 +46,21 @@ class _AuthLinkListenerState extends ConsumerState<AuthLinkListener> {
   void dispose() {
     _links?.cancel();
     super.dispose();
+  }
+
+  /// En el navegador, "Entrar con Google" sale a su página y regresa aquí con la sesión en la dirección.
+  Future<void> _regresoDeGoogle(Uri uri) async {
+    limpiarDireccion();
+    var notice = 'No se completó la entrada con Google. Inténtalo otra vez.';
+    var ok = false;
+    try {
+      ok = await ref.read(syncProvider.notifier).openWebReturn(uri);
+      if (ok) notice = 'Entraste con Google.';
+    } on SyncException catch (e) {
+      if (e.kind == SyncFailure.network) notice = e.message;
+    }
+    await widget.navigatorKey.currentState
+        ?.push(MaterialPageRoute<void>(builder: (_) => AccountScreen(notice: notice, autoLink: ok)));
   }
 
   Future<void> _open(Uri uri) async {

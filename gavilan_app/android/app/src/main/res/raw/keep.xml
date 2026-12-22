@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El icono de los avisos se busca por nombre: que no se quite al achicar la app. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/ic_aviso" />

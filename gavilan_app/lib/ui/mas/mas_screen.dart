@@ -9,7 +9,10 @@ import '../../state/store.dart';
 import '../../state/sync.dart';
 import '../../theme/colors.dart';
 import '../../theme/theme.dart';
+import '../../state/avisos.dart';
 import '../account/account_screen.dart';
+import '../avisos/avisos_screen.dart';
+import 'guia_screen.dart';
 import '../caja/reports_screen.dart';
 import '../clerks/clerks_screen.dart';
 import '../fiados/fiados_screen.dart';
@@ -169,7 +172,10 @@ class MasScreen extends ConsumerWidget {
                           style: GText.sans(size: 18, weight: FontWeight.w800, color: Colors.white),
                         ),
                         const SizedBox(height: 8),
-                        Row(
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
@@ -182,7 +188,6 @@ class MasScreen extends ConsumerWidget {
                                 style: GText.sans(size: 12, weight: FontWeight.w800, color: Colors.white),
                               ),
                             ),
-                            const SizedBox(width: 8),
                             Text(
                               plan.price,
                               style: GText.sans(size: 12.5, color: Colors.white.withValues(alpha: 0.85)),
@@ -199,6 +204,36 @@ class MasScreen extends ConsumerWidget {
                   const Icon(Icons.chevron_right_rounded, color: Colors.white),
                 ],
               ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: GCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                _AyudaRow(
+                  icon: Icons.lightbulb_outline_rounded,
+                  color: const Color(0xFFB27C00),
+                  title: '¿Para qué sirve cada cosa?',
+                  subtitle: 'Con ejemplos, y el recorrido otra vez',
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GuiaScreen())),
+                ),
+                if (ref.watch(notificadorProvider) != null) ...[
+                  const Divider(height: 1, indent: 68, color: GColors.linea),
+                  _AyudaRow(
+                    icon: Icons.notifications_none_rounded,
+                    color: GColors.marca,
+                    title: 'Avisos',
+                    subtitle: ref.watch(avisosProvider).encendidos
+                        ? 'Prendidos en este celular'
+                        : 'Lo que se acaba, a quién cobrarle y tu corte',
+                    onTap: () =>
+                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AvisosScreen())),
+                  ),
+                ],
+              ],
             ),
           ),
         ),
@@ -441,7 +476,47 @@ class _IconTile extends StatelessWidget {
   );
 }
 
-class _ModuleRow extends StatelessWidget {
+class _AyudaRow extends StatelessWidget {
+  const _AyudaRow({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+      child: Row(
+        children: [
+          _IconTile(icon: icon, color: color),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: GText.sans(size: 15, weight: FontWeight.w700)),
+                Text(subtitle, style: GText.muted(size: 12.5)),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: GColors.tintaTenue),
+        ],
+      ),
+    ),
+  );
+}
+
+class _ModuleRow extends ConsumerWidget {
   const _ModuleRow({required this.module, required this.unlocked, required this.plan});
 
   final _Module module;
@@ -452,10 +527,10 @@ class _ModuleRow extends StatelessWidget {
   static const _colors = [GColors.marca, GColors.cenote, Color(0xFFB27C00), GColors.cafe];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final color = unlocked ? _colors[module.title.length % _colors.length] : GColors.tintaTenue;
     return InkWell(
-      onTap: () {
+      onTap: () async {
         if (!unlocked) {
           showUpgradeSheet(
             context,
@@ -463,6 +538,7 @@ class _ModuleRow extends StatelessWidget {
             needed: module.needed,
           );
         } else if (module.screen != null) {
+          if (!await explicarAntes(context, ref, module.title) || !context.mounted) return;
           Navigator.of(context).push(MaterialPageRoute(builder: (_) => module.screen!()));
         } else {
           ScaffoldMessenger.of(context)

@@ -13,6 +13,7 @@ import '../../state/sync.dart';
 import '../../theme/colors.dart';
 import '../../theme/theme.dart';
 import '../account/account_screen.dart';
+import '../account/google_button.dart';
 import 'business_type_screen.dart';
 import '../account/business_switcher.dart';
 import '../widgets/buttons.dart';
@@ -107,6 +108,14 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       label: const Text('Volver a mis negocios'),
                     ),
                   if (ref.watch(syncProvider).configured) ...[
+                    if (!ref.watch(syncProvider).signedIn && ref.read(syncProvider.notifier).googleReady) ...[
+                      const SizedBox(height: 10),
+                      GoogleButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const AccountScreen(google: true)),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 6),
                     TextButton(
                       onPressed: () =>
@@ -115,6 +124,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         ref.watch(syncProvider).signedIn
                             ? 'Ver mi cuenta'
                             : '¿Ya tienes cuenta? Entra y baja tu negocio',
+                        textAlign: TextAlign.center,
                         style: GText.sans(size: 14, weight: FontWeight.w800, color: GColors.marca),
                       ),
                     ),

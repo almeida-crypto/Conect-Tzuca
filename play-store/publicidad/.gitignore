@@ -3,3 +3,4 @@
 musica/*.mp3
 # Copias sin música de los videos (se pueden volver a grabar con exportar-videos.sh)
 videos-beta/sin-musica/
+videos-nuevos/sin-musica/

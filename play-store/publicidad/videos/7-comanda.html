@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../diseno/base.css"><link rel="stylesheet" href="video.css"><link rel="stylesheet" href="gancho.css"></head>
+<body><div class="lienzo">
+<div class="mantel" id="mantel"></div>
+<div class="papel" id="p0" style="z-index:2"><div>Mesa 4</div><div>1 torta lechón</div><div id="ceb" style="padding-left:60px;letter-spacing:-.04em">s/n cebolla</div><div>2 panuch.</div><div>1 orch<span style="filter:blur(3px)">ata</span></div>
+  <svg viewBox="0 0 700 700" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply"><defs><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter></defs><g filter="url(#g)"><ellipse cx="330" cy="330" rx="120" ry="62" fill="#D9952B" opacity=".62"/><circle cx="600" cy="560" r="70" fill="#D9952B" opacity=".4"/><circle cx="470" cy="470" r="22" fill="#B5321C" opacity=".6"/></g></svg></div>
+<div class="papel" id="p1" style="z-index:3"><div>M-2</div><div>3 salbut</div><div>1 coca light</div><div>y lo d siempre</div></div>
+<div class="papel" id="p2" style="z-index:3"><div>Para llevar</div><div>2 cochinita</div><div class="tachon">1 agua</div><div>2 agua (no, 3)</div></div>
+<div class="papel" id="p3" style="z-index:3"><div>Mesa 4 otra vez</div><div>+1 panucho</div><div>URGE!!</div></div>
+<svg id="aroC" class="capa" viewBox="0 0 700 220" style="width:860px;height:230px;left:110px;top:925px;z-index:4" fill="none" stroke="#D6321F" stroke-width="15" stroke-linecap="round"><path pathLength="1" stroke-dasharray="1" d="M90 120C120 20 560 0 640 90S500 214 300 206 40 170 100 80"/></svg>
+<div class="cap capa" id="c1" style="top:235px;font-size:116px"><span class="a">¿Dice SIN</span><br><span class="a">o CON cebolla?</span></div>
+<div class="cap capa" id="c2" style="top:235px;font-size:108px"><span class="r">Y siguen llegando…</span></div>
+<div class="cap capa" id="c3" style="top:235px"><span>Así le llega</span><br><span class="a">a tu cocina.</span></div>
+<div class="cap capa" id="c4" style="top:235px;font-size:116px"><span class="r">SIN cebolla.</span><br><span>Clarito.</span></div>
+<div class="cap capa" id="c5" style="top:235px"><span>Un toque y avisas</span><br><span class="a">que ya está en fuego.</span></div>
+<div class="cap capa" id="c6" style="top:235px"><span class="v">¡Listo!</span><br><span>Y el mesero se entera.</span></div>
+</div>
+<script src="motor.js"></script><script src="gancho.js"></script>
+<script>
+M.tel("tel", ["cocina-1-nueva", "cocina-2-preparando", "cocina-3-lista"], [[.5, .53], [.5, .53]], '<div class="aro" id="aro" style="left:19%;top:29.6%;width:40%;height:5.2%"></div>');
+const DURACION = 16;
+const SONIDOS = [[1.1, "raya"], [2.5, "papel"], [2.95, "papel"], [3.4, "papel"], [4.5, "vuelo"], [5.6, "comanda"], [7.35, "pop"], [9.35, "toque"], [11.3, "toque"], [11.5, "listo"], [13.1, "cierre"]];
+const P = [[1, 0, 190, 760, -4, 1.18], [1, 2.5, 60, 900, 9, 1.05], [1, 2.95, 330, 1050, -11, 1.05], [1, 3.4, 170, 830, 5, 1.12]];
+function pintar(t) {
+  M.$("#mantel").style.transform = `scale(${1.02 + t * 0.003})`;
+  const va = M.quita(t, 4.85);
+  P.forEach(([, a, x, y, r, s], i) => {
+    const k = i ? M.p(t, a, a + .28, (q) => q * q) : 1;
+    M.pon("#p" + i, { o: (i && t < a) || va >= 1 ? 0 : 1, x: x + va * (1500 + i * 120), y: y + (1 - k) * -1300 - va * (400 + i * 90), r: r + (1 - k) * 40 + va * (50 + i * 20), s: (i ? s : s + Math.min(t, 2.4) * .045) });
+  });
+  M.pon("#aroC", { o: t > 1.1 && t < 2.62 ? 1 : 0, r: -4 }); M.$("#aroC path").style.strokeDashoffset = 1 - M.p(t, 1.1, 1.7, M.inOut);
+  M.cap("c1", t, 0, 2.45); M.cap("c2", t, 2.55, 4.75); M.vuela(t, 4.45);
+  M.cam("tel", t, [{ t: 4.9, fx: .5, fy: .5, X: 540, Y: 2600, s: 1, r: 6 }, { t: 5.6, d: .7, fx: .5, fy: .36, X: 540, Y: 1080, s: 1.22, r: -1.5 }, { t: 7.6, d: .6, fx: .45, fy: .315, X: 540, Y: 1040, s: 1.72 }, { t: 9.2, d: .5, fx: .5, fy: .42, X: 540, Y: 1100, s: 1.24 }]);
+  M.pantallas("tel", t, [[0, "cocina-1-nueva"], [9.5, "cocina-2-preparando"], [11.45, "cocina-3-lista"]]);
+  M.toque("#tel-k0", t, 9.3); M.toque("#tel-k1", t, 11.25);
+  M.pon("#aro", { o: t > 7.35 && t < 8.75 ? 1 : 0, s: 1.3 - .3 * M.p(t, 7.35, 7.6, M.back) });
+  M.cap("c3", t, 5.35, 7.1); M.cap("c4", t, 7.15, 8.9); M.cap("c5", t, 9.0, 11.35); M.cap("c6", t, 11.45, 13.1);
+  M.cierre(t, 13.1);
+}
+pintar(0);
+</script>
+</body></html>

@@ -9,7 +9,6 @@ import '../../theme/colors.dart';
 import '../../theme/theme.dart';
 import '../caja/cash_dialogs.dart';
 import '../widgets/buttons.dart';
-import '../widgets/product_icons.dart';
 import '../restaurant/restaurant_screen.dart' show elapsedLabel;
 import 'pay_sheet.dart';
 
@@ -217,17 +216,18 @@ enum MenuGroup {
   final String label;
 
   static MenuGroup of(Product p) => switch (p.iconId) {
-    'refresco' || 'agua' || 'cafe' => MenuGroup.bebidas,
-    'helado' || 'dulce' => MenuGroup.postres,
-    'taco' || 'carne' || 'pan' || 'tortilla' || 'huevo' || 'fruta' => MenuGroup.platillos,
+    'refresco' || 'agua' || 'cafe' || 'jugo' || 'cerveza' => MenuGroup.bebidas,
+    'helado' || 'dulce' || 'postre' || 'galleta' => MenuGroup.postres,
+    'taco' || 'platillo' || 'torta' || 'pizza' || 'carne' || 'pollo' || 'pescado' => MenuGroup.platillos,
+    'pan' || 'tortilla' || 'huevo' || 'fruta' || 'verdura' => MenuGroup.platillos,
     _ => MenuGroup.otros,
   };
 }
 
 /// Icono del título de cada grupo del menú.
 IconData menuGroupIcon(MenuGroup g) => switch (g) {
-  MenuGroup.platillos => productIcon('taco'),
-  MenuGroup.bebidas => productIcon('refresco'),
-  MenuGroup.postres => productIcon('helado'),
-  MenuGroup.otros => productIcon('otro'),
+  MenuGroup.platillos => Icons.lunch_dining_outlined,
+  MenuGroup.bebidas => Icons.local_drink_outlined,
+  MenuGroup.postres => Icons.icecream_outlined,
+  MenuGroup.otros => Icons.inventory_2_outlined,
 };

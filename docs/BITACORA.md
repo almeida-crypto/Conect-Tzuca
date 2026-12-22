@@ -1290,3 +1290,24 @@ El usuario preguntó por los apartados de una zapatería o tienda de ropa (disti
 - Después, a petición del usuario:
   - **Plano del local** con su propio bloque ("Dibuja tu local tal como es"): captura real del plano de mesas (`resto-plano.webp`), leyenda de colores y un aro que late sobre la mesa con platillo listo. La prueba de capturas ahora también saca `resto-*-plano.png` (cambia la vista con `onSelectionChanged` porque el toque del botón pide un shader que la prueba no carga).
   - **Más animaciones**, todas apagadas con "reducir movimiento": barra de avance de lectura arriba, burbujas flotantes junto al celular del inicio ("Venta guardada", "Mesa 4 · platillo listo"), rayita de colores que crece bajo cada título, íconos de los giros que brincan, chips que aparecen uno tras otro, números 1-2-3 que laten en orden, campanita sobre la cocina, celular del mesero que vibra, aviso "Nueva comanda" que entra sobre el monitor de cocina e inclinación de los dispositivos con el mouse (solo computadora).
+
+## 21/12/2026 — Que se entienda: recorrido, figuras, Google y avisos
+
+Lo que dijeron los amigos que la probaron: tiene muchas funciones y no se sabe para qué es cada una; las figuras se repiten o no se entienden; falta Google y avisos.
+
+- **Recorrido de la primera vez** (`lib/ui/recorrido/`): oscurece la pantalla e ilumina cada parte con un globo. Con Omitir, regresar y "atrás" del celular. Pasos distintos para tienda, restaurante, mesero y cocina. Sale una vez por celular; a quien ya usa la app también le sale una vez al actualizar.
+- **"¿Para qué sirve cada cosa?"** en Más: cada función con un ejemplo, y el recorrido otra vez. La primera vez que se abre algo de Más se explica antes.
+- **43 figuras propias** a color, cada una con su nombre, por grupos y con buscador (`lib/domain/figuras.dart`, dibujos con `tool/figuras.py`). Al escribir el nombre del producto se pone sola. Los 18 ids de antes siguen sirviendo. Se corrigieron 55 figuras de las listas para empezar.
+- **Entrar con Google**: programado en Android y web, ya con ID de cliente, Google en producción y Supabase encendido ([GUIA-GOOGLE.md](GUIA-GOOGLE.md)).
+- **Avisos del celular** (solo Android): resumen en la mañana, recordatorio del corte en la noche, y comandas o platillos listos mientras la app sigue abierta en segundo plano. Salen del propio teléfono, sin nombres de clientes.
+- De paso: con letra grande se desbordaban las tarjetas de Cobrar, la barra de abajo y el encabezado de Más.
+- Pruebas nuevas: recorrido, figuras, avisos y Google. Probado en pruebas y compilado para Android y web; **falta probar los avisos en un celular real**.
+- **APK de prueba 1.16.0** (`play-store/Gavilan-1.16.0-prueba.apk`, arm64, firmado con la clave de subida). En un emulador Android vacío: recorrido, permiso de avisos, recordatorio del corte con la app cerrada, y el botón de Google abre la entrada de Google y se puede cancelar. Falta entrar con una cuenta real.
+- `android/app/proguard-rules.pro`: conserva las clases del paquete de avisos en la versión final.
+- Se quitaron dos efectos visuales cuyos shaders no cargaban (onda con brillos y estirado de listas).
+
+## 22/12/2026 — Versión 1.16.0 a revisión
+
+- El usuario la probó en su celular con el APK: entró con Google con una cuenta nueva y le gustaron el recorrido y las figuras.
+- Aviso de privacidad actualizado y publicado (qué se recibe de Google). Seguridad de los datos: OAuth como método de cuenta.
+- `Gavilan-1.16.0.aab` (20) enviada a la prueba cerrada. App web 1.16.0 publicada en app.argonscy.com.

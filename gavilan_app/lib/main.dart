@@ -8,9 +8,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'config.dart';
 import 'data/database.dart';
+import 'core/notificaciones.dart';
+import 'data/memoria.dart';
 import 'data/profiles.dart';
 import 'data/repository.dart';
 import 'data/sync_remote.dart';
+import 'state/avisos.dart';
+import 'state/memoria.dart';
 import 'state/profiles.dart';
 import 'state/store.dart';
 import 'state/sync.dart';
@@ -40,16 +44,22 @@ Future<void> main() async {
   );
   final SyncRemote remote = SupabaseRemote(Supabase.instance.client);
 
-  runApp(ProfileHost(registry: registry, remote: remote));
+  final memoria = await Memoria.open();
+
+  runApp(
+    ProfileHost(registry: registry, remote: remote, memoria: memoria, notificador: NotificadorAndroid.siHay()),
+  );
 }
 
 /// Abre el negocio activo de este teléfono y permite cambiar a otro: cierra el archivo de uno, abre el
 /// del otro y arranca la app de nuevo con sus datos (cada negocio con su respaldo, su puesto y su caja).
 class ProfileHost extends StatefulWidget {
-  const ProfileHost({super.key, required this.registry, required this.remote});
+  const ProfileHost({super.key, required this.registry, required this.remote, this.memoria, this.notificador});
 
   final ProfileRegistry registry;
   final SyncRemote remote;
+  final Memoria? memoria;
+  final Notificador? notificador;
 
   @override
   State<ProfileHost> createState() => _ProfileHostState();
@@ -183,6 +193,8 @@ class _ProfileHostState extends State<ProfileHost> implements BusinessSwitcher {
         businessSwitcherProvider.overrideWithValue(this),
         pendingDownloadProvider.overrideWithValue(_pending),
         hostNoticeProvider.overrideWithValue(_notice),
+        memoriaProvider.overrideWithValue(widget.memoria),
+        notificadorProvider.overrideWithValue(widget.notificador),
       ],
       child: GavilanApp(showSplash: _splash),
     );

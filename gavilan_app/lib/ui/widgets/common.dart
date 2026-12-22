@@ -393,7 +393,11 @@ class GCard extends StatelessWidget {
     final card = Container(
       margin: margin,
       decoration: GShape.card(),
-      child: Padding(padding: padding, child: child),
+      // Para que la onda de los renglones se vea sobre lo blanco y no quede tapada.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(padding: padding, child: child),
+      ),
     );
     return onTap == null ? card : Pressable(onTap: onTap, scale: 0.98, child: card);
   }

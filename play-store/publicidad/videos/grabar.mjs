@@ -8,7 +8,7 @@ import path from "node:path";
 const [, , html, salida] = process.argv;
 const FPS = Number(process.env.FPS || 30);
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
-const puerto = 9400 + Math.floor(Math.random() * 400);
+const puerto = Number(process.env.PUERTO) || 9400 + Math.floor(Math.random() * 400); // PUERTO fijo para grabar varios a la vez
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 // Cierra Edge con todos sus procesos hijos (solo los que abrió este script).
 const perfilEdge = `${process.env.PERFIL}-${puerto}`;
@@ -78,13 +78,15 @@ if (process.env.CUADROS) {
   ws.close(); cerrarEdge(); await espera(300); process.exit(0);
 }
 
-const total = Math.round((await evalua("DURACION")) * FPS);
+// DESDE y HASTA (en segundos) graban solo un tramo; exportar-ganchos.sh los graba a la vez y luego los une.
+const total = Math.round(Math.min(await evalua("DURACION"), Number(process.env.HASTA || 1e9)) * FPS);
+const inicio = Math.round(Number(process.env.DESDE || 0) * FPS);
 const ff = spawn(process.env.FFMPEG, [
   "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
   "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", salida,
 ], { stdio: ["pipe", "inherit", "inherit"] });
 
-for (let i = 0; i < total; i++) {
+for (let i = inicio; i < total; i++) {
   await evalua(`pintar(${i / FPS}); true`);
   const { data } = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 94, optimizeForSpeed: true });
   if (!ff.stdin.write(Buffer.from(data, "base64"))) await new Promise((r) => ff.stdin.once("drain", r));

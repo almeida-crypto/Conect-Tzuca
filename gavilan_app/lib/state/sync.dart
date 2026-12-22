@@ -532,6 +532,24 @@ class SyncController extends Notifier<SyncStatus> {
     state = state.copyWith(email: remote.email, clearProblem: true);
   }
 
+  bool get googleReady => _remote?.googleReady ?? false;
+
+  /// true si ya entró; false si lo canceló (o si el navegador se fue a la página de Google).
+  Future<bool> signInWithGoogle() async {
+    final remote = _remote!;
+    final signedIn = await remote.signInWithGoogle();
+    if (signedIn) state = state.copyWith(email: remote.email, clearProblem: true);
+    return signedIn;
+  }
+
+  /// El navegador regresó de la página de Google con la sesión.
+  Future<bool> openWebReturn(Uri uri) async {
+    final remote = _remote!;
+    final signedIn = await remote.openAuthLink(uri);
+    if (signedIn) state = state.copyWith(email: remote.email, clearProblem: true);
+    return signedIn;
+  }
+
   /// true si ya entró; false si falta confirmar el correo.
   Future<bool> signUp(String email, String password) async {
     final remote = _remote!;

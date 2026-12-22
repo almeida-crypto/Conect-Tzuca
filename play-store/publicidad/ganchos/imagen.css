@@ -1,0 +1,15 @@
+/* Imágenes "gancho" para el muro (1080x1350): el problema, la app y el pie con Gavilán y ARGON SCY. */
+:root { --w: 1080px; --h: 1350px; }
+.lienzo > * { opacity: 1; visibility: visible; }
+.mantel { background-size: 150px 150px; }
+.cap { top: 50px; left: 0; right: 0; font-size: 76px; white-space: nowrap; }
+.carta { position: absolute; }
+.pie { position: absolute; left: 0; right: 0; bottom: 0; height: 262px; z-index: 40; }
+.pie .g { height: 168px; background: var(--marca); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 44px 0 30px; }
+.pie .g > div:first-child { display: flex; align-items: center; gap: 16px; }
+.pie .g img { width: 168px; } .pie .g b { display: block; font-size: 60px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.pie .g span { font-size: 36px; white-space: nowrap; font-weight: 700; } .pie .wa { font-size: 46px; padding: 20px 32px; letter-spacing: -.02em; } .pie .wa svg { width: 48px; height: 48px; }
+.pie .a { height: 94px; background: #090A0D; color: #fff; display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 32px; font-weight: 600; }
+.pie .a i { font-style: normal; color: #A9B1C0; } .pie .a img { height: 62px; } .pie .a b { font-weight: 800; letter-spacing: .04em; font-size: 38px; } .pie .a b em { font-style: normal; font-weight: 500; color: #C6CFD9; }
+.rot { position: absolute; z-index: 25; font-size: 46px; font-weight: 800; letter-spacing: -.02em; padding: 10px 26px 13px; border-radius: 14px; background: #1B1A19; color: #fff; white-space: nowrap; }
+.rot.v { background: var(--cenote); } .rot.r { background: #D6321F; }

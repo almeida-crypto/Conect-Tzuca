@@ -1,6 +1,7 @@
 import 'dart:async';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in_platform_interface/google_sign_in_platform_interface.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config.dart';
@@ -31,6 +32,13 @@ abstract class SyncRemote {
   /// true si la cuenta quedó con sesión; false si falta confirmar el correo.
   Future<bool> signUp(String email, String password);
   Future<void> signOut();
+
+  /// "Entrar con Google" ya está configurado.
+  bool get googleReady;
+
+  /// Entra con la cuenta de Google del celular. false si la persona lo canceló, o si es el navegador:
+  /// ahí se va a la página de Google y la sesión se abre al regresar.
+  Future<bool> signInWithGoogle();
 
   /// Manda el correo para elegir una contraseña nueva.
   Future<void> sendPasswordReset(String email);
@@ -165,6 +173,36 @@ class SupabaseRemote implements SyncRemote {
     final res = await client.auth.signUp(email: email.trim(), password: password, emailRedirectTo: AuthLinks.confirmed);
     return res.session != null;
   });
+
+  @override
+  bool get googleReady => GoogleAcceso.webClientId.isNotEmpty;
+
+  // Solo la parte de Android: el paquete completo carga un script de Google en la web en cada arranque.
+  static Future<void>? _google;
+
+  @override
+  Future<bool> signInWithGoogle() => _guard(() async {
+    if (kIsWeb) {
+      await client.auth.signInWithOAuth(OAuthProvider.google, redirectTo: '${Uri.base.origin}${Uri.base.path}');
+      return false;
+    }
+    try {
+      await (_google ??= GoogleSignInPlatform.instance.init(
+        const InitParameters(serverClientId: GoogleAcceso.webClientId),
+      ));
+      final account = await GoogleSignInPlatform.instance.authenticate(const AuthenticateParameters());
+      final idToken = account.authenticationTokens.idToken;
+      if (idToken == null) throw const SyncException(SyncFailure.auth, _sinGoogle);
+      await client.auth.signInWithIdToken(provider: OAuthProvider.google, idToken: idToken);
+      return true;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) return false;
+      debugPrint('Google: ${e.code} ${e.description}');
+      throw const SyncException(SyncFailure.auth, _sinGoogle);
+    }
+  });
+
+  static const _sinGoogle = 'No se pudo entrar con Google en este celular. Entra con tu correo y contraseña';
 
   @override
   Future<void> signOut() => _guard(() => client.auth.signOut());

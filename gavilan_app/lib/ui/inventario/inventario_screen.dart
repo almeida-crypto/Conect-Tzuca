@@ -9,6 +9,7 @@ import '../../state/store.dart';
 import '../../state/sync.dart';
 import '../../theme/colors.dart';
 import '../../theme/theme.dart';
+import '../recorrido/pasos.dart';
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import '../widgets/product_icons.dart';
@@ -76,7 +77,7 @@ class _InventarioScreenState extends ConsumerState<InventarioScreen> {
                       ),
                       const SizedBox(width: 8),
                     ],
-                    GButton(label: 'Agregar', icon: Icons.add, onPressed: _add),
+                    GButton(key: Blancos.agregar, label: 'Agregar', icon: Icons.add, onPressed: _add),
                   ],
                 )
               : null,

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="tam" content="1080x1350">
+<link rel="stylesheet" href="../diseno/base.css"><link rel="stylesheet" href="../videos/video.css"><link rel="stylesheet" href="../videos/gancho.css"><link rel="stylesheet" href="imagen.css"></head>
+<body data-imagen="1"><div class="lienzo">
+<div class="mantel"></div>
+<div class="papel" id="p0" style="z-index:2"><div>Mesa 4</div><div>1 torta lechón</div><div id="ceb" style="padding-left:60px;letter-spacing:-.04em">s/n cebolla</div><div>2 panuch.</div><div>1 orch<span style="filter:blur(3px)">ata</span></div>
+  <svg viewBox="0 0 700 700" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply"><defs><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="60"/></filter></defs><g filter="url(#g)"><ellipse cx="330" cy="330" rx="120" ry="62" fill="#D9952B" opacity=".62"/><circle cx="600" cy="560" r="70" fill="#D9952B" opacity=".4"/><circle cx="470" cy="470" r="22" fill="#B5321C" opacity=".6"/></g></svg></div>
+<div class="cap" id="c1" style="font-size:78px"><span class="a">¿Dice SIN o CON cebolla?</span></div>
+<div class="rot r" style="left:46px;top:960px">En papelito</div><div class="rot v" style="right:46px;top:960px">En Gavilán</div>
+</div>
+<script src="../videos/motor.js"></script><script src="../videos/gancho.js"></script><script src="imagen.js"></script>
+<script>
+M.$("#p0").style.cssText += "left:0;top:0;transform-origin:0 0;transform:translate(6px, 310px) rotate(-5deg) scale(.8)";
+M.foto("cocina-1-nueva", .5, .38, 770, 620, .78, 3, '<div class="aro" style="left:19%;top:29.6%;width:40%;height:5.2%"></div>');
+</script>
+</body></html>

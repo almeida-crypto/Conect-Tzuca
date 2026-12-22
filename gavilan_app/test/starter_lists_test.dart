@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gavilan/data/repository.dart';
 import 'package:gavilan/domain/business.dart';
+import 'package:gavilan/domain/figuras.dart';
 import 'package:gavilan/domain/plan.dart';
 import 'package:gavilan/domain/starter_catalog.dart';
 import 'package:gavilan/state/store.dart';
 import 'package:gavilan/theme/theme.dart';
 import 'package:gavilan/ui/inventario/starter_catalog_screen.dart';
-import 'package:gavilan/ui/widgets/product_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Listas de inicio por giro: tiendita, fonda, papelería, ferretería y farmacia.
@@ -21,7 +21,7 @@ void main() {
       expect(items.length, greaterThan(20), reason: k.label);
       expect(items.map((i) => i.name.toLowerCase()).toSet(), hasLength(items.length), reason: k.label);
       for (final i in items) {
-        expect(productIcons.containsKey(i.iconId), isTrue, reason: '${k.label}: ${i.name}');
+        expect(figuras.containsKey(i.iconId), isTrue, reason: '${k.label}: ${i.name}');
         expect(i.hintPesos, greaterThan(0));
       }
     }

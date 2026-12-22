@@ -111,6 +111,20 @@ class FakeRemote implements SyncRemote {
     return true;
   }
 
+  /// Con esto puesto, el botón de Google existe y entra con esa cuenta. '' = la persona lo canceló.
+  String? googleAccount;
+
+  @override
+  bool get googleReady => googleAccount != null;
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    _check();
+    if (googleAccount!.isEmpty) return false;
+    await signIn(googleAccount!, '');
+    return true;
+  }
+
   @override
   Future<void> signOut() async {
     _user = null;

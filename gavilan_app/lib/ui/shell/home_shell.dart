@@ -1,18 +1,25 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/team.dart';
 import '../../state/app_state.dart';
+import '../../state/clerk_session.dart';
+import '../../state/memoria.dart';
 import '../../state/store.dart';
 import '../../state/sync.dart';
 import '../../theme/colors.dart';
 import '../../theme/theme.dart';
+import '../avisos/avisos_screen.dart';
 import '../caja/caja_screen.dart';
 import '../cobrar/cobrar_screen.dart';
 import '../fiados/fiados_screen.dart';
 import '../inventario/inventario_screen.dart';
 import '../mas/mas_screen.dart';
+import '../recorrido/pasos.dart';
+import '../recorrido/recorrido.dart';
 import '../restaurant/restaurant_screen.dart';
 
 class HomeShell extends ConsumerStatefulWidget {
@@ -34,8 +41,72 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   void _go(int i) => setState(() => _tab = i);
 
+  /// El recorrido que se está viendo, si hay.
+  TipoRecorrido? _recorrido;
+
+  TipoRecorrido _tipoDeRecorrido() => TipoRecorrido.de(
+    role: ref.read(syncProvider).role,
+    restaurante: restaurantTab(ref.read(storeProvider), ref.read(planProvider)),
+  );
+
+  /// La primera vez que se abre la app en este aparato (o con otro puesto), el recorrido sale solo.
+  void _quizaRecorrido() {
+    if (!mounted || _recorrido != null) return;
+    final memoria = ref.read(memoriaProvider);
+    if (memoria == null || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    if (ref.read(storeProvider).usesPins && ref.read(clerkSessionProvider).locked) return;
+    // Recién unido a un equipo: se espera a saber qué puesto tiene, para no enseñarle lo que no va a usar.
+    final sync = ref.read(syncProvider);
+    if (sync.signedIn && sync.linked && sync.role == null) return;
+    final tipo = _tipoDeRecorrido();
+    if (memoria.visto(tipo.clave)) return;
+    setState(() => _recorrido = tipo);
+  }
+
+  void _terminarRecorrido(bool completo) {
+    final tipo = _recorrido;
+    if (tipo != null) ref.read(memoriaProvider)?.marcarVisto(tipo.clave);
+    setState(() {
+      _recorrido = null;
+      _tab = 0;
+    });
+    if (completo) ofrecerAvisos(context, ref);
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.watch(memoriaProvider);
+    ref.watch(clerkSessionProvider.select((s) => s.locked));
+    ref.watch(syncProvider.select((s) => (s.role, s.linked)));
+    ref.listen(pedirRecorridoProvider, (_, _) => setState(() => _recorrido = _tipoDeRecorrido()));
+    // También al volver de otra pantalla (por ejemplo, después de poner el PIN).
+    ModalRoute.isCurrentOf(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _quizaRecorrido());
+
+    final tipo = _recorrido;
+    return Stack(
+      children: [
+        Positioned.fill(child: _app(context)),
+        if (tipo != null)
+          Positioned.fill(
+            child: Recorrido(
+              key: ValueKey(tipo),
+              pasos: pasosDe(tipo, puedeAgregar: ref.watch(permissionsProvider).editCatalog),
+              alCambiar: (paso) {
+                final i = _nombres.indexOf(paso.pestana ?? '');
+                if (i >= 0 && i != _tab) _go(i);
+              },
+              alTerminar: _terminarRecorrido,
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Los nombres de las pestañas que hay ahora, en orden.
+  List<String> _nombres = const [];
+
+  Widget _app(BuildContext context) {
     // Meseros y cocina solo usan el restaurante.
     if (ref.watch(permissionsProvider).restaurantOnly) {
       return RestaurantScreen(embedded: true, kitchen: ref.watch(syncProvider).role == MemberRole.kitchen);
@@ -46,6 +117,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         ? [_mesas, _cobrar, _inventario, _caja, _mas]
         : [_cobrar, _fiados, _inventario, _caja, _mas];
     if (_tab >= tabs.length) _tab = 0;
+    _nombres = [for (final t in tabs) t.$2];
     final cobrarIndex = tabs.indexOf(_cobrar);
     final wide = MediaQuery.sizeOf(context).width >= wideLayout;
     // En la computadora, las pestañas que son listas no se estiran de lado a lado.
@@ -70,7 +142,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           for (final t in tabs)
             switch (t) {
               _mesas => const RestaurantScreen(embedded: true),
-              _cobrar => CobrarScreen(active: _tab == cobrarIndex),
+              _cobrar => CobrarScreen(active: _tab == cobrarIndex && _recorrido == null),
               _fiados => narrow(const FiadosScreen()),
               _inventario => narrow(const InventarioScreen()),
               _caja => narrow(CajaScreen(onGoToCobrar: () => _go(cobrarIndex))),
@@ -102,11 +174,13 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 68,
+            // Crece con la letra grande del celular.
+            height: 54 + math.max(14, MediaQuery.textScalerOf(context).scale(11.5) * 1.5),
             child: Row(
               children: [
                 for (var i = 0; i < tabs.length; i++)
                   Expanded(
+                    key: Blancos.pestana(tabs[i].$2),
                     child: Semantics(
                       button: true,
                       selected: _tab == i,
@@ -169,7 +243,7 @@ class _NavItem extends StatelessWidget {
             weight: selected ? FontWeight.w800 : FontWeight.w600,
             color: selected ? GColors.tinta : GColors.tintaTenue,
           ),
-          child: Text(label),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1)),
         ),
       ],
     );
@@ -212,6 +286,7 @@ class _SideNav extends StatelessWidget {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => onSelect(i),
                       child: SizedBox(
+                        key: Blancos.pestana(tabs[i].$2),
                         width: 104,
                         height: 64,
                         child: _NavItem(icon: tabs[i].$1, label: tabs[i].$2, selected: selected == i),

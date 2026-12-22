@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/money.dart';
 import '../../domain/business.dart';
+import '../../domain/figuras.dart';
 import '../../domain/models.dart';
 import '../../domain/plan.dart';
 import '../../domain/profit.dart';
@@ -19,7 +20,7 @@ import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import '../scan/scan_screen.dart';
 import '../widgets/photo_picker.dart';
-import '../widgets/product_icons.dart';
+import 'figura_picker.dart';
 import 'status_card_screen.dart';
 
 /// Abre la ficha de producto. Devuelve el producto guardado (null si se canceló).
@@ -73,6 +74,22 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
   );
   final _restock = TextEditingController();
   late String _icon = widget.product?.iconId ?? 'otro';
+
+  /// Ya la eligió la persona (o el producto ya tenía una): el nombre no se la cambia.
+  late bool _iconElegido = _icon != 'otro';
+
+  /// La figura de ahora la puso la app por el nombre.
+  bool _iconSolo = false;
+
+  void _figuraPorNombre(String nombre) {
+    if (_iconElegido) return;
+    final id = figuraPara(nombre) ?? 'otro';
+    if (id == _icon) return;
+    setState(() {
+      _icon = id;
+      _iconSolo = id != 'otro';
+    });
+  }
 
   /// Foto nueva (ya chica) que se guarda al darle Guardar; o quitar la que tenía.
   Uint8List? _photo;
@@ -304,6 +321,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
           ),
         TextField(
           controller: _name,
+          onChanged: _figuraPorNombre,
           inputFormatters: [maxChars(Limits.maxNameLength)],
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(labelText: 'Nombre', hintText: 'Coca 600 ml', errorText: _errors['name']),
@@ -375,7 +393,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
         const SizedBox(height: 14),
         Row(
           children: [
-            Text(shownPhoto == null ? 'Icono' : 'Foto (si no carga, se ve el icono)', style: GText.sans(size: 13)),
+            Text(shownPhoto == null ? 'Figura' : 'Foto (si no carga, se ve la figura)', style: GText.sans(size: 13)),
             const Spacer(),
             TextButton.icon(
               onPressed: () => plan.limits.photos
@@ -383,7 +401,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
                   : showUpgradeSheet(
                       context,
                       reason:
-                          'En el plan ${plan.label} los productos usan iconos. '
+                          'En el plan ${plan.label} los productos usan figuras. '
                           'Con fotos reales tus clientes reconocen mejor lo que venden.',
                       needed: Plan.emprendedor,
                     ),
@@ -416,30 +434,14 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
               ],
             ),
           ),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final e in productIcons.entries)
-              Semantics(
-                button: true,
-                selected: _icon == e.key,
-                label: e.key,
-                child: InkWell(
-                  onTap: () => setState(() => _icon = e.key),
-                  borderRadius: BorderRadius.circular(GShape.radiusSmall),
-                  child: Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      color: _icon == e.key ? GColors.tinta : GColors.hundido,
-                      borderRadius: BorderRadius.circular(GShape.radiusSmall),
-                    ),
-                    child: Icon(e.value, size: 20, color: _icon == e.key ? GColors.fondo : GColors.cafe),
-                  ),
-                ),
-              ),
-          ],
+        FiguraField(
+          figura: _icon,
+          porNombre: _iconSolo,
+          alCambiar: (id) => setState(() {
+            _icon = id;
+            _iconSolo = false;
+            _iconElegido = true;
+          }),
         ),
         // Solo si el negocio tiene mesas: si no, todo se vende en el mostrador y no hay nada que elegir.
         if (ref.watch(storeProvider.select((s) => s.uses(Module.restaurante)))) ...[

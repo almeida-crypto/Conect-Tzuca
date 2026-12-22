@@ -16,7 +16,12 @@ import '../../state/store.dart';
 import '../../state/sync.dart';
 import '../../theme/colors.dart';
 import '../../theme/theme.dart';
+import '../../state/avisos.dart';
+import '../../state/avisos_del_dia.dart';
+import '../../state/memoria.dart';
 import '../account/account_screen.dart';
+import '../avisos/avisos_screen.dart';
+import '../recorrido/pasos.dart';
 import '../modules/module_widgets.dart' show EmptyInvite;
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
@@ -80,20 +85,6 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
     super.dispose();
   }
 
-  /// Platillos mandados a cocina que nadie ha empezado.
-  static Set<String> _pendientes(StoreState s) => {
-    for (final o in s.kitchenOrders)
-      for (final i in s.kitchenItemsOf(o.id))
-        if (i.status == KitchenStatus.pendiente) i.id,
-  };
-
-  /// Platillos listos esperando al mesero.
-  static Set<String> _listos(StoreState s) => {
-    for (final o in s.kitchenOrders)
-      for (final i in s.kitchenItemsOf(o.id))
-        if (i.status == KitchenStatus.listo) i.id,
-  };
-
   /// Suena la campanita y, mientras nadie toque la pantalla de cocina, la repite cada 12 s (máximo 5 minutos).
   void _avisarCocina(Set<String> nuevos) {
     _sinAtender.addAll(nuevos);
@@ -137,7 +128,7 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
 
     // En cocina, cada envío nuevo (también lo que se agrega después a una mesa) suena y vibra, y se repite
     // hasta que alguien toca la pantalla.
-    ref.listen(storeProvider.select(_pendientes), (before, now) {
+    ref.listen(storeProvider.select(platillosPendientes), (before, now) {
       _sinAtender.retainAll(now); // lo que otro ya empezó ya no cuenta
       if (_sinAtender.isEmpty) _repite?.cancel();
       if (!_kitchen || before == null) return;
@@ -145,7 +136,7 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
       if (nuevos.isNotEmpty) _avisarCocina(nuevos);
     });
     // Para el mesero (fuera de cocina): cuando un platillo queda listo, suena y vibra.
-    ref.listen(storeProvider.select(_listos), (before, now) {
+    ref.listen(storeProvider.select(platillosListos), (before, now) {
       if (_kitchen || before == null) return;
       if (now.difference(before).isNotEmpty) Avisos.platilloListo();
     });
@@ -205,6 +196,21 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
               onPressed: () =>
                   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ExtrasScreen())),
             ),
+          // Meseros y cocina no tienen la pestaña Más: la ayuda y los avisos van aquí.
+          if (widget.embedded && can.restaurantOnly) ...[
+            IconButton(
+              tooltip: 'Ver el recorrido',
+              icon: const Icon(Icons.help_outline_rounded),
+              onPressed: () => ref.read(pedirRecorridoProvider.notifier).pedir(),
+            ),
+            if (ref.watch(notificadorProvider) != null)
+              IconButton(
+                tooltip: 'Avisos',
+                icon: const Icon(Icons.notifications_none_rounded),
+                onPressed: () =>
+                    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AvisosScreen())),
+              ),
+          ],
           if (widget.embedded && ref.watch(businessSwitcherProvider) != null)
             IconButton(
               tooltip: 'Mis negocios',
@@ -230,10 +236,12 @@ class _RestaurantScreenState extends ConsumerState<RestaurantScreen> {
                 child: Row(
                   children: [
                     Expanded(
+                      key: widget.embedded ? Blancos.verMesas : null,
                       child: GChip(label: 'Mesas', selected: !_kitchen, onTap: () => setState(() => _kitchen = false)),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
+                      key: widget.embedded ? Blancos.verCocina : null,
                       child: GChip(
                         label: inKitchen == 0 ? 'Cocina' : 'Cocina ($inKitchen)',
                         selected: _kitchen,

@@ -44,6 +44,8 @@ guarda los datos por nosotros; eso no cuenta como "compartir").
 
 - ¿Los datos están cifrados en tránsito? **Sí**.
 - ¿Los usuarios pueden pedir que se borren? **Sí**.
+- Métodos para crear cuenta: **usuario y contraseña** y, desde la 1.16, también **OAuth** (Entrar con Google).
+  Con Google se recibe nombre, correo, ID y enlace a la foto de perfil; los tipos de datos de la tabla no cambian.
 
 | Tipo de dato | ¿Se recopila? | ¿Obligatorio? | Para qué |
 |---|---|---|---|
@@ -62,3 +64,4 @@ Para cada dato: **no** se procesa de forma efímera; **no** se comparte; se usa 
 ## Permisos
 - **Cámara**: leer códigos de barras y tomar fotos de productos (solo cuando el usuario la abre).
 - **Internet**: respaldo en la nube.
+- **Notificaciones** (desde la 1.16): lo que se acaba, cobros pendientes, corte y comandas; solo si el usuario acepta.

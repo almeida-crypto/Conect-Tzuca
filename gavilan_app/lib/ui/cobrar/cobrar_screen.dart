@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +15,7 @@ import '../../theme/theme.dart';
 import '../caja/cash_dialogs.dart';
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
+import '../recorrido/pasos.dart';
 import '../scan/scan_screen.dart';
 import '../inventario/first_products.dart';
 import '../inventario/product_form.dart';
@@ -283,6 +286,7 @@ class _CobrarScreenState extends ConsumerState<CobrarScreen> {
               ],
               const SizedBox(width: 8),
               _SquareButton(
+                key: Blancos.ventaRapida,
                 icon: Icons.dialpad,
                 tooltip: 'Venta rápida por monto',
                 light: true,
@@ -313,7 +317,7 @@ class _CobrarScreenState extends ConsumerState<CobrarScreen> {
                         crossAxisCount: cols,
                         mainAxisSpacing: 10,
                         crossAxisSpacing: 10,
-                        mainAxisExtent: 80,
+                        mainAxisExtent: _altoTarjeta(context),
                       ),
                       itemCount: products.length,
                       itemBuilder: (context, i) => tileOf(products[i]),
@@ -332,7 +336,7 @@ class _CobrarScreenState extends ConsumerState<CobrarScreen> {
           Expanded(child: catalog),
           SizedBox(
             width: restaurant ? 340 : 380,
-            child: CartPanel(onPay: _startPayment),
+            child: CartPanel(key: Blancos.cuenta, onPay: _startPayment),
           ),
         ],
       );
@@ -340,14 +344,14 @@ class _CobrarScreenState extends ConsumerState<CobrarScreen> {
     return Stack(
       children: [
         catalog,
-        Positioned(left: 0, right: 0, bottom: 0, child: _CartStrip(onPay: _startPayment)),
+        Positioned(left: 0, right: 0, bottom: 0, child: _CartStrip(key: Blancos.cuenta, onPay: _startPayment)),
       ],
     );
   }
 }
 
 class _SquareButton extends StatelessWidget {
-  const _SquareButton({required this.icon, required this.tooltip, required this.onTap, this.light = false});
+  const _SquareButton({super.key, required this.icon, required this.tooltip, required this.onTap, this.light = false});
 
   final IconData icon;
   final String tooltip;
@@ -463,9 +467,15 @@ class _ProductTile extends StatelessWidget {
   }
 }
 
+/// Dos renglones de nombre y el precio, también con la letra grande del celular.
+double _altoTarjeta(BuildContext context) {
+  final letra = MediaQuery.textScalerOf(context);
+  return math.max(80, 27 + letra.scale(13) * 2.4 + letra.scale(17) * 1.35);
+}
+
 /// La cuenta en curso: panel blanco que sube desde abajo con el total animado.
 class _CartStrip extends ConsumerWidget {
-  const _CartStrip({required this.onPay});
+  const _CartStrip({super.key, required this.onPay});
 
   final VoidCallback onPay;
 
@@ -694,7 +704,7 @@ class _MenuByGroup extends StatelessWidget {
                   crossAxisCount: cols,
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
-                  mainAxisExtent: 80,
+                  mainAxisExtent: _altoTarjeta(context),
                 ),
                 itemCount: groups[g]!.length,
                 itemBuilder: (_, i) => tileOf(groups[g]![i]),

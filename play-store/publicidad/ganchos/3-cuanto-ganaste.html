@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="tam" content="1080x1350">
+<link rel="stylesheet" href="../diseno/base.css"><link rel="stylesheet" href="../videos/video.css"><link rel="stylesheet" href="../videos/gancho.css"><link rel="stylesheet" href="imagen.css"></head>
+<body data-imagen="1"><div class="lienzo">
+<div class="mantel amarillo"></div><div id="monedas"></div>
+<div class="cap" id="c1" style="font-size:88px"><span>Hoy vendiste $245.</span><br><span class="r">¿Y cuánto ganaste?</span></div>
+<div class="rot v" style="left:50%;top:955px;transform:translateX(-50%);font-size:60px">Gavilán te lo dice cada día</div>
+</div>
+<script src="../videos/motor.js"></script><script src="../videos/gancho.js"></script><script src="imagen.js"></script>
+<script>
+let al = 7; const azar = () => (al = (al * 16807) % 2147483647) / 2147483647;
+const mon = []; let h = "";
+for (let f = 0; f < 6; f++) for (let c = 0; c < 8 - (f % 2); c++) mon.push({ x: -60 + (f % 2) * 72 + c * 146 + azar() * 26, y: 1090 - f * 112 + azar() * 24, a: 0, r: azar() * 50 - 25, v: ["$10", "$5", "$2", "$1"][Math.floor(azar() * 4)], f });
+mon.forEach((m, i) => { m.a = -0.55 + m.f * 0.24 + azar() * 0.35; h += `<div class="mon" style="z-index:${2 + m.f}">${m.v}</div>`; });
+M.$("#monedas").innerHTML = h; [...document.querySelectorAll(".mon")].forEach((e, i) => { M.pon(e, { x: mon[i].x, y: mon[i].y, r: mon[i].r }); e.style.zIndex = 5; });
+M.foto("caja", .5, .8, 540, 740, 1.02, -2, '<div class="aro" style="left:4%;top:74.8%;width:92%;height:12.4%;border-color:#0E7A70"></div>');
+</script>
+</body></html>
